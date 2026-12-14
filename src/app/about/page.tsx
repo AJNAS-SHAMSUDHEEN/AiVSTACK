@@ -1,129 +1,133 @@
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { CtaBanner } from "@/components/home/CtaBanner";
-import { Sparkles, Target, Compass, HeartHandshake, ShieldCheck, Cpu } from "lucide-react";
-import Image from "next/image";
+import { Target, Compass, HeartHandshake, ShieldCheck, Cpu } from "lucide-react";
 
 export const metadata = {
-  title: "About Us | AIVSTACK — Digital Solutions Partner",
+  title: "About Us | AiVstack — Software Studio in Kerala",
   description:
-    "Learn about AIVSTACK's mission, values, and engineering approach. We transform ideas into meaningful digital experiences through technology, creativity and innovation.",
+    "Learn about AiVstack, a software studio in Kerala, India building Custom Business Software, Website Design, Mobile App Development, AI Video Ads, and Wedding Invitation Websites.",
 };
 
 export default function AboutPage() {
   const VALUES = [
     {
       icon: Cpu,
-      title: "Technological Excellence",
+      title: "Clean Engineering",
       description:
-        "We build solutions using modern, stable, typed technologies that guarantee security, high performance, and future scalability.",
+        "We build software using reliable, typed technologies that stay fast, maintainable, and easy to extend as your business grows.",
     },
     {
       icon: Target,
-      title: "Purpose-Driven Execution",
+      title: "Built Around Your Idea",
       description:
-        "Every line of code and design element serves a direct functional or strategic objective for your organization.",
+        "Every screen, workflow, and database table is designed for your actual users and daily business needs.",
     },
     {
       icon: HeartHandshake,
-      title: "Client-Centric Collaboration",
+      title: "Direct Collaboration",
       description:
-        "We view every client engagement as a long-term partnership, providing transparent communication, honest advice, and dependable support.",
+        "You talk directly with the team building your product—with clear weekly updates and honest advice.",
     },
     {
       icon: ShieldCheck,
-      title: "Integrity & Reliability",
+      title: "Dependable Delivery",
       description:
-        "We provide transparent scoping, realistic timelines, and honest project progress tracking. We never over-promise or cut corners.",
+        "We agree on clear scope and realistic timelines before building, and we support your product after launch.",
     },
   ];
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#FAFAFF]">
+    <div className="flex min-h-screen flex-col bg-[var(--ink)] text-white">
       <Navbar />
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="relative overflow-hidden pt-12 pb-16 md:pt-18 md:pb-24 border-b border-[#A78BFA]/15 bg-white">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl">
-              <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl font-bold text-[#24202D] tracking-tight leading-tight">
-                Architecting The Future of{" "}
-                <span className="bg-gradient-to-r from-[#30224D] via-[#6D28D9] to-[#A78BFA] bg-clip-text text-transparent">
-                  Digital Solutions.
-                </span>
+        <section className="relative overflow-hidden bg-[var(--ink)] text-white pt-14 pb-16 md:pt-20 md:pb-24 border-b border-white/10">
+          <div
+            className="pointer-events-none absolute -top-28 -left-28 h-72 w-72 rounded-full bg-[var(--indigo)]/30 blur-3xl"
+            aria-hidden="true"
+          />
+          <div
+            className="pointer-events-none absolute -bottom-28 -right-28 h-72 w-72 rounded-full bg-[var(--violet)]/25 blur-3xl"
+            aria-hidden="true"
+          />
+          <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="max-w-3xl space-y-5">
+              <span className="inline-flex items-center rounded-full border border-white/15 bg-[var(--card-dark)] px-4 py-1.5 text-xs font-semibold text-[var(--cyan)]">
+                About AiVstack • Kerala, India
+              </span>
+              <h1 className="font-heading text-3xl sm:text-5xl md:text-6xl font-bold text-white tracking-tight leading-tight">
+                Your idea, built into{" "}
+                <span className="text-[var(--cyan)]">software.</span>
               </h1>
-              <p className="mt-6 text-lg text-[#706B7D] leading-relaxed">
-                AIVSTACK is a digital solutions and technology partner providing software engineering,
-                bespoke web applications, artificial intelligence automation, and creative media services
-                to businesses, institutions, startups, and visionary individuals.
+              <p className="text-base sm:text-lg text-[var(--muted-on-dark)] leading-relaxed">
+                AiVstack is a software studio in Kerala, India. We build Custom Business Software,
+                Website Design, Mobile App Development, AI Video Ads, and Wedding Invitation Websites
+                for businesses, organizations, and founders.
               </p>
             </div>
           </div>
         </section>
 
         {/* Mission & Vision Section */}
-        <section className="py-20 bg-[#FAFAFF]">
+        <section className="py-16 sm:py-20 bg-[var(--surface-alt)] border-b border-white/10">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {/* Mission Card */}
-              <div className="rounded-3xl border border-[#A78BFA]/20 bg-white p-8 sm:p-10 shadow-xs">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F2EEFF] text-[#7C3AED] mb-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+              <div className="rounded-[24px] border border-white/10 bg-[var(--card-dark)] p-7 sm:p-10">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--indigo)]/25 text-[var(--cyan)] border border-white/10 mb-5">
                   <Target className="h-6 w-6" />
                 </div>
-                <h2 className="font-heading text-2xl font-bold text-[#30224D]">Our Mission</h2>
-                <p className="mt-4 text-[#706B7D] text-base leading-relaxed">
-                  To transform ideas into meaningful, resilient digital experiences through technology,
-                  creativity, and innovation. We empower our clients by solving complex operational
-                  challenges and crafting digital products that command attention and drive measurable growth.
+                <h2 className="font-heading text-2xl font-bold text-white">Our Mission</h2>
+                <p className="mt-3 text-[var(--muted-on-dark)] text-sm sm:text-base leading-relaxed">
+                  To make practical, well-crafted software accessible to businesses and teams—turning
+                  real operational bottlenecks into fast, reliable digital tools.
                 </p>
               </div>
 
-              {/* Vision Card */}
-              <div className="rounded-3xl border border-[#A78BFA]/20 bg-white p-8 sm:p-10 shadow-xs">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F2EEFF] text-[#7C3AED] mb-6">
+              <div className="rounded-[24px] border border-white/10 bg-[var(--card-dark)] p-7 sm:p-10">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--indigo)]/25 text-[var(--cyan)] border border-white/10 mb-5">
                   <Compass className="h-6 w-6" />
                 </div>
-                <h2 className="font-heading text-2xl font-bold text-[#30224D]">Our Vision</h2>
-                <p className="mt-4 text-[#706B7D] text-base leading-relaxed">
-                  To be recognized internationally as a benchmark of engineering precision, aesthetic
-                  refinement, and trustworthy digital execution—where technical rigor meets creative
-                  originality to elevate what businesses can achieve online.
+                <h2 className="font-heading text-2xl font-bold text-white">Our Vision</h2>
+                <p className="mt-3 text-[var(--muted-on-dark)] text-sm sm:text-base leading-relaxed">
+                  To be a trusted software studio from Kerala known for calm collaboration, mobile-first
+                  craft, and dependable long-term engineering.
                 </p>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Brand Principles & Values */}
-        <section className="py-20 bg-white border-y border-[#A78BFA]/15">
+        {/* Core Values */}
+        <section className="py-16 sm:py-20 bg-[var(--ink)] border-b border-white/10">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-2xl mx-auto mb-16">
-              <span className="text-xs font-semibold uppercase tracking-widest text-[#7C3AED]">
-                Foundational Principles
+            <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
+              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--cyan)]">
+                How We Work
               </span>
-              <h2 className="mt-2 font-heading text-3xl sm:text-4xl font-bold text-[#24202D]">
-                Our Core Values
+              <h2 className="mt-2 font-heading text-3xl sm:text-4xl font-bold text-white">
+                Our Core Principles
               </h2>
-              <p className="mt-3 text-base text-[#706B7D]">
-                The guiding beliefs that shape every client interaction, line of code, and creative deliverable.
+              <p className="mt-3 text-sm sm:text-base text-[var(--muted-on-dark)]">
+                The standards we bring to every conversation, design, and release.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               {VALUES.map((val) => {
                 const Icon = val.icon;
                 return (
                   <div
                     key={val.title}
-                    className="rounded-2xl border border-[#A78BFA]/20 bg-[#FAFAFF] p-7 transition-all duration-300 hover:border-[#A78BFA] hover:shadow-md"
+                    className="rounded-[20px] border border-white/10 bg-[var(--card-dark)] p-6 sm:p-7 hover:border-[var(--cyan)]/40 transition-colors"
                   >
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#F2EEFF] text-[#7C3AED] mb-5">
-                      <Icon className="h-6 w-6" />
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--indigo)]/25 text-[var(--cyan)] border border-white/10 mb-5">
+                      <Icon className="h-5 w-5" />
                     </div>
-                    <h3 className="font-heading text-lg font-bold text-[#24202D]">
+                    <h3 className="font-heading text-lg font-bold text-white">
                       {val.title}
                     </h3>
-                    <p className="mt-2.5 text-sm text-[#706B7D] leading-relaxed">
+                    <p className="mt-2.5 text-sm text-[var(--muted-on-dark)] leading-relaxed">
                       {val.description}
                     </p>
                   </div>
@@ -133,27 +137,27 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* Our Approach */}
-        <section className="py-20 bg-[#FAFAFF]">
+        {/* Commitment */}
+        <section className="py-16 sm:py-20 bg-[var(--surface-alt)]">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="rounded-3xl border border-[#A78BFA]/20 bg-white p-8 sm:p-12 lg:p-16">
+            <div className="rounded-[24px] border border-white/10 bg-[var(--card-dark)] p-8 sm:p-12 lg:p-14">
               <div className="max-w-3xl">
-                <span className="text-xs font-semibold uppercase tracking-widest text-[#7C3AED]">
-                  The Engineering Standard
+                <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--cyan)]">
+                  Engineering Standard
                 </span>
-                <h2 className="mt-2 font-heading text-3xl sm:text-4xl font-bold text-[#24202D]">
-                  Our Commitment to Every Client
+                <h2 className="mt-2 font-heading text-2xl sm:text-4xl font-bold text-white">
+                  Software built to work well on phones and desktops
                 </h2>
-                <div className="mt-6 space-y-4 text-[#706B7D] leading-relaxed">
+                <div className="mt-5 space-y-4 text-sm sm:text-base text-[var(--muted-on-dark)] leading-relaxed">
                   <p>
-                    At AIVSTACK, we reject superficial shortcuts. A great digital product is not just a
-                    visually appealing surface; it is an integrated ecosystem designed with fast loading
-                    speeds, bulletproof security, clean data architecture, and intuitive user experiences.
+                    At AiVstack, we avoid shortcuts that create headaches later. Good software is
+                    more than a nice layout—it loads quickly on mobile networks, keeps data safe,
+                    and feels easy for your team and customers to use every day.
                   </p>
                   <p>
-                    Whether we are developing a high-converting corporate website, an internal ERP system,
-                    an AI workflow, or a full branding suite, we work with open communication, documented
-                    code, and dedicated post-launch support.
+                    Whether we are building custom business software, a company website, a Flutter
+                    mobile app, or AI video ads, you get direct communication and full ownership of
+                    what we build.
                   </p>
                 </div>
               </div>

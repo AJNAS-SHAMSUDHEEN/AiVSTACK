@@ -54,16 +54,16 @@ const DATA_DIR = path.join(process.cwd(), "data");
 const DB_FILE = path.join(DATA_DIR, "database.json");
 
 const DEFAULT_SETTINGS: SiteSettings = {
-  companyEmail: "hello@aivstack.com",
-  whatsappContact: "+91 98765 43210",
-  phoneNumber: "+91 98765 43210",
-  address: "India & International Client Operations",
+  companyEmail: "aivstack@gmail.com",
+  whatsappContact: "+91 8921202909",
+  phoneNumber: "+91 8921202909",
+  address: "Kerala, India",
   githubUrl: "https://github.com/aivstack",
   linkedinUrl: "https://linkedin.com/company/aivstack",
   twitterUrl: "https://x.com/aivstack",
-  instagramUrl: "https://instagram.com/aivstack",
-  tagline: "Your Vision. Our Innovation.",
-  brandDescriptor: "INNOVATION • TECHNOLOGY • CREATIVITY",
+  instagramUrl: "https://instagram.com/aivstack_",
+  tagline: "Your idea, built into software.",
+  brandDescriptor: "SOFTWARE STUDIO • KERALA, INDIA",
 };
 
 // Clean production enquiries initialized as empty array ready for real client submissions

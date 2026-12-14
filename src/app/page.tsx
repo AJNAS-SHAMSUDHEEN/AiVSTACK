@@ -8,22 +8,26 @@ import { ProcessSection } from "@/components/home/ProcessSection";
 import { FaqSection } from "@/components/home/FaqSection";
 import { TechLogos } from "@/components/home/TechLogos";
 import { ContactSection } from "@/components/home/ContactSection";
+import { ConnectedNetworkBg } from "@/components/home/ConnectedNetworkBg";
 
 export default function HomePage() {
   return (
-    <div className="flex min-h-screen flex-col relative bg-white">
-      <Navbar />
-      <main className="flex-1">
-        <Hero />
-        <ServicesSection />
-        <WhyChooseUs />
-        <FeaturedProjects />
-        <ProcessSection />
-        <FaqSection />
-        <TechLogos />
-        <ContactSection />
-      </main>
-      <Footer />
+    <div className="flex min-h-screen flex-col relative bg-[var(--ink)] text-white">
+      <ConnectedNetworkBg />
+      <div className="relative z-10 flex min-h-screen flex-col">
+        <Navbar />
+        <main className="flex-1">
+          <Hero />
+          <ServicesSection />
+          <WhyChooseUs />
+          <FeaturedProjects />
+          <ProcessSection />
+          <FaqSection />
+          <TechLogos />
+          <ContactSection />
+        </main>
+        <Footer />
+      </div>
     </div>
   );
 }

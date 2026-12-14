@@ -16,11 +16,8 @@ import {
   Cpu,
   Target,
   ShieldCheck,
-  Terminal,
   Smartphone,
-  Lock,
-  Calendar,
-  ExternalLink,
+  MessageCircle,
 } from "lucide-react";
 
 interface CaseStudyProps {
@@ -40,10 +37,10 @@ export async function generateMetadata({ params }: CaseStudyProps) {
   const project = INITIAL_PROJECTS.find(
     (p) => p.slug === slug || (slug === "fundraising-website" && p.slug === "community-fund-portal")
   );
-  if (!project) return { title: "Project Not Found" };
+  if (!project) return { title: "Project Not Found | AiVstack" };
 
   return {
-    title: `${project.title} — Architectural Case Study | AIVSTACK`,
+    title: `${project.title} | AiVstack`,
     description: project.shortDescription,
   };
 }
@@ -58,54 +55,55 @@ export default async function CaseStudyPage({ params }: CaseStudyProps) {
     notFound();
   }
 
-  // Find next project in list for bottom navigation
-  const currentIndex = INITIAL_PROJECTS.findIndex((p) => p.slug === slug);
+  const currentIndex = INITIAL_PROJECTS.findIndex((p) => p.slug === project.slug);
   const nextProject = INITIAL_PROJECTS[(currentIndex + 1) % INITIAL_PROJECTS.length];
 
   const getStatusBadge = (status: ProjectStatus) => {
     switch (status) {
       case "Completed":
         return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-[#00A859] text-xs font-bold border border-emerald-200">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--indigo)]/30 border border-white/10 text-[var(--cyan)] text-xs font-semibold">
             <CheckCircle2 className="h-3.5 w-3.5" />
-            Verified Commercial Delivery
+            <span>Completed</span>
           </span>
         );
       case "In Development":
         return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold border border-blue-200">
-            <Clock className="h-3.5 w-3.5" />
-            Active Sprint Cycle
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--card-dark)] text-[var(--muted-on-dark)] text-xs font-semibold border border-white/10">
+            <Clock className="h-3.5 w-3.5 text-[var(--violet-light)]" />
+            <span>In Development</span>
           </span>
         );
       case "Concept / Prototype":
         return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-50 text-purple-700 text-xs font-bold border border-purple-200">
-            <Lightbulb className="h-3.5 w-3.5" />
-            R&D Innovation Lab
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--card-dark)] text-[var(--muted-on-dark)] text-xs font-semibold border border-white/10">
+            <Lightbulb className="h-3.5 w-3.5 text-[var(--violet-light)]" />
+            <span>Prototype</span>
           </span>
         );
       default:
         return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold border border-amber-200">
-            <CheckCircle2 className="h-3.5 w-3.5 text-amber-600" />
-            {status}
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--card-dark)] text-white text-xs font-semibold border border-white/10">
+            <CheckCircle2 className="h-3.5 w-3.5 text-[var(--cyan)]" />
+            <span>{status}</span>
           </span>
         );
     }
   };
 
+  const isMobileApp = project.category.toLowerCase().includes("mobile");
+
   return (
-    <div className="flex min-h-screen flex-col bg-white text-gray-900 selection:bg-[#00A859] selection:text-white">
+    <div className="flex min-h-screen flex-col bg-[var(--ink)] text-white">
       <Navbar />
 
       <main className="flex-1">
         {/* Back Link Bar */}
-        <div className="border-b border-gray-100 bg-[#FAFAFC] py-4">
+        <div className="border-b border-white/10 bg-[var(--surface-alt)] py-4">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Link
               href="/portfolio"
-              className="inline-flex items-center gap-2 text-xs font-bold text-gray-500 hover:text-[#00A859] transition-colors"
+              className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--muted-on-dark)] hover:text-[var(--cyan)] transition-colors"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>Back to all projects</span>
@@ -113,62 +111,60 @@ export default async function CaseStudyPage({ params }: CaseStudyProps) {
           </div>
         </div>
 
-        {/* Editorial Case Study Hero */}
-        <section className="relative pt-12 pb-16 md:pt-16 md:pb-24 border-b border-gray-100 overflow-hidden">
-          <div className="absolute top-0 right-1/4 w-96 h-96 bg-gradient-to-br from-[#00A859]/15 via-purple-500/10 to-transparent rounded-full blur-3xl pointer-events-none -z-10" />
-
+        {/* Case Study Hero */}
+        <section className="py-12 sm:py-16 md:py-20 bg-[var(--ink)] border-b border-white/10">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-4xl space-y-6">
               <div className="flex flex-wrap items-center gap-3">
-                <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#00A859] bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200/60">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[var(--cyan)] bg-[var(--card-dark)] border border-white/10 px-3 py-1 rounded-full">
                   {project.category}
                 </span>
                 {getStatusBadge(project.projectStatus)}
-                <span className="text-xs font-mono font-bold text-gray-400">
-                  // {project.completionDate || "2026"}
+                <span className="text-xs font-mono font-semibold text-[var(--muted-on-dark)]">
+                  {project.completionDate || "2026"}
                 </span>
               </div>
 
-              <h1 className="font-heading text-4xl sm:text-6xl md:text-7xl font-black text-gray-950 tracking-tight leading-[1.08] uppercase">
+              <h1 className="font-heading text-3xl sm:text-5xl font-bold text-white tracking-tight leading-tight">
                 {project.title}
               </h1>
 
-              <p className="text-lg sm:text-2xl text-gray-600 leading-relaxed font-normal">
+              <p className="text-base sm:text-xl text-[var(--muted-on-dark)] leading-relaxed">
                 {project.shortDescription}
               </p>
 
               {/* Meta Grid */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-8 border-t border-gray-100 text-xs">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-6 border-t border-white/10 text-xs">
                 <div>
-                  <span className="block font-mono uppercase tracking-wider text-gray-400 font-bold">
-                    Client / Organization
+                  <span className="block uppercase tracking-wider text-[var(--muted-on-dark)] font-semibold">
+                    Client / Type
                   </span>
-                  <span className="font-heading text-sm font-bold text-gray-900 mt-1 block">
-                    {project.clientName || "Proprietary"}
+                  <span className="font-heading text-sm font-bold text-white mt-1 block">
+                    {project.clientName || "AiVstack Delivery"}
                   </span>
                 </div>
                 <div>
-                  <span className="block font-mono uppercase tracking-wider text-gray-400 font-bold">
+                  <span className="block uppercase tracking-wider text-[var(--muted-on-dark)] font-semibold">
                     Timeline
                   </span>
-                  <span className="font-heading text-sm font-bold text-gray-900 mt-1 block">
-                    {project.completionDate || "Continuous"}
+                  <span className="font-heading text-sm font-bold text-white mt-1 block">
+                    {project.completionDate || "Ongoing"}
                   </span>
                 </div>
                 <div>
-                  <span className="block font-mono uppercase tracking-wider text-gray-400 font-bold">
-                    Core Architecture
+                  <span className="block uppercase tracking-wider text-[var(--muted-on-dark)] font-semibold">
+                    Core Stack
                   </span>
-                  <span className="font-heading text-sm font-bold text-gray-900 mt-1 block">
+                  <span className="font-heading text-sm font-bold text-white mt-1 block">
                     {project.technologyStack.slice(0, 2).join(" • ")}
                   </span>
                 </div>
                 <div>
-                  <span className="block font-mono uppercase tracking-wider text-gray-400 font-bold">
-                    Release State
+                  <span className="block uppercase tracking-wider text-[var(--muted-on-dark)] font-semibold">
+                    Status
                   </span>
-                  <span className="font-heading text-sm font-bold text-[#00A859] mt-1 block">
-                    Production Verified
+                  <span className="font-heading text-sm font-bold text-[var(--cyan)] mt-1 block">
+                    {project.projectStatus}
                   </span>
                 </div>
               </div>
@@ -176,172 +172,177 @@ export default async function CaseStudyPage({ params }: CaseStudyProps) {
           </div>
         </section>
 
-        {/* Case Study Deep Dive Breakdown */}
-        <section className="py-16 sm:py-24 bg-[#FAFAFC]">
+        {/* Case Study Breakdown */}
+        <section className="py-14 sm:py-20 bg-[var(--surface-alt)]">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-              
-              {/* Main Narrative Column */}
-              <div className="lg:col-span-8 space-y-12">
-                {/* 1. Overview */}
-                <div className="rounded-3xl bg-white border border-gray-200 p-8 sm:p-10 shadow-sm space-y-4">
-                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-[#00A859]">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+              {/* Main Column */}
+              <div className="lg:col-span-8 space-y-8">
+                {/* Overview */}
+                <div className="rounded-[24px] bg-[var(--card-dark)] border border-white/10 p-7 sm:p-9 space-y-4">
+                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--cyan)]">
                     <Layers className="h-4 w-4" />
-                    <span>01. Project Brief & Overview</span>
+                    <span>01. Project Overview</span>
                   </div>
-                  <h2 className="font-heading text-2xl sm:text-3xl font-black text-gray-950 uppercase">
-                    The Objective
+                  <h2 className="font-heading text-2xl sm:text-3xl font-bold text-white">
+                    What We Built
                   </h2>
-                  <p className="text-base text-gray-700 leading-relaxed font-normal">
+                  <p className="text-sm sm:text-base text-[var(--muted-on-dark)] leading-relaxed whitespace-pre-line">
                     {project.overview}
                   </p>
                 </div>
 
-                {/* 2. Challenge vs Solution */}
+                {/* Challenge vs Solution */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="rounded-3xl bg-white border border-red-200/70 p-8 shadow-sm space-y-3">
-                    <div className="h-10 w-10 rounded-xl bg-red-50 text-red-600 flex items-center justify-center font-bold">
+                  <div className="rounded-[24px] bg-[var(--card-dark)] border border-white/10 p-7 space-y-3">
+                    <div className="h-10 w-10 rounded-xl bg-[var(--ink)] border border-white/10 text-[var(--cyan)] flex items-center justify-center">
                       <Target className="h-5 w-5" />
                     </div>
-                    <h3 className="font-heading text-xl font-bold text-gray-950">
+                    <h3 className="font-heading text-xl font-bold text-white">
                       The Challenge
                     </h3>
-                    <p className="text-sm text-gray-600 leading-relaxed">
+                    <p className="text-sm text-[var(--muted-on-dark)] leading-relaxed whitespace-pre-line">
                       {project.problem}
                     </p>
                   </div>
 
-                  <div className="rounded-3xl bg-white border border-emerald-200/70 p-8 shadow-sm space-y-3">
-                    <div className="h-10 w-10 rounded-xl bg-emerald-50 text-[#00A859] flex items-center justify-center font-bold">
+                  <div className="rounded-[24px] bg-[var(--card-dark)] border border-white/10 p-7 space-y-3">
+                    <div className="h-10 w-10 rounded-xl bg-[var(--indigo)]/30 border border-white/10 text-[var(--cyan)] flex items-center justify-center">
                       <Cpu className="h-5 w-5" />
                     </div>
-                    <h3 className="font-heading text-xl font-bold text-gray-950">
-                      Engineering Solution
+                    <h3 className="font-heading text-xl font-bold text-white">
+                      The Solution
                     </h3>
-                    <p className="text-sm text-gray-600 leading-relaxed">
+                    <p className="text-sm text-[var(--muted-on-dark)] leading-relaxed whitespace-pre-line">
                       {project.solution}
                     </p>
                   </div>
                 </div>
 
-                {/* 3. Features & Architecture Checklist */}
-                <div className="rounded-3xl bg-white border border-gray-200 p-8 sm:p-10 shadow-sm space-y-6">
-                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-[#00A859]">
+                {/* Key Features */}
+                <div className="rounded-[24px] bg-[var(--card-dark)] border border-white/10 p-7 sm:p-9 space-y-5">
+                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--cyan)]">
                     <Sparkles className="h-4 w-4" />
-                    <span>02. Architectural Features</span>
+                    <span>02. Key Capabilities</span>
                   </div>
-                  <h2 className="font-heading text-2xl sm:text-3xl font-black text-gray-950 uppercase">
-                    Core Capabilities
+                  <h2 className="font-heading text-2xl sm:text-3xl font-bold text-white">
+                    Features Delivered
                   </h2>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     {project.features.map((feat, idx) => (
-                      <div key={idx} className="flex items-start gap-3 p-3 rounded-xl bg-gray-50 border border-gray-100">
-                        <CheckCircle2 className="h-4 w-4 text-[#00A859] shrink-0 mt-0.5" />
-                        <span className="text-xs sm:text-sm font-semibold text-gray-800">{feat}</span>
+                      <div
+                        key={idx}
+                        className="flex items-start gap-3 p-3.5 rounded-2xl bg-[var(--ink)] border border-white/10"
+                      >
+                        <CheckCircle2 className="h-4 w-4 text-[var(--cyan)] shrink-0 mt-0.5" />
+                        <span className="text-xs sm:text-sm font-medium text-white">
+                          {feat}
+                        </span>
                       </div>
                     ))}
                   </div>
                 </div>
 
-                {/* 4. Production UI/UX Screenshots Gallery */}
+                {/* Screenshots Gallery */}
                 {project.galleryImages && project.galleryImages.length > 0 && (
-                  <div className="rounded-3xl bg-white border border-gray-200 p-8 sm:p-10 shadow-sm space-y-6">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-6 border-b border-gray-100">
+                  <div className="rounded-[24px] bg-[var(--card-dark)] border border-white/10 p-7 sm:p-9 space-y-6">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-white/10">
                       <div>
-                        <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-[#00A859]">
+                        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--cyan)]">
                           <Smartphone className="h-4 w-4" />
-                          <span>03. Verified Interface Artifacts</span>
+                          <span>03. Interface Previews</span>
                         </div>
-                        <h2 className="font-heading text-2xl sm:text-3xl font-black text-gray-950 mt-1 uppercase">
-                          UI/UX Production Gallery
+                        <h2 className="font-heading text-2xl sm:text-3xl font-bold text-white mt-1">
+                          Product Screens
                         </h2>
                       </div>
-                      <span className="self-start sm:self-auto px-3 py-1 rounded-full bg-emerald-50 text-[#00A859] text-xs font-bold border border-emerald-200/60">
-                        {project.galleryImages.length} Native Screens
+                      <span className="self-start sm:self-auto px-3 py-1 rounded-full bg-[var(--ink)] border border-white/10 text-[var(--cyan)] text-xs font-semibold">
+                        {project.galleryImages.length}{" "}
+                        {project.galleryImages.length === 1 ? "Screen" : "Screens"}
                       </span>
                     </div>
 
-                    {(() => {
-                      const isMobileApp = project.category.toLowerCase().includes("mobile");
-                      return (
+                    <div
+                      className={`grid gap-5 ${
+                        isMobileApp
+                          ? "grid-cols-2 sm:grid-cols-3 md:grid-cols-4"
+                          : "grid-cols-1 md:grid-cols-2"
+                      }`}
+                    >
+                      {project.galleryImages.map((img, idx) => (
                         <div
-                          className={`grid gap-6 ${
-                            isMobileApp
-                              ? "grid-cols-2 sm:grid-cols-3 md:grid-cols-4"
-                              : "grid-cols-1 md:grid-cols-2"
-                          }`}
+                          key={idx}
+                          className="group relative overflow-hidden rounded-[20px] border border-white/10 bg-[var(--ink)] hover:border-[var(--cyan)]/40 transition-colors"
                         >
-                          {project.galleryImages.map((img, idx) => (
-                            <div
-                              key={idx}
-                              className="group relative overflow-hidden rounded-2xl border border-gray-200 bg-gray-900 shadow-sm hover:shadow-xl hover:border-[#00A859] transition-all duration-300"
-                            >
-                              <div
-                                className={`${
-                                  isMobileApp ? "aspect-[9/19.5]" : "aspect-[16/10]"
-                                } relative w-full overflow-hidden bg-gray-50`}
-                              >
-                                <Image
-                                  src={img}
-                                  alt={`${project.title} screenshot ${idx + 1}`}
-                                  fill
-                                  className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                                />
-                              </div>
-                              <div className="p-3 text-center bg-white border-t border-gray-100">
-                                <span className="text-xs font-mono font-bold text-gray-500 group-hover:text-[#00A859] transition-colors">
-                                  {idx === 0 && !isMobileApp
-                                    ? "Administrative Dashboard"
-                                    : idx === 1 && !isMobileApp
-                                    ? "Finance & Treasury Custody"
-                                    : `Screen #${idx + 1}`}
-                                </span>
-                              </div>
-                            </div>
-                          ))}
+                          <div
+                            className={`${
+                              isMobileApp ? "aspect-[9/19.5]" : "aspect-[16/10]"
+                            } relative w-full overflow-hidden bg-[var(--ink)]`}
+                          >
+                            <Image
+                              src={img}
+                              alt={`${project.title} screen ${idx + 1}`}
+                              fill
+                              className="object-cover object-top transition-transform duration-500 group-hover:scale-103"
+                              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                            />
+                          </div>
+                          <div className="p-2.5 text-center bg-[var(--card-dark)] border-t border-white/10">
+                            <span className="text-xs font-semibold text-[var(--muted-on-dark)]">
+                              Screen #{idx + 1}
+                            </span>
+                          </div>
                         </div>
-                      );
-                    })()}
+                      ))}
+                    </div>
                   </div>
                 )}
               </div>
 
-              {/* Sticky Sidebar: QA Certificate & Stack Specs */}
-              <div className="lg:col-span-4 lg:sticky lg:top-28 space-y-8">
-                {/* Verified QA Report Certificate */}
+              {/* Sticky Sidebar */}
+              <div className="lg:col-span-4 lg:sticky lg:top-24 space-y-6">
                 {project.qaMetrics && (
-                  <div className="rounded-3xl border border-emerald-200 bg-emerald-50/40 p-7 space-y-5 shadow-sm">
-                    <div className="flex items-center gap-2.5 pb-4 border-b border-emerald-200/60">
-                      <ShieldCheck className="h-5 w-5 text-[#00A859]" />
+                  <div className="rounded-[24px] border border-white/10 bg-[var(--card-dark)] p-6 sm:p-7 space-y-4">
+                    <div className="flex items-center gap-2.5 pb-4 border-b border-white/10">
+                      <ShieldCheck className="h-5 w-5 text-[var(--cyan)]" />
                       <div>
-                        <h4 className="font-heading text-sm font-bold text-gray-950 uppercase">
-                          QA Telemetry Report
-                        </h4>
-                        <span className="text-[10px] font-mono text-emerald-700">VERIFIED AUTOMATED TEST PASS</span>
+                        <h3 className="font-heading text-sm font-bold text-white">
+                          QA & Technical Summary
+                        </h3>
+                        <span className="text-[11px] font-semibold text-[var(--cyan)]">
+                          Verified Build Report
+                        </span>
                       </div>
                     </div>
 
-                    <div className="space-y-3 font-mono text-xs">
-                      <div className="flex justify-between py-1 border-b border-emerald-100">
-                        <span className="text-gray-500">Test Suites:</span>
-                        <span className="font-bold text-gray-900">{project.qaMetrics.testSuites} Suites</span>
+                    <div className="space-y-3 text-xs">
+                      <div className="flex justify-between py-1 border-b border-white/10">
+                        <span className="text-[var(--muted-on-dark)]">Test Suites:</span>
+                        <span className="font-semibold text-white">
+                          {project.qaMetrics.testSuites} Suites
+                        </span>
                       </div>
-                      <div className="flex justify-between py-1 border-b border-emerald-100">
-                        <span className="text-gray-500">Tests Passed:</span>
-                        <span className="font-bold text-[#00A859]">{project.qaMetrics.testsPassed} Passed (100%)</span>
+                      <div className="flex justify-between py-1 border-b border-white/10">
+                        <span className="text-[var(--muted-on-dark)]">Tests Passed:</span>
+                        <span className="font-semibold text-[var(--cyan)]">
+                          {project.qaMetrics.testsPassed} Passed
+                        </span>
                       </div>
-                      <div className="flex justify-between py-1 border-b border-emerald-100">
-                        <span className="text-gray-500">Failed Tests:</span>
-                        <span className="font-bold text-gray-900">{project.qaMetrics.testsFailed}</span>
+                      <div className="flex justify-between py-1 border-b border-white/10">
+                        <span className="text-[var(--muted-on-dark)]">Failed Tests:</span>
+                        <span className="font-semibold text-white">
+                          {project.qaMetrics.testsFailed}
+                        </span>
                       </div>
-                      <div className="flex justify-between py-1 border-b border-emerald-100">
-                        <span className="text-gray-500">Static Analysis:</span>
-                        <span className="font-bold text-emerald-700">{project.qaMetrics.analyzeStatus}</span>
+                      <div className="flex justify-between py-1 border-b border-white/10">
+                        <span className="text-[var(--muted-on-dark)]">Analysis:</span>
+                        <span className="font-semibold text-white">
+                          {project.qaMetrics.analyzeStatus}
+                        </span>
                       </div>
                       <div className="flex justify-between py-1">
-                        <span className="text-gray-500">SDK Toolchain:</span>
-                        <span className="font-bold text-gray-900">
+                        <span className="text-[var(--muted-on-dark)]">Stack:</span>
+                        <span className="font-semibold text-white">
                           {project.qaMetrics.flutterVersion ||
                             project.qaMetrics.frameworkVersion ||
                             "Production Stack"}
@@ -351,16 +352,16 @@ export default async function CaseStudyPage({ params }: CaseStudyProps) {
                   </div>
                 )}
 
-                {/* Tech Stack Spec Box */}
-                <div className="rounded-3xl bg-white border border-gray-200 p-7 space-y-4 shadow-sm">
-                  <h4 className="font-heading text-xs font-bold uppercase tracking-widest text-gray-400">
-                    Technology Manifest
-                  </h4>
+                {/* Tech Stack */}
+                <div className="rounded-[24px] bg-[var(--card-dark)] border border-white/10 p-6 sm:p-7 space-y-4">
+                  <h3 className="font-heading text-xs font-bold uppercase tracking-wider text-[var(--muted-on-dark)]">
+                    Technologies Used
+                  </h3>
                   <div className="flex flex-wrap gap-1.5">
                     {project.technologyStack.map((t: string) => (
                       <span
                         key={t}
-                        className="px-2.5 py-1 rounded-md bg-gray-100 border border-gray-200 text-gray-800 font-mono text-xs font-semibold"
+                        className="px-3 py-1 rounded-full bg-[var(--ink)] border border-white/10 text-white text-xs font-semibold"
                       >
                         {t}
                       </span>
@@ -368,51 +369,62 @@ export default async function CaseStudyPage({ params }: CaseStudyProps) {
                   </div>
                 </div>
 
-                {/* Start a Sprint CTA Box */}
-                <div className="rounded-3xl bg-gradient-to-br from-[#0B3B24] via-[#104830] to-[#0A2617] p-8 text-white space-y-4 shadow-xl border border-[#00A859]/30">
-                  <span className="text-[11px] font-mono tracking-widest text-emerald-400 uppercase font-bold">
-                    Build Similar Architecture
+                {/* CTA Box */}
+                <div className="rounded-[24px] bg-[var(--ink)] border border-white/10 p-7 text-white space-y-4">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[var(--cyan)]">
+                    Have a similar idea?
                   </span>
-                  <h3 className="font-heading text-xl font-black text-white uppercase leading-snug">
-                    Need a system engineered like this?
+                  <h3 className="font-heading text-xl font-bold text-white leading-snug">
+                    Let&apos;s build something tailored to your needs
                   </h3>
-                  <p className="text-xs text-emerald-100/80 leading-relaxed">
-                    Our team can architect, build, and test a tailored system for your exact requirements.
+                  <p className="text-xs text-[var(--muted-on-dark)] leading-relaxed">
+                    Tell us about your project or message us directly on WhatsApp.
                   </p>
-                  <Link
-                    href={`/start-a-project?reference=${encodeURIComponent(project.title)}`}
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#00A859] hover:bg-[#008f4c] py-3.5 text-xs font-bold text-white uppercase tracking-wider transition-all shadow-md"
-                  >
-                    <span>Request Technical Proposal</span>
-                    <ArrowUpRight className="h-4 w-4" />
-                  </Link>
+                  <div className="space-y-2.5 pt-1">
+                    <Link
+                      href={`/start-a-project?reference=${encodeURIComponent(project.title)}`}
+                      className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[var(--indigo)] hover:bg-[var(--violet)] py-3 text-xs font-semibold text-white transition-colors"
+                    >
+                      <span>Start a Project</span>
+                      <ArrowUpRight className="h-4 w-4" />
+                    </Link>
+                    <a
+                      href="https://wa.me/918921202909"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-[var(--card-dark)] hover:border-[var(--cyan)]/60 py-3 text-xs font-semibold text-white transition-colors"
+                    >
+                      <MessageCircle className="h-4 w-4 text-[var(--cyan)]" />
+                      <span>Chat on WhatsApp</span>
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
 
-            {/* Next Project Magnetic Navigation Footer */}
-            <div className="mt-20 pt-12 border-t border-gray-200">
-              <span className="text-xs font-mono uppercase tracking-widest text-gray-400 font-bold block mb-4">
+            {/* Next Project */}
+            <div className="mt-16 pt-10 border-t border-white/10">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[var(--muted-on-dark)] block mb-4">
                 Next Case Study
               </span>
               <Link
                 href={`/portfolio/${nextProject.slug}`}
-                className="group flex flex-col sm:flex-row sm:items-center justify-between gap-6 p-8 rounded-3xl bg-white border border-gray-200 hover:border-[#00A859] hover:shadow-xl transition-all duration-300"
+                className="group flex flex-col sm:flex-row sm:items-center justify-between gap-6 p-7 sm:p-8 rounded-[24px] bg-[var(--card-dark)] border border-white/10 hover:border-[var(--cyan)]/40 transition-colors"
               >
                 <div>
-                  <span className="text-xs font-mono font-bold text-[#00A859]">
-                    {nextProject.category} // {nextProject.completionDate || "2026"}
+                  <span className="text-xs font-semibold text-[var(--cyan)]">
+                    {nextProject.category} • {nextProject.completionDate || "2026"}
                   </span>
-                  <h3 className="font-heading text-2xl sm:text-4xl font-black text-gray-950 mt-1 group-hover:text-[#00A859] transition-colors uppercase">
+                  <h3 className="font-heading text-2xl sm:text-3xl font-bold text-white mt-1 group-hover:text-[var(--cyan)] transition-colors">
                     {nextProject.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-gray-500 mt-2 max-w-xl">
+                  <p className="text-xs sm:text-sm text-[var(--muted-on-dark)] mt-2 max-w-xl">
                     {nextProject.shortDescription}
                   </p>
                 </div>
 
-                <div className="h-12 w-12 rounded-full bg-gray-100 group-hover:bg-[#00A859] group-hover:text-white flex items-center justify-center transition-all duration-300 shrink-0">
-                  <ArrowUpRight className="h-6 w-6" />
+                <div className="h-11 w-11 rounded-full bg-[var(--ink)] group-hover:bg-[var(--indigo)] text-white flex items-center justify-center transition-colors shrink-0">
+                  <ArrowUpRight className="h-5 w-5" />
                 </div>
               </Link>
             </div>

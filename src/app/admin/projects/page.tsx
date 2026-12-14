@@ -65,8 +65,8 @@ export default function AdminProjectsPage() {
       solution: "",
       features: ["Responsive UI architecture", "Custom backend API integration"],
       technologyStack: ["Next.js", "TypeScript", "Tailwind CSS"],
-      thumbnailUrl: "/brand/design_reference.jpg",
-      galleryImages: ["/brand/design_reference.jpg"],
+      thumbnailUrl: "/assets/images/og-image.png",
+      galleryImages: ["/assets/images/og-image.png"],
       clientName: "",
       completionDate: "2026",
       isFeatured: false,
@@ -118,19 +118,19 @@ export default function AdminProjectsPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="font-heading text-2xl sm:text-3xl font-bold text-[#24202D]">
+          <h1 className="font-heading text-2xl sm:text-3xl font-bold text-[var(--ink)]">
             Projects & Portfolio Management
           </h1>
-          <p className="text-sm text-[#706B7D] mt-1">
+          <p className="text-sm text-[var(--slate)] mt-1">
             Publish completed case studies, configure developmental statuses, and toggle featured work.
           </p>
         </div>
 
         <button
           onClick={openNewProject}
-          className="inline-flex items-center gap-2 rounded-full bg-[#30224D] px-5 py-2.5 text-xs font-semibold text-white shadow-xs hover:bg-[#201535]"
+          className="inline-flex items-center gap-2 rounded-full bg-[var(--ink)] px-5 py-2.5 text-xs font-semibold text-white shadow-xs hover:bg-[var(--violet)]"
         >
-          <Plus className="h-4 w-4 text-[#A78BFA]" />
+          <Plus className="h-4 w-4 text-[var(--indigo)]" />
           <span>New Project Case Study</span>
         </button>
       </div>
@@ -143,9 +143,9 @@ export default function AdminProjectsPage() {
 
       {/* Editor Modal / Panel */}
       {editingProject && (
-        <div className="rounded-3xl border border-[#A78BFA]/30 bg-white p-6 sm:p-8 shadow-xl">
+        <div className="rounded-3xl border border-[var(--indigo)]/30 bg-white p-6 sm:p-8 shadow-xl">
           <div className="flex items-center justify-between pb-4 border-b border-gray-100 mb-6">
-            <h2 className="font-heading text-xl font-bold text-[#30224D]">
+            <h2 className="font-heading text-xl font-bold text-[var(--ink)]">
               {isNew ? "Create New Project" : `Edit Project: ${editingProject.title}`}
             </h2>
             <button
@@ -159,7 +159,7 @@ export default function AdminProjectsPage() {
           <form onSubmit={handleSave} className="space-y-6">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#24202D] mb-2">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[var(--ink)] mb-2">
                   Project Title *
                 </label>
                 <input
@@ -175,12 +175,12 @@ export default function AdminProjectsPage() {
                         : editingProject.slug,
                     })
                   }
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-[#FAFAFF] text-sm text-[#24202D] focus:border-[#7C3AED] focus:outline-none"
+                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-[var(--cloud)] text-sm text-[var(--ink)] focus:border-[var(--indigo)] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#24202D] mb-2">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[var(--ink)] mb-2">
                   URL Slug *
                 </label>
                 <input
@@ -188,14 +188,14 @@ export default function AdminProjectsPage() {
                   required
                   value={editingProject.slug}
                   onChange={(e) => setEditingProject({ ...editingProject, slug: e.target.value })}
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-[#FAFAFF] text-sm text-[#24202D] focus:border-[#7C3AED] focus:outline-none"
+                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-[var(--cloud)] text-sm text-[var(--ink)] focus:border-[var(--indigo)] focus:outline-none"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#24202D] mb-2">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[var(--ink)] mb-2">
                   Category *
                 </label>
                 <select
@@ -206,7 +206,7 @@ export default function AdminProjectsPage() {
                       category: e.target.value as ProjectCategory,
                     })
                   }
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-[#FAFAFF] text-sm text-[#24202D] focus:border-[#7C3AED] focus:outline-none"
+                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-[var(--cloud)] text-sm text-[var(--ink)] focus:border-[var(--indigo)] focus:outline-none"
                 >
                   {CATEGORIES.map((c) => (
                     <option key={c} value={c}>
@@ -217,7 +217,7 @@ export default function AdminProjectsPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#24202D] mb-2">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[var(--ink)] mb-2">
                   Project Status *
                 </label>
                 <select
@@ -228,7 +228,7 @@ export default function AdminProjectsPage() {
                       projectStatus: e.target.value as ProjectStatus,
                     })
                   }
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-[#FAFAFF] text-sm text-[#24202D] focus:border-[#7C3AED] focus:outline-none"
+                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-[var(--cloud)] text-sm text-[var(--ink)] focus:border-[var(--indigo)] focus:outline-none"
                 >
                   {STATUSES.map((s) => (
                     <option key={s} value={s}>
@@ -239,18 +239,18 @@ export default function AdminProjectsPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#24202D] mb-2">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[var(--ink)] mb-2">
                   Featured on Homepage?
                 </label>
                 <div className="pt-2">
-                  <label className="inline-flex items-center gap-2 cursor-pointer text-sm font-semibold text-[#30224D]">
+                  <label className="inline-flex items-center gap-2 cursor-pointer text-sm font-semibold text-[var(--ink)]">
                     <input
                       type="checkbox"
                       checked={editingProject.isFeatured}
                       onChange={(e) =>
                         setEditingProject({ ...editingProject, isFeatured: e.target.checked })
                       }
-                      className="h-4 w-4 rounded text-[#7C3AED] focus:ring-[#7C3AED]"
+                      className="h-4 w-4 rounded text-[var(--indigo)] focus:ring-[var(--indigo)]"
                     />
                     <span>Show in Featured Work Section</span>
                   </label>
@@ -259,7 +259,7 @@ export default function AdminProjectsPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#24202D] mb-2">
+              <label className="block text-xs font-bold uppercase tracking-wider text-[var(--ink)] mb-2">
                 Short Description (Listing Card) *
               </label>
               <textarea
@@ -269,12 +269,12 @@ export default function AdminProjectsPage() {
                 onChange={(e) =>
                   setEditingProject({ ...editingProject, shortDescription: e.target.value })
                 }
-                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-[#FAFAFF] text-sm text-[#24202D] focus:border-[#7C3AED] focus:outline-none"
+                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-[var(--cloud)] text-sm text-[var(--ink)] focus:border-[var(--indigo)] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#24202D] mb-2">
+              <label className="block text-xs font-bold uppercase tracking-wider text-[var(--ink)] mb-2">
                 Detailed Overview *
               </label>
               <textarea
@@ -284,13 +284,13 @@ export default function AdminProjectsPage() {
                 onChange={(e) =>
                   setEditingProject({ ...editingProject, overview: e.target.value })
                 }
-                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-[#FAFAFF] text-sm text-[#24202D] focus:border-[#7C3AED] focus:outline-none"
+                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-[var(--cloud)] text-sm text-[var(--ink)] focus:border-[var(--indigo)] focus:outline-none"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#24202D] mb-2">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[var(--ink)] mb-2">
                   Client Problem / Requirement
                 </label>
                 <textarea
@@ -299,12 +299,12 @@ export default function AdminProjectsPage() {
                   onChange={(e) =>
                     setEditingProject({ ...editingProject, problem: e.target.value })
                   }
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-[#FAFAFF] text-sm text-[#24202D] focus:border-[#7C3AED] focus:outline-none"
+                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-[var(--cloud)] text-sm text-[var(--ink)] focus:border-[var(--indigo)] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#24202D] mb-2">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[var(--ink)] mb-2">
                   Engineered Solution
                 </label>
                 <textarea
@@ -313,14 +313,14 @@ export default function AdminProjectsPage() {
                   onChange={(e) =>
                     setEditingProject({ ...editingProject, solution: e.target.value })
                   }
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-[#FAFAFF] text-sm text-[#24202D] focus:border-[#7C3AED] focus:outline-none"
+                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-[var(--cloud)] text-sm text-[var(--ink)] focus:border-[var(--indigo)] focus:outline-none"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#24202D] mb-2">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[var(--ink)] mb-2">
                   Technology Stack (Comma separated)
                 </label>
                 <input
@@ -335,12 +335,12 @@ export default function AdminProjectsPage() {
                         .filter(Boolean),
                     })
                   }
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-[#FAFAFF] text-sm text-[#24202D] focus:border-[#7C3AED] focus:outline-none"
+                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-[var(--cloud)] text-sm text-[var(--ink)] focus:border-[var(--indigo)] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#24202D] mb-2">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[var(--ink)] mb-2">
                   Client Name / Organization
                 </label>
                 <input
@@ -349,7 +349,7 @@ export default function AdminProjectsPage() {
                   onChange={(e) =>
                     setEditingProject({ ...editingProject, clientName: e.target.value })
                   }
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-[#FAFAFF] text-sm text-[#24202D] focus:border-[#7C3AED] focus:outline-none"
+                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-[var(--cloud)] text-sm text-[var(--ink)] focus:border-[var(--indigo)] focus:outline-none"
                 />
               </div>
             </div>
@@ -358,16 +358,16 @@ export default function AdminProjectsPage() {
               <button
                 type="button"
                 onClick={() => setEditingProject(null)}
-                className="px-5 py-2.5 rounded-full border border-gray-200 text-xs font-semibold text-[#706B7D] hover:bg-gray-50"
+                className="px-5 py-2.5 rounded-full border border-gray-200 text-xs font-semibold text-[var(--slate)] hover:bg-gray-50"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={saving}
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#30224D] text-xs font-bold text-white hover:bg-[#201535] disabled:opacity-50"
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[var(--ink)] text-xs font-bold text-white hover:bg-[var(--violet)] disabled:opacity-50"
               >
-                <Save className="h-3.5 w-3.5 text-[#A78BFA]" />
+                <Save className="h-3.5 w-3.5 text-[var(--indigo)]" />
                 <span>{saving ? "Saving..." : "Save Project"}</span>
               </button>
             </div>
@@ -376,10 +376,10 @@ export default function AdminProjectsPage() {
       )}
 
       {/* Projects Table */}
-      <div className="rounded-3xl border border-[#A78BFA]/20 bg-white overflow-hidden shadow-xs">
+      <div className="rounded-3xl border border-[var(--indigo)]/20 bg-white overflow-hidden shadow-xs">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs sm:text-sm">
-            <thead className="border-b border-gray-100 bg-[#FAFAFF] text-xs font-bold uppercase tracking-wider text-[#706B7D]">
+            <thead className="border-b border-gray-100 bg-[var(--cloud)] text-xs font-bold uppercase tracking-wider text-[var(--slate)]">
               <tr>
                 <th className="py-3.5 px-4">Title</th>
                 <th className="py-3.5 px-4">Category</th>
@@ -391,24 +391,24 @@ export default function AdminProjectsPage() {
             <tbody className="divide-y divide-gray-100">
               {loading ? (
                 <tr>
-                  <td colSpan={5} className="py-8 text-center text-[#706B7D]">
+                  <td colSpan={5} className="py-8 text-center text-[var(--slate)]">
                     Loading portfolio entries...
                   </td>
                 </tr>
               ) : projects.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="py-8 text-center text-[#706B7D]">
+                  <td colSpan={5} className="py-8 text-center text-[var(--slate)]">
                     No portfolio entries created yet.
                   </td>
                 </tr>
               ) : (
                 projects.map((project) => (
-                  <tr key={project.id} className="hover:bg-[#FAFAFF] transition-colors">
+                  <tr key={project.id} className="hover:bg-[var(--cloud)] transition-colors">
                     <td className="py-3.5 px-4">
-                      <div className="font-semibold text-[#24202D]">{project.title}</div>
-                      <div className="text-[11px] text-[#706B7D]">/portfolio/{project.slug}</div>
+                      <div className="font-semibold text-[var(--ink)]">{project.title}</div>
+                      <div className="text-[11px] text-[var(--slate)]">/portfolio/{project.slug}</div>
                     </td>
-                    <td className="py-3.5 px-4 text-[#24202D]">{project.category}</td>
+                    <td className="py-3.5 px-4 text-[var(--ink)]">{project.category}</td>
                     <td className="py-3.5 px-4">
                       <span
                         className={`inline-flex px-2 py-0.5 rounded-full text-[11px] font-semibold ${
@@ -424,7 +424,7 @@ export default function AdminProjectsPage() {
                     </td>
                     <td className="py-3.5 px-4">
                       {project.isFeatured ? (
-                        <span className="text-xs font-semibold text-[#7C3AED]">★ Featured</span>
+                        <span className="text-xs font-semibold text-[var(--indigo)]">★ Featured</span>
                       ) : (
                         <span className="text-xs text-gray-400">Standard</span>
                       )}
@@ -433,7 +433,7 @@ export default function AdminProjectsPage() {
                       <Link
                         href={`/portfolio/${project.slug}`}
                         target="_blank"
-                        className="text-xs text-[#706B7D] hover:underline"
+                        className="text-xs text-[var(--slate)] hover:underline"
                       >
                         View Live
                       </Link>
@@ -442,7 +442,7 @@ export default function AdminProjectsPage() {
                           setIsNew(false);
                           setEditingProject(project);
                         }}
-                        className="text-xs font-bold text-[#7C3AED] hover:underline"
+                        className="text-xs font-bold text-[var(--indigo)] hover:underline"
                       >
                         Edit
                       </button>

@@ -143,29 +143,29 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-[#F2EEFF]/60 px-4 py-12">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-[var(--cloud)] text-[var(--ink)] px-4 py-12">
       <div className="w-full max-w-md">
         {/* Header branding */}
         <div className="text-center mb-8">
           <Logo variant="horizontal" size="lg" className="justify-center" />
-          <div className="mt-4 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-[#A78BFA]/30 text-[#30224D] text-xs font-semibold shadow-xs">
-            <ShieldCheck className="h-4 w-4 text-[#7C3AED]" />
-            <span>AIVSTACK Administration Portal</span>
+          <div className="mt-4 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-[var(--ink)]/10 text-[var(--ink)] text-xs font-semibold">
+            <ShieldCheck className="h-4 w-4 text-[var(--indigo)]" />
+            <span>AiVstack Administration Portal</span>
           </div>
         </div>
 
         {/* Main Card */}
-        <div className="rounded-3xl border border-[#A78BFA]/25 bg-white p-7 sm:p-8 shadow-xl">
+        <div className="rounded-[24px] border border-[var(--ink)]/10 bg-white p-7 sm:p-8 shadow-sm">
           {/* Card Title */}
-          <div className="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#F2EEFF] text-[#7C3AED]">
+          <div className="flex items-center gap-3 mb-6 pb-4 border-b border-[var(--ink)]/8">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--indigo)]/10 text-[var(--indigo)]">
               {mode === "firebase" ? <Lock className="h-5 w-5" /> : <KeyRound className="h-5 w-5" />}
             </div>
             <div>
-              <h1 className="font-heading text-lg sm:text-xl font-bold text-[#24202D]">
+              <h1 className="font-heading text-lg sm:text-xl font-bold text-[var(--ink)]">
                 {mode === "firebase" ? "Administrator Sign In" : "Master Security Access"}
               </h1>
-              <p className="text-xs text-[#706B7D]">
+              <p className="text-xs text-[var(--slate)]">
                 {mode === "firebase"
                   ? "Sign in with your verified Firebase administrator account"
                   : "Authenticate via deployment emergency security key"}
@@ -192,51 +192,51 @@ export default function AdminLoginPage() {
           {mode === "firebase" ? (
             <form onSubmit={handleFirebaseLogin} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#24202D] mb-1.5">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--ink)] mb-1.5">
                   Admin Email
                 </label>
                 <div className="relative">
-                  <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#706B7D]" />
+                  <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--slate)]" />
                   <input
                     type="email"
                     required
                     autoFocus
-                    placeholder="admin@aivstack.com"
+                    placeholder="aivstack@gmail.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 bg-[#FAFAFF] text-sm text-[#24202D] placeholder-gray-400 focus:border-[#7C3AED] focus:outline-none focus:ring-1 focus:ring-[#7C3AED]"
+                    className="w-full pl-10 pr-4 py-3 rounded-xl border border-[var(--ink)]/15 bg-[var(--cloud)] text-sm text-[var(--ink)] placeholder:text-[var(--slate)]/60 focus:border-[var(--indigo)] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#24202D]">
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--ink)]">
                     Password
                   </label>
                   <button
                     type="button"
                     onClick={handleForgotPassword}
                     disabled={resetLoading}
-                    className="text-[11px] font-semibold text-[#7C3AED] hover:underline disabled:opacity-50"
+                    className="text-[11px] font-semibold text-[var(--indigo)] hover:underline disabled:opacity-50"
                   >
                     {resetLoading ? "Sending..." : "Forgot Password?"}
                   </button>
                 </div>
                 <div className="relative">
-                  <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#706B7D]" />
+                  <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--slate)]" />
                   <input
                     type={showPassword ? "text" : "password"}
                     required
                     placeholder="••••••••••••"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="w-full pl-10 pr-11 py-3 rounded-xl border border-gray-200 bg-[#FAFAFF] text-sm text-[#24202D] placeholder-gray-400 focus:border-[#7C3AED] focus:outline-none focus:ring-1 focus:ring-[#7C3AED]"
+                    className="w-full pl-10 pr-11 py-3 rounded-xl border border-[var(--ink)]/15 bg-[var(--cloud)] text-sm text-[var(--ink)] placeholder:text-[var(--slate)]/60 focus:border-[var(--indigo)] focus:outline-none"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-gray-400 hover:text-gray-600"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[var(--slate)] hover:text-[var(--ink)]"
                     tabIndex={-1}
                   >
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -247,7 +247,7 @@ export default function AdminLoginPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#30224D] px-6 py-3.5 text-sm font-semibold text-white shadow-md hover:bg-[#201535] transition-all disabled:opacity-50 mt-2"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[var(--indigo)] hover:bg-[var(--violet)] px-6 py-3.5 text-sm font-semibold text-white transition-colors disabled:opacity-50 mt-2"
               >
                 {loading ? (
                   <span>Authenticating with Firebase...</span>
@@ -259,7 +259,7 @@ export default function AdminLoginPage() {
                 )}
               </button>
 
-              <div className="pt-4 text-center border-t border-gray-100">
+              <div className="pt-4 text-center border-t border-[var(--ink)]/8">
                 <button
                   type="button"
                   onClick={() => {
@@ -267,9 +267,9 @@ export default function AdminLoginPage() {
                     setError("");
                     setResetSuccess("");
                   }}
-                  className="text-xs text-[#706B7D] hover:text-[#30224D] font-medium"
+                  className="text-xs text-[var(--slate)] hover:text-[var(--ink)] font-medium"
                 >
-                  Need emergency access? Use <span className="underline font-semibold text-[#7C3AED]">Security Key</span>
+                  Need emergency access? Use <span className="underline font-semibold text-[var(--indigo)]">Security Key</span>
                 </button>
               </div>
             </form>
@@ -277,11 +277,11 @@ export default function AdminLoginPage() {
             /* Fallback Form: Master Key */
             <form onSubmit={handleMasterKeyLogin} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#24202D] mb-1.5">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--ink)] mb-1.5">
                   Deployment Security Key
                 </label>
                 <div className="relative">
-                  <KeyRound className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#706B7D]" />
+                  <KeyRound className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--slate)]" />
                   <input
                     type="password"
                     required
@@ -289,7 +289,7 @@ export default function AdminLoginPage() {
                     placeholder="Enter security key..."
                     value={masterKey}
                     onChange={(e) => setMasterKey(e.target.value)}
-                    className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 bg-[#FAFAFF] text-sm text-[#24202D] focus:border-[#7C3AED] focus:outline-none focus:ring-1 focus:ring-[#7C3AED]"
+                    className="w-full pl-10 pr-4 py-3 rounded-xl border border-[var(--ink)]/15 bg-[var(--cloud)] text-sm text-[var(--ink)] focus:border-[var(--indigo)] focus:outline-none"
                   />
                 </div>
               </div>
@@ -297,12 +297,12 @@ export default function AdminLoginPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#30224D] px-6 py-3.5 text-sm font-semibold text-white shadow-md hover:bg-[#201535] transition-all disabled:opacity-50"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[var(--indigo)] hover:bg-[var(--violet)] px-6 py-3.5 text-sm font-semibold text-white transition-colors disabled:opacity-50"
               >
                 {loading ? <span>Verifying Key...</span> : <span>Verify & Access Console</span>}
               </button>
 
-              <div className="pt-4 text-center border-t border-gray-100">
+              <div className="pt-4 text-center border-t border-[var(--ink)]/8">
                 <button
                   type="button"
                   onClick={() => {
@@ -310,18 +310,17 @@ export default function AdminLoginPage() {
                     setError("");
                     setResetSuccess("");
                   }}
-                  className="text-xs text-[#706B7D] hover:text-[#30224D] font-medium"
+                  className="text-xs text-[var(--slate)] hover:text-[var(--ink)] font-medium"
                 >
-                  Return to <span className="underline font-semibold text-[#7C3AED]">Firebase Account Login</span>
+                  Return to <span className="underline font-semibold text-[var(--indigo)]">Firebase Account Login</span>
                 </button>
               </div>
             </form>
           )}
         </div>
 
-        {/* Security badge at footer */}
-        <p className="mt-8 text-center text-xs text-[#706B7D]">
-          Protected by Google Firebase Authentication & 256-bit SSL session encryption.
+        <p className="mt-8 text-center text-xs text-[var(--slate)]">
+          Protected by Google Firebase Authentication.
         </p>
       </div>
     </div>

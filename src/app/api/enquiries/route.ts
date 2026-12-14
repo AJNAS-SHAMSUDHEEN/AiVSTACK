@@ -7,23 +7,21 @@ export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
 
-    const {
-      fullName,
-      email,
-      country,
-      company,
-      serviceId,
-      projectTitle,
-      description,
-      budgetRange,
-      expectedDeadline,
-      referenceUrl,
-    } = body;
+    const fullName = body.fullName || body.name;
+    const email = body.email;
+    const country = body.country || "India";
+    const company = body.company;
+    const serviceId = body.serviceId || body.service;
+    const projectTitle = body.projectTitle;
+    const description = body.description || body.message;
+    const budgetRange = body.budgetRange;
+    const expectedDeadline = body.expectedDeadline;
+    const referenceUrl = body.referenceUrl;
 
     // Strict validation
-    if (!fullName || !email || !country || !description) {
+    if (!fullName || !email || !description) {
       return NextResponse.json(
-        { error: "Missing required fields (fullName, email, country, description)" },
+        { error: "Missing required fields (fullName, email, description)" },
         { status: 400 }
       );
     }

@@ -1,91 +1,90 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown, HelpCircle } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { MotionReveal } from "@/components/ui/MotionReveal";
 
 export function FaqSection() {
-  const [openIdx, setOpenIdx] = useState<number | null>(0); // First item open by default matching screenshot
+  const [openIdx, setOpenIdx] = useState<number | null>(0);
 
   const FAQS = [
     {
-      q: "What core technologies and frameworks does AIVSTACK specialize in?",
-      a: "We specialize in modern, typed, high-performance tech stacks: Next.js 16 (React 19, TypeScript) for ultra-fast web platforms; Flutter & Dart for native iOS and Android mobile apps; Python (FastAPI, PyTorch) for custom AI pipelines; and PostgreSQL, SQLite, and Supabase for ACID-compliant data persistence.",
+      q: "What technologies does AiVstack use to build products?",
+      a: "We work with Next.js, React, and TypeScript for fast web platforms; Flutter and Dart for cross-platform Android and iOS apps; Python and FastAPI for backend APIs and automation; and PostgreSQL, Firestore, or SQLite depending on your product needs.",
     },
     {
-      q: "How does your 5-step development methodology ensure predictable delivery?",
-      a: "Our structured 5-stage sprint methodology (Discovery, Strategy, Design & Build, Launch, and Improve) guarantees aligned expectations and clear deliverables. We run iterative weekly sprints with interactive staging previews, ensuring zero scope surprises.",
+      q: "How does your Talk, Plan, Build, Launch process work?",
+      a: "We start by talking through your goals, agree on a clear plan and feature scope, build in regular testable milestones, and launch after thorough checks across mobile and desktop devices.",
     },
     {
-      q: "Can you develop completely offline-first applications with on-device AI?",
-      a: "Yes. As demonstrated in our Personal Money Manager case study, we architect zero-cloud applications that operate 100% on-device. All sensitive data is stored in encrypted local SQLite databases, and natural language queries are parsed locally in <5ms without sending data to third-party servers.",
+      q: "Can you build offline-first mobile apps?",
+      a: "Yes. For example, our Personal Money Manager app stores data locally on the device using SQLite so users can track transactions reliably even without an active internet connection.",
     },
     {
-      q: "How do you handle intellectual property (IP) and code ownership?",
-      a: "You retain 100% exclusive intellectual property ownership of all custom source code, design assets, database schemas, and documentation produced during the engagement. We sign mutual Non-Disclosure Agreements (NDAs) prior to technical discovery.",
+      q: "Who owns the source code and design assets after launch?",
+      a: "You receive full ownership of the custom source code, databases, and design assets produced for your project.",
     },
     {
-      q: "What post-launch maintenance, security retainers, and SLA support do you offer?",
-      a: "We provide tailored monthly maintenance retainers covering framework version upgrades, vulnerability patching, database backups, uptime monitoring, and continuous feature development with guaranteed SLA turnaround times.",
+      q: "Do you provide support after the website or app goes live?",
+      a: "Yes. We help with deployment, updates, bug fixes, and new feature additions after launch so your software keeps running smoothly.",
     },
   ];
 
   return (
-    <section className="py-20 sm:py-28 bg-[#F4F9F6] border-b border-gray-100">
+    <section className="py-16 sm:py-24 bg-[var(--surface-alt)]/80 border-b border-white/10">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <MotionReveal>
-          <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-16">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#00A859]">
-              GOT QUESTIONS?
+          <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
+            <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--cyan)]">
+              Common Questions
             </span>
-            <h2 className="mt-2 font-heading text-3xl sm:text-4xl md:text-5xl font-black text-gray-950 tracking-tight leading-[1.12]">
-              Frequently Asked Questions
+            <h2 className="mt-2 font-heading text-3xl sm:text-4xl font-bold text-white tracking-tight leading-tight">
+              Frequently asked questions
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-gray-600 leading-relaxed">
-              Transparent answers regarding our engineering standards, project pricing, and post-launch SLA commitments.
+            <p className="mt-3 text-sm sm:text-base text-[var(--muted-on-dark)] leading-relaxed">
+              Clear answers on how we work, what technologies we use, and what you receive.
             </p>
           </div>
         </MotionReveal>
 
-        {/* Interactive Accordion Stack (Matching Screenshot) */}
-        <div className="space-y-4">
+        <div className="space-y-3.5">
           {FAQS.map((faq, idx) => {
             const isOpen = openIdx === idx;
             return (
-              <MotionReveal key={idx} delay={idx * 0.08}>
-                <div
-                  className={`rounded-2xl border transition-all duration-300 bg-white overflow-hidden ${
-                    isOpen
-                      ? "border-[#00A859]/50 shadow-md ring-1 ring-[#00A859]/20"
-                      : "border-gray-200/80 hover:border-gray-300 shadow-xs"
-                  }`}
+              <div
+                key={idx}
+                className={`rounded-[20px] border transition-colors duration-200 bg-[var(--card-dark)] overflow-hidden ${
+                  isOpen
+                    ? "border-[var(--cyan)]/40"
+                    : "border-white/10 hover:border-white/20"
+                }`}
+              >
+                <button
+                  type="button"
+                  onClick={() => setOpenIdx(isOpen ? null : idx)}
+                  className="w-full flex items-center justify-between p-5 sm:p-6 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cyan)]"
+                  aria-expanded={isOpen}
                 >
-                  <button
-                    onClick={() => setOpenIdx(isOpen ? null : idx)}
-                    className="w-full flex items-center justify-between p-6 text-left focus:outline-none"
-                    aria-expanded={isOpen}
+                  <span className="font-heading text-sm sm:text-base font-bold text-white pr-4">
+                    {faq.q}
+                  </span>
+                  <span
+                    className={`h-8 w-8 shrink-0 rounded-full flex items-center justify-center transition-transform duration-200 ${
+                      isOpen
+                        ? "bg-[var(--indigo)] text-[var(--cyan)] rotate-180"
+                        : "bg-[var(--ink)] text-[var(--muted-on-dark)]"
+                    }`}
                   >
-                    <span className="font-heading text-base sm:text-lg font-bold text-gray-950 pr-4">
-                      {faq.q}
-                    </span>
-                    <span
-                      className={`h-8 w-8 shrink-0 rounded-full flex items-center justify-center transition-transform duration-300 ${
-                        isOpen
-                          ? "bg-[#E6F7EF] text-[#00A859] rotate-180"
-                          : "bg-gray-100 text-gray-500"
-                      }`}
-                    >
-                      <ChevronDown className="h-4 w-4" />
-                    </span>
-                  </button>
+                    <ChevronDown className="h-4 w-4" />
+                  </span>
+                </button>
 
-                  {isOpen && (
-                    <div className="px-6 pb-6 pt-1 text-sm sm:text-base text-gray-600 leading-relaxed border-t border-gray-100/80">
-                      {faq.a}
-                    </div>
-                  )}
-                </div>
-              </MotionReveal>
+                {isOpen && (
+                  <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-0 text-sm text-[var(--muted-on-dark)] leading-relaxed border-t border-white/10">
+                    <div className="pt-4">{faq.a}</div>
+                  </div>
+                )}
+              </div>
             );
           })}
         </div>

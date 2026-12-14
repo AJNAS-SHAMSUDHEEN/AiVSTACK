@@ -1,164 +1,91 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, FolderGit2, Star, ShieldCheck, Rocket } from "lucide-react";
-import { motion } from "framer-motion";
-import { HeroVisual } from "./HeroVisual";
-
-const SERVICES_LIST = [
-  "DIGITAL",
-  "SOFTWARE",
-  "WEB & APP",
-  "AI & AUTOMATION",
-  "FINTECH",
-  "CLOUD TECH",
-  "FULL-STACK",
-];
-
-function TypewriterService() {
-  const [currentWordIndex, setCurrentWordIndex] = useState(0);
-  const [currentText, setCurrentText] = useState("DIGITAL");
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [typingSpeed, setTypingSpeed] = useState(120);
-
-  useEffect(() => {
-    const activeWord = SERVICES_LIST[currentWordIndex];
-
-    const timer = setTimeout(() => {
-      if (!isDeleting) {
-        // Typing forward
-        if (currentText.length < activeWord.length) {
-          setCurrentText(activeWord.slice(0, currentText.length + 1));
-          setTypingSpeed(100);
-        } else {
-          // Pause when word complete
-          setTypingSpeed(2000);
-          setIsDeleting(true);
-        }
-      } else {
-        // Deleting backward
-        if (currentText.length > 0) {
-          setCurrentText(activeWord.slice(0, currentText.length - 1));
-          setTypingSpeed(50);
-        } else {
-          // Move to next word
-          setIsDeleting(false);
-          setCurrentWordIndex((prev) => (prev + 1) % SERVICES_LIST.length);
-          setTypingSpeed(350);
-        }
-      }
-    }, typingSpeed);
-
-    return () => clearTimeout(timer);
-  }, [currentText, isDeleting, currentWordIndex, typingSpeed]);
-
-  return (
-    <span className="text-[#00A859] inline-flex items-center flex-nowrap align-baseline">
-      <span className="text-[#00A859] select-none">[&nbsp;</span>
-      <span className="relative text-[#00A859] font-black tracking-tight">
-        {currentText}
-        <motion.span
-          animate={{ opacity: [1, 0] }}
-          transition={{ repeat: Infinity, duration: 0.75, ease: "linear" }}
-          className="inline-block w-[3px] sm:w-[4px] md:w-[5px] h-[0.78em] bg-[#00A859] ml-1 align-baseline rounded-full shadow-[0_0_8px_rgba(0,168,89,0.8)]"
-        />
-      </span>
-      <span className="text-[#00A859] select-none">&nbsp;]</span>
-    </span>
-  );
-}
+import { ArrowUpRight, MessageCircle } from "lucide-react";
+import { MotionReveal } from "@/components/ui/MotionReveal";
+import { DottedBrandMark } from "@/components/home/DottedBrandMark";
 
 export function Hero() {
-  const METRICS = [
-    {
-      number: "150+",
-      label: "Projects Delivered",
-      icon: FolderGit2,
-    },
-    {
-      number: "98%",
-      label: "Client Satisfaction",
-      icon: Star,
-    },
-    {
-      number: "10+",
-      label: "Years Combined Expertise",
-      icon: ShieldCheck,
-    },
-    {
-      number: "100%",
-      label: "On-Time Sprint Handover",
-      icon: Rocket,
-    },
-  ];
-
   return (
-    <section className="relative overflow-hidden pt-6 pb-12 md:pt-10 md:pb-16 bg-white border-b border-gray-100">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Top Row: Left Headline + CTA & Right 3D Robot - Perfectly Vertically Centered */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          {/* Left Column: Kicker, Heading & CTAs */}
-          <div className="lg:col-span-7 space-y-5 sm:space-y-6">
-            {/* Kicker / Subtitle Tag */}
-            <div className="inline-flex items-center gap-2">
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#00A859]">
-                INNOVATION • TECHNOLOGY • CREATIVITY
-              </span>
-            </div>
+    <section className="relative overflow-hidden bg-[var(--ink)]/75 text-white py-10 sm:py-14 lg:py-16 border-b border-white/10">
+      {/* Soft indigo circles in two opposite corners */}
+      <div
+        className="pointer-events-none absolute -top-32 -left-32 h-80 w-80 sm:h-[420px] sm:w-[420px] rounded-full bg-[var(--indigo)]/30 blur-3xl"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute -bottom-36 -right-32 h-80 w-80 sm:h-[460px] sm:w-[460px] rounded-full bg-[var(--violet)]/25 blur-3xl"
+        aria-hidden="true"
+      />
 
-            {/* Giant Heading with dynamic Typewriter animation inside [ ] */}
-            <h1 className="font-heading text-4xl sm:text-6xl md:text-7xl font-black text-gray-950 tracking-tight leading-[1.12] uppercase">
-              WE ARE A <br />
-              <TypewriterService />
-              <br />
-              AGENCY
-            </h1>
+      {/* Very faint large logo mark watermark */}
+      <div
+        className="pointer-events-none absolute left-[-8%] bottom-[-10%] opacity-[0.035] select-none"
+        aria-hidden="true"
+      >
+        <Image
+          src="/assets/logos/mark.svg"
+          alt=""
+          width={512}
+          height={512}
+          className="h-72 w-72 sm:h-[400px] sm:w-[400px] object-contain"
+          priority
+        />
+      </div>
 
-            {/* CTA Action Buttons */}
-            <div className="flex flex-wrap items-center gap-4 pt-1">
-              <Link
-                href="/start-a-project"
-                className="inline-flex items-center gap-2.5 rounded-full bg-[#00A859] hover:bg-[#008f4c] px-8 py-3.5 text-xs sm:text-sm font-bold text-white uppercase tracking-wider shadow-md hover:shadow-lg hover:scale-102 active:scale-98 transition-all duration-300"
-              >
-                <span>Get a Quote</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
-              <Link
-                href="/services"
-                className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white hover:border-gray-300 hover:bg-gray-50 px-8 py-3.5 text-xs sm:text-sm font-bold text-gray-800 transition-all duration-300"
-              >
-                <span>Explore Services</span>
-              </Link>
-            </div>
-          </div>
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-4 items-center">
+          {/* Left Column: Larger Headline & Pill CTAs reducing horizontal gap */}
+          <div className="lg:col-span-7 space-y-6">
+            <MotionReveal delay={0.05}>
+              <h1 className="font-heading text-4xl sm:text-6xl lg:text-[66px] xl:text-[74px] font-bold tracking-tight leading-[1.06] text-white">
+                Your idea, built into{" "}
+                <span className="text-[var(--cyan)]">software.</span>
+              </h1>
+            </MotionReveal>
 
-          {/* Right Column: 3D Robot Visual (Vertically Centered Beside Headline) */}
-          <div className="lg:col-span-5 flex justify-center lg:justify-end">
-            <HeroVisual />
-          </div>
-        </div>
+            <MotionReveal delay={0.1}>
+              <p className="text-base sm:text-xl text-[var(--muted-on-dark)] max-w-2xl leading-relaxed">
+                AiVstack builds Custom Business Software, Website Design, Mobile App Development,
+                and AI Video Ads for growing businesses in Kerala and beyond.
+              </p>
+            </MotionReveal>
 
-        {/* Bottom Metric Row: 4 Pillars of Excellence */}
-        <div className="mt-10 pt-8 border-t border-gray-100 grid grid-cols-2 lg:grid-cols-4 gap-6">
-          {METRICS.map((metric, idx) => {
-            const Icon = metric.icon;
-            return (
-              <div key={idx} className="flex items-center gap-3.5 group">
-                <div className="h-12 w-12 shrink-0 rounded-full bg-[#E6F7EF] text-[#00A859] flex items-center justify-center border border-[#00A859]/20 transition-transform duration-300 group-hover:scale-110">
-                  <Icon className="h-6 w-6" />
-                </div>
-                <div>
-                  <div className="font-heading text-xl sm:text-2xl font-black text-gray-950 leading-none">
-                    {metric.number}
-                  </div>
-                  <div className="text-xs text-gray-500 font-medium mt-1.5 leading-tight">
-                    {metric.label}
-                  </div>
-                </div>
+            <MotionReveal delay={0.15}>
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5 pt-2">
+                <Link
+                  href="/start-a-project"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--indigo)] hover:bg-[var(--violet)] px-7 py-3.5 text-sm font-semibold text-white transition-colors"
+                >
+                  <span>Start a Project</span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </Link>
+
+                <a
+                  href="https://wa.me/918921202909"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-[var(--card-dark)] hover:border-[var(--cyan)]/60 px-7 py-3.5 text-sm font-semibold text-white transition-colors"
+                >
+                  <MessageCircle className="h-4 w-4 text-[var(--cyan)]" />
+                  <span>Chat on WhatsApp</span>
+                </a>
+
+                <Link
+                  href="/services"
+                  className="inline-flex items-center justify-center rounded-full px-5 py-3.5 text-sm font-semibold text-[var(--muted-on-dark)] hover:text-white transition-colors"
+                >
+                  Explore Services
+                </Link>
               </div>
-            );
-          })}
+            </MotionReveal>
+          </div>
+
+          {/* Right Column: Large Open Interactive Dotted Brand Mark */}
+          <div className="lg:col-span-5 flex items-center justify-center lg:justify-start">
+            <DottedBrandMark />
+          </div>
         </div>
       </div>
     </section>

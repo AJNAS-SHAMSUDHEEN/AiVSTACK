@@ -125,33 +125,33 @@ function EnquiriesView() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-heading text-2xl sm:text-3xl font-bold text-[#24202D]">
+        <h1 className="font-heading text-2xl sm:text-3xl font-bold text-[var(--ink)]">
           Enquiries & Project Pipeline
         </h1>
-        <p className="text-sm text-[#706B7D] mt-1">
+        <p className="text-sm text-[var(--slate)] mt-1">
           Review inbound briefs, update statuses, record internal notes, and schedule client follow-ups.
         </p>
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-[#A78BFA]/20 shadow-xs">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-[var(--indigo)]/20 shadow-xs">
         <div className="relative flex-1">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#706B7D]" />
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--slate)]" />
           <input
             type="text"
             placeholder="Search by client name, email, company, or project title..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 text-xs sm:text-sm rounded-xl border border-gray-200 bg-[#FAFAFF] focus:border-[#7C3AED] focus:outline-none"
+            className="w-full pl-10 pr-4 py-2 text-xs sm:text-sm rounded-xl border border-gray-200 bg-[var(--cloud)] focus:border-[var(--indigo)] focus:outline-none"
           />
         </div>
 
         <div className="flex items-center gap-2">
-          <Filter className="h-4 w-4 text-[#706B7D]" />
+          <Filter className="h-4 w-4 text-[var(--slate)]" />
           <select
             value={selectedStatus}
             onChange={(e) => setSelectedStatus(e.target.value)}
-            className="text-xs sm:text-sm rounded-xl border border-gray-200 bg-[#FAFAFF] px-3 py-2 font-medium text-[#24202D] focus:border-[#7C3AED] focus:outline-none"
+            className="text-xs sm:text-sm rounded-xl border border-gray-200 bg-[var(--cloud)] px-3 py-2 font-medium text-[var(--ink)] focus:border-[var(--indigo)] focus:outline-none"
           >
             <option value="All">All Statuses ({enquiries.length})</option>
             {STATUS_LIST.map((st) => (
@@ -167,10 +167,10 @@ function EnquiriesView() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Table Area */}
         <div className={`${activeEnquiry ? "lg:col-span-7" : "lg:col-span-12"} transition-all`}>
-          <div className="rounded-3xl border border-[#A78BFA]/20 bg-white overflow-hidden shadow-xs">
+          <div className="rounded-3xl border border-[var(--indigo)]/20 bg-white overflow-hidden shadow-xs">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs sm:text-sm">
-                <thead className="border-b border-gray-100 bg-[#FAFAFF] text-xs font-bold uppercase tracking-wider text-[#706B7D]">
+                <thead className="border-b border-gray-100 bg-[var(--cloud)] text-xs font-bold uppercase tracking-wider text-[var(--slate)]">
                   <tr>
                     <th className="py-3.5 px-4">Client</th>
                     <th className="py-3.5 px-4">Service</th>
@@ -182,13 +182,13 @@ function EnquiriesView() {
                 <tbody className="divide-y divide-gray-100">
                   {loading ? (
                     <tr>
-                      <td colSpan={5} className="py-8 text-center text-[#706B7D]">
+                      <td colSpan={5} className="py-8 text-center text-[var(--slate)]">
                         Loading enquiries...
                       </td>
                     </tr>
                   ) : filtered.length === 0 ? (
                     <tr>
-                      <td colSpan={5} className="py-8 text-center text-[#706B7D]">
+                      <td colSpan={5} className="py-8 text-center text-[var(--slate)]">
                         No enquiries match the current criteria.
                       </td>
                     </tr>
@@ -201,21 +201,21 @@ function EnquiriesView() {
                           onClick={() => selectEnquiry(enq)}
                           className={`cursor-pointer transition-colors ${
                             isSelected
-                              ? "bg-[#F2EEFF]/80 font-medium"
-                              : "hover:bg-[#FAFAFF]"
+                              ? "bg-[var(--cloud)]/80 font-medium"
+                              : "hover:bg-[var(--cloud)]"
                           }`}
                         >
                           <td className="py-3.5 px-4">
-                            <div className="font-semibold text-[#24202D]">{enq.fullName}</div>
-                            <div className="text-[11px] text-[#706B7D]">{enq.email}</div>
+                            <div className="font-semibold text-[var(--ink)]">{enq.fullName}</div>
+                            <div className="text-[11px] text-[var(--slate)]">{enq.email}</div>
                           </td>
-                          <td className="py-3.5 px-4 text-[#24202D]">{enq.serviceTitle}</td>
-                          <td className="py-3.5 px-4 text-[#706B7D] text-xs">{enq.budgetRange}</td>
+                          <td className="py-3.5 px-4 text-[var(--ink)]">{enq.serviceTitle}</td>
+                          <td className="py-3.5 px-4 text-[var(--slate)] text-xs">{enq.budgetRange}</td>
                           <td className="py-3.5 px-4">
                             <span
                               className={`inline-flex px-2 py-0.5 rounded-full text-[11px] font-semibold ${
                                 enq.status === "New"
-                                  ? "bg-purple-100 text-[#7C3AED]"
+                                  ? "bg-purple-100 text-[var(--indigo)]"
                                   : enq.status === "Approved"
                                   ? "bg-emerald-100 text-emerald-800"
                                   : enq.status === "Rejected"
@@ -226,7 +226,7 @@ function EnquiriesView() {
                               {enq.status}
                             </span>
                           </td>
-                          <td className="py-3.5 px-4 text-right text-xs text-[#706B7D]">
+                          <td className="py-3.5 px-4 text-right text-xs text-[var(--slate)]">
                             {new Date(enq.createdAt).toLocaleDateString()}
                           </td>
                         </tr>
@@ -241,13 +241,13 @@ function EnquiriesView() {
 
         {/* Detail Drawer */}
         {activeEnquiry && (
-          <div className="lg:col-span-5 rounded-3xl border border-[#A78BFA]/30 bg-white p-6 sm:p-7 shadow-lg space-y-6">
+          <div className="lg:col-span-5 rounded-3xl border border-[var(--indigo)]/30 bg-white p-6 sm:p-7 shadow-lg space-y-6">
             <div className="flex items-center justify-between pb-4 border-b border-gray-100">
               <div>
-                <span className="text-xs font-mono font-semibold text-[#7C3AED]">
+                <span className="text-xs font-mono font-semibold text-[var(--indigo)]">
                   {activeEnquiry.id}
                 </span>
-                <h3 className="font-heading text-lg font-bold text-[#24202D]">
+                <h3 className="font-heading text-lg font-bold text-[var(--ink)]">
                   Enquiry Dossier
                 </h3>
               </div>
@@ -260,24 +260,24 @@ function EnquiriesView() {
             </div>
 
             {/* Client Card */}
-            <div className="space-y-2 text-xs sm:text-sm bg-[#FAFAFF] p-4 rounded-2xl border border-gray-100">
-              <div className="flex items-center gap-2 text-[#24202D] font-bold">
-                <User className="h-4 w-4 text-[#7C3AED]" />
+            <div className="space-y-2 text-xs sm:text-sm bg-[var(--cloud)] p-4 rounded-2xl border border-gray-100">
+              <div className="flex items-center gap-2 text-[var(--ink)] font-bold">
+                <User className="h-4 w-4 text-[var(--indigo)]" />
                 <span>{activeEnquiry.fullName}</span>
               </div>
-              <div className="flex items-center gap-2 text-[#706B7D]">
+              <div className="flex items-center gap-2 text-[var(--slate)]">
                 <Mail className="h-4 w-4" />
-                <a href={`mailto:${activeEnquiry.email}`} className="hover:underline text-[#7C3AED]">
+                <a href={`mailto:${activeEnquiry.email}`} className="hover:underline text-[var(--indigo)]">
                   {activeEnquiry.email}
                 </a>
               </div>
               {activeEnquiry.company && (
-                <div className="flex items-center gap-2 text-[#706B7D]">
+                <div className="flex items-center gap-2 text-[var(--slate)]">
                   <Building className="h-4 w-4" />
                   <span>{activeEnquiry.company}</span>
                 </div>
               )}
-              <div className="flex items-center gap-2 text-[#706B7D]">
+              <div className="flex items-center gap-2 text-[var(--slate)]">
                 <Globe className="h-4 w-4" />
                 <span>{activeEnquiry.country}</span>
               </div>
@@ -285,18 +285,18 @@ function EnquiriesView() {
 
             {/* Project Specs */}
             <div>
-              <h4 className="text-xs font-bold uppercase tracking-wider text-[#706B7D] mb-1">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-[var(--slate)] mb-1">
                 Project Title & Scope
               </h4>
-              <div className="font-semibold text-[#24202D] text-sm">
+              <div className="font-semibold text-[var(--ink)] text-sm">
                 {activeEnquiry.projectTitle}
               </div>
-              <div className="mt-2 text-xs sm:text-sm text-[#706B7D] whitespace-pre-wrap bg-gray-50 p-3 rounded-xl border border-gray-100 leading-relaxed">
+              <div className="mt-2 text-xs sm:text-sm text-[var(--slate)] whitespace-pre-wrap bg-gray-50 p-3 rounded-xl border border-gray-100 leading-relaxed">
                 {activeEnquiry.description}
               </div>
-              <div className="mt-3 flex flex-wrap gap-4 text-xs font-medium text-[#706B7D]">
-                <span>Budget: <strong className="text-[#30224D]">{activeEnquiry.budgetRange}</strong></span>
-                <span>Deadline: <strong className="text-[#30224D]">{activeEnquiry.expectedDeadline || "Flexible"}</strong></span>
+              <div className="mt-3 flex flex-wrap gap-4 text-xs font-medium text-[var(--slate)]">
+                <span>Budget: <strong className="text-[var(--ink)]">{activeEnquiry.budgetRange}</strong></span>
+                <span>Deadline: <strong className="text-[var(--ink)]">{activeEnquiry.expectedDeadline || "Flexible"}</strong></span>
               </div>
               {activeEnquiry.referenceUrl && (
                 <div className="mt-2 text-xs">
@@ -304,7 +304,7 @@ function EnquiriesView() {
                     href={activeEnquiry.referenceUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#7C3AED] hover:underline inline-flex items-center gap-1"
+                    className="text-[var(--indigo)] hover:underline inline-flex items-center gap-1"
                   >
                     <span>Reference Link</span>
                     <ExternalLink className="h-3 w-3" />
@@ -316,13 +316,13 @@ function EnquiriesView() {
             {/* Management Controls */}
             <div className="space-y-4 pt-4 border-t border-gray-100">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#24202D] mb-1.5">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[var(--ink)] mb-1.5">
                   Update Pipeline Status
                 </label>
                 <select
                   value={statusVal}
                   onChange={(e) => setStatusVal(e.target.value as Enquiry["status"])}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-[#FAFAFF] text-xs sm:text-sm font-semibold text-[#30224D] focus:border-[#7C3AED] focus:outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-[var(--cloud)] text-xs sm:text-sm font-semibold text-[var(--ink)] focus:border-[var(--indigo)] focus:outline-none"
                 >
                   {STATUS_LIST.map((st) => (
                     <option key={st} value={st}>
@@ -333,19 +333,19 @@ function EnquiriesView() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#24202D] mb-1.5">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[var(--ink)] mb-1.5">
                   Follow-Up Reminder Date
                 </label>
                 <input
                   type="date"
                   value={followUpVal}
                   onChange={(e) => setFollowUpVal(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-xl border border-gray-200 bg-[#FAFAFF] text-xs sm:text-sm text-[#24202D] focus:border-[#7C3AED] focus:outline-none"
+                  className="w-full px-3.5 py-2 rounded-xl border border-gray-200 bg-[var(--cloud)] text-xs sm:text-sm text-[var(--ink)] focus:border-[var(--indigo)] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#24202D] mb-1.5">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[var(--ink)] mb-1.5">
                   Internal Notes (Confidential)
                 </label>
                 <textarea
@@ -353,7 +353,7 @@ function EnquiriesView() {
                   placeholder="Record client discussions, quote details, or action items..."
                   value={notesVal}
                   onChange={(e) => setNotesVal(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-[#FAFAFF] text-xs sm:text-sm text-[#24202D] focus:border-[#7C3AED] focus:outline-none leading-relaxed"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-[var(--cloud)] text-xs sm:text-sm text-[var(--ink)] focus:border-[var(--indigo)] focus:outline-none leading-relaxed"
                 />
                 <span className="text-[10px] text-gray-400">
                   Notes are strictly private to AIVSTACK administration.
@@ -365,9 +365,9 @@ function EnquiriesView() {
                   type="button"
                   onClick={handleUpdate}
                   disabled={saving}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#30224D] px-6 py-2.5 text-xs font-bold text-white hover:bg-[#201535] transition-all disabled:opacity-50"
+                  className="inline-flex items-center gap-2 rounded-full bg-[var(--ink)] px-6 py-2.5 text-xs font-bold text-white hover:bg-[var(--violet)] transition-all disabled:opacity-50"
                 >
-                  <Save className="h-3.5 w-3.5 text-[#A78BFA]" />
+                  <Save className="h-3.5 w-3.5 text-[var(--indigo)]" />
                   <span>{saving ? "Saving Changes..." : "Save Dossier"}</span>
                 </button>
 

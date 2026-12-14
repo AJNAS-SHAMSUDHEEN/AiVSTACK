@@ -46,8 +46,8 @@ export default function AdminDashboardPage() {
   if (loading) {
     return (
       <div className="py-20 text-center">
-        <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-[#A78BFA] border-t-transparent" />
-        <p className="mt-3 text-xs font-semibold text-[#706B7D]">Fetching Database Records...</p>
+        <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-[var(--indigo)] border-t-transparent" />
+        <p className="mt-3 text-xs font-semibold text-[var(--slate)]">Fetching Database Records...</p>
       </div>
     );
   }
@@ -57,17 +57,17 @@ export default function AdminDashboardPage() {
       {/* Top Welcome Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="font-heading text-2xl sm:text-3xl font-bold text-[#24202D]">
+          <h1 className="font-heading text-2xl sm:text-3xl font-bold text-[var(--ink)]">
             Executive Dashboard
           </h1>
-          <p className="text-sm text-[#706B7D] mt-1">
+          <p className="text-sm text-[var(--slate)] mt-1">
             Real-time operations, inbound project pipelines, and portfolio status.
           </p>
         </div>
 
         <Link
           href="/admin/enquiries"
-          className="inline-flex items-center gap-2 rounded-full bg-[#30224D] px-5 py-2.5 text-xs font-semibold text-white shadow-xs hover:bg-[#201535] transition-colors"
+          className="inline-flex items-center gap-2 rounded-full bg-[var(--ink)] px-5 py-2.5 text-xs font-semibold text-white shadow-xs hover:bg-[var(--violet)] transition-colors"
         >
           <span>Manage Enquiries</span>
           <ArrowRight className="h-3.5 w-3.5" />
@@ -76,24 +76,24 @@ export default function AdminDashboardPage() {
 
       {/* Metrics Row (Strictly DB-Backed) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
-        <div className="rounded-2xl border border-[#A78BFA]/20 bg-white p-5 shadow-xs">
-          <span className="block text-xs font-bold uppercase tracking-wider text-[#706B7D]">
+        <div className="rounded-2xl border border-[var(--indigo)]/20 bg-white p-5 shadow-xs">
+          <span className="block text-xs font-bold uppercase tracking-wider text-[var(--slate)]">
             Total Enquiries
           </span>
-          <div className="mt-2 text-2xl font-bold text-[#24202D] font-mono">
+          <div className="mt-2 text-2xl font-bold text-[var(--ink)] font-mono">
             {totalEnquiries}
           </div>
-          <span className="text-[11px] text-[#706B7D] mt-1 block">All recorded submissions</span>
+          <span className="text-[11px] text-[var(--slate)] mt-1 block">All recorded submissions</span>
         </div>
 
         <div className="rounded-2xl border border-purple-200 bg-purple-50/50 p-5 shadow-xs">
-          <span className="block text-xs font-bold uppercase tracking-wider text-[#7C3AED]">
+          <span className="block text-xs font-bold uppercase tracking-wider text-[var(--indigo)]">
             New / Unreviewed
           </span>
-          <div className="mt-2 text-2xl font-bold text-[#7C3AED] font-mono">
+          <div className="mt-2 text-2xl font-bold text-[var(--indigo)] font-mono">
             {newEnquiries}
           </div>
-          <span className="text-[11px] text-[#7C3AED] mt-1 block">Requires action</span>
+          <span className="text-[11px] text-[var(--indigo)] mt-1 block">Requires action</span>
         </div>
 
         <div className="rounded-2xl border border-blue-200 bg-blue-50/50 p-5 shadow-xs">
@@ -117,49 +117,49 @@ export default function AdminDashboardPage() {
         </div>
 
         <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-xs">
-          <span className="block text-xs font-bold uppercase tracking-wider text-[#706B7D]">
+          <span className="block text-xs font-bold uppercase tracking-wider text-[var(--slate)]">
             Completed
           </span>
-          <div className="mt-2 text-2xl font-bold text-[#24202D] font-mono">
+          <div className="mt-2 text-2xl font-bold text-[var(--ink)] font-mono">
             {completedProjects}
           </div>
-          <span className="text-[11px] text-[#706B7D] mt-1 block">Commercial deliveries</span>
+          <span className="text-[11px] text-[var(--slate)] mt-1 block">Commercial deliveries</span>
         </div>
 
         <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-xs">
-          <span className="block text-xs font-bold uppercase tracking-wider text-[#706B7D]">
+          <span className="block text-xs font-bold uppercase tracking-wider text-[var(--slate)]">
             Total Portfolio
           </span>
-          <div className="mt-2 text-2xl font-bold text-[#24202D] font-mono">
+          <div className="mt-2 text-2xl font-bold text-[var(--ink)] font-mono">
             {totalPortfolio}
           </div>
-          <span className="text-[11px] text-[#706B7D] mt-1 block">Published entries</span>
+          <span className="text-[11px] text-[var(--slate)] mt-1 block">Published entries</span>
         </div>
       </div>
 
       {/* Recent Enquiries Quick Table */}
-      <div className="rounded-3xl border border-[#A78BFA]/20 bg-white p-6 sm:p-8 shadow-xs">
+      <div className="rounded-3xl border border-[var(--indigo)]/20 bg-white p-6 sm:p-8 shadow-xs">
         <div className="flex items-center justify-between mb-6">
           <div>
-            <h2 className="font-heading text-lg font-bold text-[#30224D]">
+            <h2 className="font-heading text-lg font-bold text-[var(--ink)]">
               Recent Incoming Project Enquiries
             </h2>
-            <p className="text-xs text-[#706B7D]">Latest client brief submissions</p>
+            <p className="text-xs text-[var(--slate)]">Latest client brief submissions</p>
           </div>
           <Link
             href="/admin/enquiries"
-            className="text-xs font-semibold text-[#7C3AED] hover:underline"
+            className="text-xs font-semibold text-[var(--indigo)] hover:underline"
           >
             View All ({enquiries.length}) →
           </Link>
         </div>
 
         {enquiries.length === 0 ? (
-          <p className="text-sm text-[#706B7D] py-6 text-center">No enquiries recorded yet.</p>
+          <p className="text-sm text-[var(--slate)] py-6 text-center">No enquiries recorded yet.</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs sm:text-sm">
-              <thead className="border-b border-gray-100 bg-[#FAFAFF] text-xs font-bold uppercase tracking-wider text-[#706B7D]">
+              <thead className="border-b border-gray-100 bg-[var(--cloud)] text-xs font-bold uppercase tracking-wider text-[var(--slate)]">
                 <tr>
                   <th className="py-3 px-4">Client</th>
                   <th className="py-3 px-4">Service</th>
@@ -171,20 +171,20 @@ export default function AdminDashboardPage() {
               </thead>
               <tbody className="divide-y divide-gray-100">
                 {enquiries.slice(0, 5).map((enq) => (
-                  <tr key={enq.id} className="hover:bg-[#FAFAFF]/80 transition-colors">
+                  <tr key={enq.id} className="hover:bg-[var(--cloud)]/80 transition-colors">
                     <td className="py-3.5 px-4">
-                      <div className="font-semibold text-[#24202D]">{enq.fullName}</div>
-                      <div className="text-[11px] text-[#706B7D]">{enq.email}</div>
+                      <div className="font-semibold text-[var(--ink)]">{enq.fullName}</div>
+                      <div className="text-[11px] text-[var(--slate)]">{enq.email}</div>
                     </td>
-                    <td className="py-3.5 px-4 font-medium text-[#24202D]">
+                    <td className="py-3.5 px-4 font-medium text-[var(--ink)]">
                       {enq.serviceTitle}
                     </td>
-                    <td className="py-3.5 px-4 text-[#706B7D]">{enq.budgetRange}</td>
+                    <td className="py-3.5 px-4 text-[var(--slate)]">{enq.budgetRange}</td>
                     <td className="py-3.5 px-4">
                       <span
                         className={`inline-flex px-2.5 py-0.5 rounded-full text-xs font-semibold ${
                           enq.status === "New"
-                            ? "bg-purple-100 text-[#7C3AED]"
+                            ? "bg-purple-100 text-[var(--indigo)]"
                             : enq.status === "Approved"
                             ? "bg-emerald-100 text-emerald-800"
                             : "bg-blue-100 text-blue-800"
@@ -193,13 +193,13 @@ export default function AdminDashboardPage() {
                         {enq.status}
                       </span>
                     </td>
-                    <td className="py-3.5 px-4 text-[#706B7D] text-xs">
+                    <td className="py-3.5 px-4 text-[var(--slate)] text-xs">
                       {new Date(enq.createdAt).toLocaleDateString()}
                     </td>
                     <td className="py-3.5 px-4 text-right">
                       <Link
                         href={`/admin/enquiries?id=${enq.id}`}
-                        className="text-xs font-semibold text-[#7C3AED] hover:underline"
+                        className="text-xs font-semibold text-[var(--indigo)] hover:underline"
                       >
                         Open Details
                       </Link>
