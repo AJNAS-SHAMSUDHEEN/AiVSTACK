@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { FloatingWhatsAppButton } from "@/components/layout/FloatingWhatsAppButton";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://aivstack.com"),
@@ -73,6 +74,7 @@ export default function RootLayout({
         <div className="flex min-h-full flex-col">
           {children}
         </div>
+        <FloatingWhatsAppButton />
       </body>
     </html>
   );
