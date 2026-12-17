@@ -46,7 +46,7 @@ export function ResourcesCatalog({ initialResources }: { initialResources: Resou
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by title or Instagram keyword (e.g. TOUR)..."
             aria-label="Search free resources"
-            className="w-full rounded-full border border-white/15 bg-[var(--card-dark)] pl-11 pr-10 py-3 text-sm text-white placeholder:text-[var(--muted-on-dark)]/60 focus:border-[var(--cyan)] focus:outline-none"
+            className="w-full rounded-full border border-[#94A3B8]/25 bg-[#1C2541] pl-11 pr-10 py-3 text-sm text-white placeholder:text-[var(--muted-on-dark)]/65 focus:border-[var(--cyan)] focus:outline-none"
           />
           {searchQuery && (
             <button
@@ -77,8 +77,8 @@ export function ResourcesCatalog({ initialResources }: { initialResources: Resou
                 onClick={() => setSelectedType(filter.id)}
                 className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs sm:text-sm font-semibold transition-colors ${
                   active
-                    ? "bg-[var(--indigo)] text-white"
-                    : "bg-[var(--card-dark)] border border-white/10 text-[var(--muted-on-dark)] hover:text-white hover:border-[var(--cyan)]/40"
+                    ? "bg-[var(--indigo)] text-white border border-white/15"
+                    : "bg-[#1C2541] border border-[#94A3B8]/25 text-[var(--muted-on-dark)] hover:text-white hover:border-[var(--cyan)]/50"
                 }`}
               >
                 <span>{filter.label}</span>
@@ -97,7 +97,7 @@ export function ResourcesCatalog({ initialResources }: { initialResources: Resou
 
       {/* Responsive Grid (1 col phone, 2 tablet, 3 desktop) */}
       {filtered.length === 0 ? (
-        <div className="rounded-[24px] border border-white/10 bg-[var(--card-dark)] p-10 text-center space-y-3">
+        <div className="rounded-[24px] border border-[#94A3B8]/25 bg-[#1C2541] p-10 text-center space-y-3">
           <p className="font-heading text-lg font-bold text-white">
             No matching resources found
           </p>
