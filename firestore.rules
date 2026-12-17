@@ -62,7 +62,30 @@ rules_version = '2';
 //   - instagramUrl: string (optional, 0-500 chars)
 //   - tagline: string (optional, 0-500 chars)
 //   - brandDescriptor: string (optional, 0-500 chars)
+//   - resourcesInitialized: bool (optional)
 //   - updatedAt: string | timestamp (optional)
+//
+// Collection: resources
+// Document ID: slug or resource ID
+// Fields:
+//   - title: string (required, 1-200 chars)
+//   - titleMl: string (optional, 0-300 chars)
+//   - slug: string (required, 1-120 chars, URL-safe regex ^[a-z0-9]+(?:-[a-z0-9]+)*$)
+//   - summary: string (required, 1-1000 chars)
+//   - summaryMl: string (optional, 0-1500 chars)
+//   - type: string (required, in ['prompt', 'pdf', 'file', 'link'])
+//   - tag: string (optional, 0-100 chars)
+//   - keyword: string (required, 1-60 chars)
+//   - steps: list (optional, <= 25 items)
+//   - content: string (optional, 0-30000 chars)
+//   - fileUrl: string (optional, 0-2000 chars)
+//   - linkUrl: string (optional, 0-2000 chars)
+//   - note: string (optional, 0-2000 chars)
+//   - reelUrl: string (optional, 0-2000 chars)
+//   - coverImageUrl: string (optional, 0-2000 chars)
+//   - published: bool (required)
+//   - createdAt: string | timestamp (optional, 0-50 chars if string)
+//   - updatedAt: string | timestamp (optional, 0-50 chars if string)
 //
 // ===============================================================
 
@@ -243,7 +266,7 @@ service cloud.firestore {
         data.keys().hasOnly([
           'companyEmail', 'whatsappContact', 'phoneNumber', 'address',
           'githubUrl', 'linkedinUrl', 'twitterUrl', 'instagramUrl',
-          'tagline', 'brandDescriptor', 'updatedAt'
+          'tagline', 'brandDescriptor', 'resourcesInitialized', 'updatedAt'
         ]) &&
         isValidOptionalString('companyEmail', 0, 150) &&
         isValidOptionalString('whatsappContact', 0, 50) &&
@@ -255,6 +278,40 @@ service cloud.firestore {
         isValidOptionalString('instagramUrl', 0, 500) &&
         isValidOptionalString('tagline', 0, 500) &&
         isValidOptionalString('brandDescriptor', 0, 500) &&
+        (!('resourcesInitialized' in data) || data.resourcesInitialized is bool) &&
+        isValidTimestampOrString('updatedAt')
+      );
+    }
+
+    // Resource schema validator
+    function isValidResource(data) {
+      return (
+        data.keys().hasAll(['title', 'slug', 'summary', 'type', 'keyword', 'published']) &&
+        data.keys().hasOnly([
+          'title', 'titleMl', 'slug', 'summary', 'summaryMl',
+          'type', 'tag', 'keyword', 'steps', 'content',
+          'fileUrl', 'linkUrl', 'note', 'reelUrl', 'coverImageUrl',
+          'published', 'createdAt', 'updatedAt'
+        ]) &&
+        validStringLength('title', 1, 200) &&
+        isValidOptionalString('titleMl', 0, 300) &&
+        validStringLength('slug', 1, 120) &&
+        data.slug.matches('^[a-z0-9]+(?:-[a-z0-9]+)*$') &&
+        validStringLength('summary', 1, 1000) &&
+        isValidOptionalString('summaryMl', 0, 1500) &&
+        data.type is string &&
+        data.type in ['prompt', 'pdf', 'file', 'link'] &&
+        isValidOptionalString('tag', 0, 100) &&
+        validStringLength('keyword', 1, 60) &&
+        (!('steps' in data) || isValidList(data.steps, 25)) &&
+        isValidOptionalString('content', 0, 30000) &&
+        isValidOptionalString('fileUrl', 0, 2000) &&
+        isValidOptionalString('linkUrl', 0, 2000) &&
+        isValidOptionalString('note', 0, 2000) &&
+        isValidOptionalString('reelUrl', 0, 2000) &&
+        isValidOptionalString('coverImageUrl', 0, 2000) &&
+        data.published is bool &&
+        isValidTimestampOrString('createdAt') &&
         isValidTimestampOrString('updatedAt')
       );
     }
@@ -295,7 +352,17 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
-    // 4. Default Deny all other collections
+    // 4. Resources collection
+    // - Public read only when published == true; admins can read all
+    // - Authenticated admin write (create, update, delete)
+    match /resources/{resourceId} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow create: if isAdmin() && isValidResource(request.resource.data);
+      allow update: if isAdmin() && isValidResource(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // 5. Default Deny all other collections
     match /{document=**} {
       allow read, write: if false;
     }

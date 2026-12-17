@@ -201,7 +201,7 @@ export default function AdminLoginPage() {
                     type="email"
                     required
                     autoFocus
-                    placeholder="aivstack@gmail.com"
+                    placeholder="Enter your email ID"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     className="w-full pl-10 pr-4 py-3 rounded-xl border border-[var(--ink)]/15 bg-[var(--cloud)] text-sm text-[var(--ink)] placeholder:text-[var(--slate)]/60 focus:border-[var(--indigo)] focus:outline-none"

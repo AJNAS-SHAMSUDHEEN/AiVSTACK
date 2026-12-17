@@ -123,6 +123,11 @@ export function Footer() {
                   </Link>
                 </li>
                 <li>
+                  <Link href="/resources" className="text-[var(--muted-on-dark)] hover:text-white transition-colors">
+                    Resources
+                  </Link>
+                </li>
+                <li>
                   <Link href="/process" className="text-[var(--muted-on-dark)] hover:text-white transition-colors">
                     Our Process
                   </Link>

@@ -15,6 +15,7 @@ import {
   X,
   Shield,
   UserCheck,
+  Sparkles,
 } from "lucide-react";
 import { auth } from "@/lib/firebase/config";
 import { signOut, onAuthStateChanged } from "firebase/auth";
@@ -22,6 +23,7 @@ import { signOut, onAuthStateChanged } from "firebase/auth";
 const NAV_ITEMS = [
   { name: "Dashboard Overview", href: "/admin", icon: LayoutDashboard },
   { name: "Enquiries & Pipeline", href: "/admin/enquiries", icon: Inbox },
+  { name: "Resources", href: "/admin/resources", icon: Sparkles },
   { name: "Projects & Portfolio", href: "/admin/projects", icon: FolderGit2 },
   { name: "Website Settings", href: "/admin/settings", icon: Settings },
 ];

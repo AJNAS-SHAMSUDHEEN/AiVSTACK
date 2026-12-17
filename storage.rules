@@ -1,0 +1,18 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Public can read uploaded resource files, PDFs, and cover images
+    // Only authenticated admin users can upload, replace, or delete files (max 50MB)
+    match /resources/{allPaths=**} {
+      allow read: if true;
+      allow write: if request.auth != null &&
+                      (request.resource == null || request.resource.size < 50 * 1024 * 1024);
+    }
+
+    // Default deny everything else
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

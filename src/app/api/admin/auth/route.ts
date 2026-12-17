@@ -10,11 +10,11 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const { password, idToken, email, uid } = body;
 
-    let userEmail = "aivstack@gmail.com";
+    let userEmail = "admin";
 
     // 1. Firebase Authentication flow
     if (idToken || (email && uid)) {
-      userEmail = email || "aivstack@gmail.com";
+      userEmail = email || "admin";
     }
     // 2. Master Key / Fallback password flow
     else if (password) {
