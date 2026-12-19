@@ -1,5 +1,10 @@
 export type ResourceType = "prompt" | "pdf" | "file" | "link";
 
+export interface ResourceScriptItem {
+  title: string;
+  content: string;
+}
+
 export interface ResourceItem {
   id: string;
   title: string;
@@ -10,14 +15,17 @@ export interface ResourceItem {
   type: ResourceType;
   tag: string;
   keyword: string;
+  guide?: string;
   steps: string[];
   content: string;
+  scripts?: ResourceScriptItem[];
   fileUrl: string;
   linkUrl: string;
   note: string;
   reelUrl: string;
   coverImageUrl: string;
   published: boolean;
+  pinned?: boolean;
   createdAt: string;
   updatedAt: string;
 }
@@ -34,21 +42,65 @@ export const DEFAULT_SEED_RESOURCE: ResourceItem = {
   type: "prompt",
   tag: "AI Simulation",
   keyword: "TOUR",
+  guide: "",
   steps: [
     "Copy the prompt",
     "Paste it in Claude and attach your house plan image",
     "Open the HTML file Claude gives you on your phone",
   ],
   content: "PASTE_HOME_TOUR_PROMPT_HERE",
+  scripts: [],
   fileUrl: "",
   linkUrl: "",
   note: "This is a simulation to understand the layout, not an exact architectural drawing.",
   reelUrl: "",
   coverImageUrl: "",
   published: true,
+  pinned: false,
   createdAt: "2026-12-17T00:00:00.000Z",
   updatedAt: "2026-12-17T00:00:00.000Z",
 };
+
+/**
+ * Sorts pinned resources first, then orders each group newest-first by createdAt.
+ */
+export function sortResources(items: ResourceItem[]): ResourceItem[] {
+  return [...items].sort((a, b) => {
+    const pinDiff = Number(Boolean(b.pinned)) - Number(Boolean(a.pinned));
+    if (pinDiff !== 0) return pinDiff;
+    return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+  });
+}
+
+/**
+ * Returns normalized named scripts for prompt/script resources,
+ * keeping backward compatibility with legacy single-`content` items.
+ */
+export function getResourceScripts(resource: ResourceItem): ResourceScriptItem[] {
+  const fromArray = Array.isArray(resource.scripts)
+    ? resource.scripts
+        .filter((s) => s && typeof s.content === "string" && s.content.trim().length > 0)
+        .map((s, idx) => ({
+          title: (s.title || "").trim() || `Script ${idx + 1}`,
+          content: s.content,
+        }))
+    : [];
+
+  if (fromArray.length > 0) {
+    return fromArray;
+  }
+
+  if (resource.content && resource.content.trim().length > 0) {
+    return [
+      {
+        title: resource.title?.trim() || "Prompt / Script",
+        content: resource.content,
+      },
+    ];
+  }
+
+  return [];
+}
 
 export function slugifyResourceTitle(input: string): string {
   return input

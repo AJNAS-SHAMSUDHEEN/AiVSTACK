@@ -19,6 +19,7 @@ import {
   AlertCircle,
   CheckCircle2,
   Search,
+  Pin,
 } from "lucide-react";
 import { auth } from "@/lib/firebase/config";
 import {
@@ -29,12 +30,14 @@ import {
   getSafeUrl,
   isValidSlug,
   slugifyResourceTitle,
+  sortResources,
 } from "@/lib/resources";
 import {
   deleteAdminResource,
   getAllAdminResources,
   saveAdminResource,
   seedDefaultResourceToFirestore,
+  toggleResourcePinned,
   toggleResourcePublished,
   uploadResourceFile,
 } from "@/lib/firebase/resources";
@@ -50,14 +53,17 @@ const EMPTY_DRAFT: ResourceItem = {
   type: "prompt",
   tag: "",
   keyword: "",
+  guide: "",
   steps: ["Copy the prompt", "Open your tool and paste it"],
   content: "",
+  scripts: [{ title: "Script 1", content: "" }],
   fileUrl: "",
   linkUrl: "",
   note: "",
   reelUrl: "",
   coverImageUrl: "",
   published: true,
+  pinned: false,
   createdAt: "",
   updatedAt: "",
 };
@@ -140,6 +146,7 @@ export default function AdminResourcesPage() {
     setDraft({
       ...EMPTY_DRAFT,
       steps: ["Copy the prompt", "Paste and run it"],
+      scripts: [{ title: "Script 1", content: "" }],
     });
     setErrorMsg("");
     setSuccessMsg("");
@@ -149,8 +156,16 @@ export default function AdminResourcesPage() {
     setIsNew(false);
     setSlugTouched(true);
     setPreviousSlug(item.slug);
+    const initialScripts =
+      item.scripts && item.scripts.length > 0
+        ? item.scripts.map((s) => ({ ...s }))
+        : item.content.trim()
+          ? [{ title: item.title || "Main Script", content: item.content }]
+          : [{ title: "Script 1", content: "" }];
     setDraft({
       ...item,
+      guide: item.guide || "",
+      scripts: initialScripts,
       steps: item.steps.length > 0 ? [...item.steps] : [],
     });
     setErrorMsg("");
@@ -194,6 +209,53 @@ export default function AdminResourcesPage() {
     const [moved] = next.splice(index, 1);
     next.splice(target, 0, moved);
     setDraft({ ...draft, steps: next });
+  };
+
+  const addScript = () => {
+    if (!draft) return;
+    const current = draft.scripts || [];
+    setDraft({
+      ...draft,
+      scripts: [...current, { title: `Script ${current.length + 1}`, content: "" }],
+    });
+  };
+
+  const updateScriptField = (index: number, field: "title" | "content", value: string) => {
+    if (!draft) return;
+    const next = [...(draft.scripts || [])];
+    if (!next[index]) return;
+    next[index] = { ...next[index], [field]: value };
+    setDraft({
+      ...draft,
+      scripts: next,
+      content: next[0]?.content ?? draft.content,
+    });
+  };
+
+  const removeScript = (index: number) => {
+    if (!draft) return;
+    const current = draft.scripts || [];
+    if (current.length <= 1) return;
+    const next = current.filter((_, idx) => idx !== index);
+    setDraft({
+      ...draft,
+      scripts: next,
+      content: next[0]?.content ?? "",
+    });
+  };
+
+  const moveScript = (index: number, direction: -1 | 1) => {
+    if (!draft) return;
+    const current = [...(draft.scripts || [])];
+    const target = index + direction;
+    if (target < 0 || target >= current.length) return;
+    const [moved] = current.splice(index, 1);
+    current.splice(target, 0, moved);
+    setDraft({
+      ...draft,
+      scripts: current,
+      content: current[0]?.content ?? draft.content,
+    });
   };
 
   const handleFileUpload = async (
@@ -240,8 +302,14 @@ export default function AdminResourcesPage() {
     if (!item.summary.trim()) return "Summary is required.";
     if (!item.keyword.trim()) return "Instagram keyword is required (e.g. TOUR).";
 
-    if (item.type === "prompt" && !item.content.trim()) {
-      return "Prompt text is required for Prompt resources.";
+    if (item.type === "prompt") {
+      const validScripts = (item.scripts || []).filter((s) => s.content.trim().length > 0);
+      if (validScripts.length === 0 && !item.content.trim()) {
+        return "Add at least one script / prompt text for Prompt resources.";
+      }
+      if (validScripts.some((s) => !s.title.trim())) {
+        return "Please enter a name for every script you added.";
+      }
     }
     if ((item.type === "pdf" || item.type === "file") && !getSafeUrl(item.fileUrl)) {
       return "A valid http/https file URL (or uploaded file) is required.";
@@ -275,9 +343,11 @@ export default function AdminResourcesPage() {
     try {
       const saved = await saveAdminResource(draft, isNew);
       if (isNew) {
-        setResources((prev) => [saved, ...prev]);
+        setResources((prev) => sortResources([saved, ...prev]));
       } else {
-        setResources((prev) => prev.map((r) => (r.id === saved.id ? saved : r)));
+        setResources((prev) =>
+          sortResources(prev.map((r) => (r.id === saved.id ? saved : r)))
+        );
       }
       await revalidatePublicPages(saved.slug, previousSlug);
       setDraft(null);
@@ -312,6 +382,32 @@ export default function AdminResourcesPage() {
       );
     } catch (err: unknown) {
       setErrorMsg(err instanceof Error ? err.message : "Failed to update publish status.");
+    }
+  };
+
+  const handleTogglePinned = async (item: ResourceItem) => {
+    setErrorMsg("");
+    setSuccessMsg("");
+    const nextPinned = !Boolean(item.pinned);
+    try {
+      await toggleResourcePinned(item.id, nextPinned);
+      setResources((prev) =>
+        sortResources(
+          prev.map((r) =>
+            r.id === item.id
+              ? { ...r, pinned: nextPinned, updatedAt: new Date().toISOString() }
+              : r
+          )
+        )
+      );
+      await revalidatePublicPages(item.slug);
+      setSuccessMsg(
+        nextPinned
+          ? `"${item.title}" is now pinned to the top of /resources.`
+          : `"${item.title}" was unpinned.`
+      );
+    } catch (err: unknown) {
+      setErrorMsg(err instanceof Error ? err.message : "Failed to update pin status.");
     }
   };
 
@@ -573,20 +669,106 @@ export default function AdminResourcesPage() {
                 </div>
               </div>
 
+              {/* Prominent Guide / Explanation */}
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[var(--ink)] mb-1.5">
+                  How to Do This / Explanation (Shown Big at Top)
+                </label>
+                <textarea
+                  rows={4}
+                  placeholder="Write a clear explanation on how this resource works and how visitors should use it (shown prominently at the top of the resource page)..."
+                  value={draft.guide || ""}
+                  onChange={(e) => setDraft({ ...draft, guide: e.target.value })}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-[var(--cloud)] text-sm text-[var(--ink)] focus:border-[var(--indigo)] focus:outline-none"
+                />
+              </div>
+
               {/* Dynamic Type-Specific Fields */}
               {draft.type === "prompt" && (
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[var(--ink)] mb-1.5">
-                    Prompt Content *
-                  </label>
-                  <textarea
-                    rows={7}
-                    required
-                    placeholder="Paste the full AI prompt here..."
-                    value={draft.content}
-                    onChange={(e) => setDraft({ ...draft, content: e.target.value })}
-                    className="w-full px-3.5 py-3 rounded-xl border border-gray-200 bg-[var(--cloud)] font-mono text-xs sm:text-sm text-[var(--ink)] focus:border-[var(--indigo)] focus:outline-none"
-                  />
+                <div className="rounded-2xl border border-gray-200 bg-[var(--cloud)] p-4 space-y-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                      <span className="text-xs font-bold uppercase tracking-wider text-[var(--ink)]">
+                        Scripts / Prompts *
+                      </span>
+                      <p className="text-[11px] text-[var(--slate)]">
+                        Add one or multiple named scripts. Each gets its own Copy button.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={addScript}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-white border border-gray-200 px-3.5 py-1.5 text-xs font-semibold text-[var(--indigo)] hover:border-[var(--indigo)] w-fit"
+                    >
+                      <Plus className="h-3.5 w-3.5" />
+                      <span>Add Script</span>
+                    </button>
+                  </div>
+
+                  <div className="space-y-4">
+                    {(draft.scripts || []).map((script, idx) => (
+                      <div
+                        key={idx}
+                        className="rounded-2xl border border-gray-200 bg-white p-4 space-y-3"
+                      >
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                          <div className="flex items-center gap-2 flex-1">
+                            <span className="inline-flex h-6 px-2 items-center justify-center rounded-full bg-[var(--cloud)] text-[11px] font-bold text-[var(--indigo)] shrink-0">
+                              #{idx + 1}
+                            </span>
+                            <input
+                              type="text"
+                              required
+                              placeholder={`Script ${idx + 1} Name (e.g. Step 1 Prompt)`}
+                              value={script.title}
+                              onChange={(e) => updateScriptField(idx, "title", e.target.value)}
+                              className="flex-1 px-3 py-2 rounded-xl border border-gray-200 bg-[var(--cloud)] text-xs sm:text-sm font-semibold text-[var(--ink)] focus:border-[var(--indigo)] focus:outline-none"
+                            />
+                          </div>
+
+                          <div className="flex items-center gap-1.5 self-end sm:self-auto">
+                            <button
+                              type="button"
+                              onClick={() => moveScript(idx, -1)}
+                              disabled={idx === 0}
+                              className="p-1.5 rounded-lg border border-gray-200 bg-white text-gray-600 disabled:opacity-30"
+                              aria-label="Move script up"
+                            >
+                              <ArrowUp className="h-3.5 w-3.5" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => moveScript(idx, 1)}
+                              disabled={idx === (draft.scripts?.length || 0) - 1}
+                              className="p-1.5 rounded-lg border border-gray-200 bg-white text-gray-600 disabled:opacity-30"
+                              aria-label="Move script down"
+                            >
+                              <ArrowDown className="h-3.5 w-3.5" />
+                            </button>
+                            {(draft.scripts?.length || 0) > 1 && (
+                              <button
+                                type="button"
+                                onClick={() => removeScript(idx)}
+                                className="p-1.5 rounded-lg border border-red-200 bg-white text-red-600 hover:bg-red-50"
+                                aria-label="Remove script"
+                              >
+                                <Trash2 className="h-3.5 w-3.5" />
+                              </button>
+                            )}
+                          </div>
+                        </div>
+
+                        <textarea
+                          rows={5}
+                          required
+                          placeholder="Paste script or AI prompt content here..."
+                          value={script.content}
+                          onChange={(e) => updateScriptField(idx, "content", e.target.value)}
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-[var(--cloud)] font-mono text-xs sm:text-sm text-[var(--ink)] focus:border-[var(--indigo)] focus:outline-none"
+                        />
+                      </div>
+                    ))}
+                  </div>
                 </div>
               )}
 
@@ -756,16 +938,31 @@ export default function AdminResourcesPage() {
                 />
               </div>
 
-              <div className="flex items-center justify-between pt-2 border-t border-gray-100">
-                <label className="inline-flex items-center gap-2.5 text-sm font-semibold text-[var(--ink)] cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={draft.published}
-                    onChange={(e) => setDraft({ ...draft, published: e.target.checked })}
-                    className="h-4 w-4 accent-[var(--indigo)]"
-                  />
-                  <span>Published (visible to visitors at /resources)</span>
-                </label>
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 border-t border-gray-100">
+                <div className="flex flex-wrap items-center gap-5">
+                  <label className="inline-flex items-center gap-2.5 text-sm font-semibold text-[var(--ink)] cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={draft.published}
+                      onChange={(e) => setDraft({ ...draft, published: e.target.checked })}
+                      className="h-4 w-4 accent-[var(--indigo)]"
+                    />
+                    <span>Published (visible at /resources)</span>
+                  </label>
+
+                  <label className="inline-flex items-center gap-2.5 text-sm font-semibold text-[var(--ink)] cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={Boolean(draft.pinned)}
+                      onChange={(e) => setDraft({ ...draft, pinned: e.target.checked })}
+                      className="h-4 w-4 accent-[var(--indigo)]"
+                    />
+                    <span className="inline-flex items-center gap-1">
+                      <Pin className="h-3.5 w-3.5 text-[var(--indigo)]" />
+                      <span>Pin to Top</span>
+                    </span>
+                  </label>
+                </div>
 
                 <div className="flex items-center gap-3">
                   <button
@@ -894,7 +1091,15 @@ export default function AdminResourcesPage() {
                 filteredList.map((item) => (
                   <tr key={item.id} className="hover:bg-[var(--cloud)]/60">
                     <td className="py-4 px-5">
-                      <div className="font-semibold text-[var(--ink)]">{item.title}</div>
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="font-semibold text-[var(--ink)]">{item.title}</span>
+                        {item.pinned && (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-[var(--indigo)]/10 border border-[var(--indigo)]/25 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[var(--indigo)]">
+                            <Pin className="h-2.5 w-2.5" />
+                            <span>Pinned</span>
+                          </span>
+                        )}
+                      </div>
                       <div className="text-[11px] font-mono text-[var(--slate)]">
                         /resources/{item.slug}
                       </div>
@@ -932,6 +1137,18 @@ export default function AdminResourcesPage() {
                     </td>
                     <td className="py-4 px-5 text-right">
                       <div className="inline-flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => handleTogglePinned(item)}
+                          className={`p-2 rounded-lg transition-colors ${
+                            item.pinned
+                              ? "text-[var(--indigo)] bg-[var(--indigo)]/10 hover:bg-[var(--indigo)]/20"
+                              : "text-[var(--slate)] hover:text-[var(--indigo)] hover:bg-[var(--cloud)]"
+                          }`}
+                          title={item.pinned ? "Unpin from top" : "Pin to top"}
+                        >
+                          <Pin className="h-4 w-4" />
+                        </button>
                         {item.published && (
                           <Link
                             href={`/resources/${item.slug}`}

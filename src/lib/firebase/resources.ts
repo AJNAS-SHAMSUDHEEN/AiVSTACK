@@ -14,8 +14,10 @@ import { db, storage } from "./config";
 import {
   DEFAULT_SEED_RESOURCE,
   ResourceItem,
+  ResourceScriptItem,
   ResourceType,
   slugifyResourceTitle,
+  sortResources,
 } from "@/lib/resources";
 
 const RESOURCES_COLLECTION = "resources";
@@ -37,6 +39,17 @@ function toIsoString(val: unknown): string {
   return new Date().toISOString();
 }
 
+function normalizeScripts(raw: unknown): ResourceScriptItem[] {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .filter((entry): entry is Record<string, unknown> => Boolean(entry && typeof entry === "object"))
+    .map((entry) => ({
+      title: String(entry.title || "").trim(),
+      content: String(entry.content || ""),
+    }))
+    .filter((entry) => entry.content.trim().length > 0 || entry.title.length > 0);
+}
+
 function normalizeResourceDoc(id: string, data: Record<string, unknown>): ResourceItem {
   const rawType = String(data.type || "prompt").toLowerCase();
   const type: ResourceType =
@@ -52,23 +65,20 @@ function normalizeResourceDoc(id: string, data: Record<string, unknown>): Resour
     type,
     tag: String(data.tag || ""),
     keyword: String(data.keyword || ""),
+    guide: String(data.guide || ""),
     steps: Array.isArray(data.steps) ? data.steps.map((s) => String(s)) : [],
     content: String(data.content || ""),
+    scripts: normalizeScripts(data.scripts),
     fileUrl: String(data.fileUrl || ""),
     linkUrl: String(data.linkUrl || ""),
     note: String(data.note || ""),
     reelUrl: String(data.reelUrl || ""),
     coverImageUrl: String(data.coverImageUrl || ""),
     published: Boolean(data.published),
+    pinned: Boolean(data.pinned),
     createdAt: toIsoString(data.createdAt),
     updatedAt: toIsoString(data.updatedAt),
   };
-}
-
-function sortNewestFirst(items: ResourceItem[]): ResourceItem[] {
-  return [...items].sort(
-    (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-  );
 }
 
 /**
@@ -92,7 +102,7 @@ export async function getPublishedResources(): Promise<ResourceItem[]> {
     );
 
     if (items.length > 0) {
-      return sortNewestFirst(items);
+      return sortResources(items);
     }
 
     const isInitialized =
@@ -128,7 +138,7 @@ export async function getAllAdminResources(): Promise<{
     getDoc(doc(db, SETTINGS_COLLECTION, SETTINGS_DOC_ID)).catch(() => null),
   ]);
 
-  const items = sortNewestFirst(
+  const items = sortResources(
     snapshot.docs.map((d) => normalizeResourceDoc(d.id, d.data() as Record<string, unknown>))
   );
   const initialized = Boolean(
@@ -159,6 +169,21 @@ export async function saveAdminResource(
   const now = new Date().toISOString();
   const docId = input.id?.trim() || input.slug.trim();
 
+  const cleanedScripts =
+    input.type === "prompt"
+      ? (input.scripts || [])
+          .map((s, idx) => ({
+            title: s.title.trim() || `Script ${idx + 1}`,
+            content: s.content,
+          }))
+          .filter((s) => s.content.trim().length > 0)
+      : [];
+
+  const primaryContent =
+    input.type === "prompt"
+      ? cleanedScripts[0]?.content ?? input.content
+      : input.content.trim();
+
   const payload: Omit<ResourceItem, "id"> = {
     title: input.title.trim(),
     titleMl: input.titleMl.trim(),
@@ -168,14 +193,17 @@ export async function saveAdminResource(
     type: input.type,
     tag: input.tag.trim(),
     keyword: input.keyword.trim(),
+    guide: (input.guide || "").trim(),
     steps: input.steps.map((s) => s.trim()).filter(Boolean),
-    content: input.type === "prompt" ? input.content : input.content.trim(),
+    content: primaryContent,
+    scripts: cleanedScripts,
     fileUrl: input.fileUrl.trim(),
     linkUrl: input.linkUrl.trim(),
     note: input.note.trim(),
     reelUrl: input.reelUrl.trim(),
     coverImageUrl: input.coverImageUrl.trim(),
     published: Boolean(input.published),
+    pinned: Boolean(input.pinned),
     createdAt: isNew ? now : input.createdAt || now,
     updatedAt: now,
   };
@@ -189,7 +217,11 @@ export async function saveAdminResource(
   };
 }
 
-export async function toggleResourcePublished(id: string, published: boolean): Promise<void> {
+async function updateResourceBooleanFlag(
+  id: string,
+  field: "published" | "pinned",
+  value: boolean
+): Promise<void> {
   const docRef = doc(db, RESOURCES_COLLECTION, id);
   const existing = await getDoc(docRef);
   if (!existing.exists()) {
@@ -199,12 +231,20 @@ export async function toggleResourcePublished(id: string, published: boolean): P
     docRef,
     {
       ...existing.data(),
-      published,
+      [field]: value,
       updatedAt: new Date().toISOString(),
     },
     { merge: true }
   );
   await markResourcesInitialized();
+}
+
+export async function toggleResourcePublished(id: string, published: boolean): Promise<void> {
+  await updateResourceBooleanFlag(id, "published", published);
+}
+
+export async function toggleResourcePinned(id: string, pinned: boolean): Promise<void> {
+  await updateResourceBooleanFlag(id, "pinned", pinned);
 }
 
 export async function deleteAdminResource(id: string): Promise<void> {

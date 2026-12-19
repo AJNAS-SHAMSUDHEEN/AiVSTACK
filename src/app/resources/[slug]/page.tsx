@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   ArrowLeft,
+  BookOpen,
   Info,
   MessageCircle,
   Play,
@@ -163,6 +164,19 @@ export default async function ResourceDetailPage({
                   alt={`${resource.title} cover image`}
                   className="w-full max-h-[380px] object-cover"
                 />
+              </div>
+            )}
+
+            {/* Prominent Guide / Explanation (First Section Above Steps & Scripts) */}
+            {resource.guide && resource.guide.trim().length > 0 && (
+              <div className="rounded-[24px] border border-[#94A3B8]/25 bg-gradient-to-b from-[#202B4A] to-[#18213D] p-6 sm:p-9 space-y-3">
+                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--cyan)]">
+                  <BookOpen className="h-4 w-4" />
+                  <span>How to Do This</span>
+                </div>
+                <p className="text-base sm:text-xl font-medium text-white leading-relaxed whitespace-pre-line">
+                  {resource.guide}
+                </p>
               </div>
             )}
 

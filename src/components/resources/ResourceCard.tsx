@@ -8,6 +8,7 @@ import {
   ExternalLink,
   ArrowUpRight,
   Tag,
+  Pin,
 } from "lucide-react";
 import {
   ResourceItem,
@@ -56,10 +57,18 @@ export function ResourceCard({ resource, previewOnly = false }: ResourceCardProp
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[var(--ink)]/80 via-transparent to-transparent pointer-events-none" />
           <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--ink)]/90 border border-white/15 px-3 py-1 text-[11px] font-semibold text-[var(--cyan)]">
-              <Icon className="h-3 w-3" />
-              <span>{typeLabel}</span>
-            </span>
+            <div className="flex items-center gap-1.5 flex-wrap">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--ink)]/90 border border-white/15 px-3 py-1 text-[11px] font-semibold text-[var(--cyan)]">
+                <Icon className="h-3 w-3" />
+                <span>{typeLabel}</span>
+              </span>
+              {resource.pinned && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-[var(--indigo)]/95 border border-white/20 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
+                  <Pin className="h-2.5 w-2.5" />
+                  <span>Pinned</span>
+                </span>
+              )}
+            </div>
             {resource.keyword && (
               <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[var(--ink)]">
                 <Tag className="h-2.5 w-2.5" />
@@ -70,13 +79,19 @@ export function ResourceCard({ resource, previewOnly = false }: ResourceCardProp
         </div>
       ) : (
         <div className="px-6 pt-6 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2 flex-wrap">
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--indigo)]/25 border border-white/10 text-[var(--cyan)]">
               <Icon className="h-5 w-5" />
             </span>
             <span className="inline-flex items-center rounded-full bg-[var(--ink)] border border-white/10 px-3 py-1 text-[11px] font-semibold text-[var(--cyan)]">
               {typeLabel}
             </span>
+            {resource.pinned && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-[var(--indigo)]/85 border border-white/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
+                <Pin className="h-2.5 w-2.5" />
+                <span>Pinned</span>
+              </span>
+            )}
           </div>
 
           {resource.keyword && (

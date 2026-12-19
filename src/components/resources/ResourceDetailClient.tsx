@@ -2,86 +2,108 @@
 
 import { useState } from "react";
 import { Copy, Check, Download, ExternalLink, Eye } from "lucide-react";
-import { ResourceItem, getSafeUrl } from "@/lib/resources";
+import { ResourceItem, getResourceScripts, getSafeUrl } from "@/lib/resources";
+
+async function copyTextToClipboard(text: string): Promise<void> {
+  if (navigator.clipboard && window.isSecureContext) {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+
+  // Fallback for in-app mobile browsers (e.g. Instagram WebView)
+  const textarea = document.createElement("textarea");
+  textarea.value = text;
+  textarea.setAttribute("readonly", "");
+  textarea.style.position = "fixed";
+  textarea.style.left = "-9999px";
+  document.body.appendChild(textarea);
+  textarea.select();
+  try {
+    document.execCommand("copy");
+  } finally {
+    document.body.removeChild(textarea);
+  }
+}
 
 export function ResourceDetailClient({ resource }: { resource: ResourceItem }) {
-  const [copied, setCopied] = useState(false);
+  const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
 
   const safeFileUrl = getSafeUrl(resource.fileUrl);
   const safeLinkUrl = getSafeUrl(resource.linkUrl);
+  const scripts = getResourceScripts(resource);
 
-  const handleCopy = async () => {
-    const textToCopy = resource.content || "";
+  const handleCopy = async (textToCopy: string, idx: number) => {
     if (!textToCopy) return;
-
     try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(textToCopy);
-      } else {
-        throw new Error("Clipboard API unavailable");
-      }
-      setCopied(true);
+      await copyTextToClipboard(textToCopy);
+      setCopiedIndex(idx);
+      setTimeout(() => {
+        setCopiedIndex((prev) => (prev === idx ? null : prev));
+      }, 2000);
     } catch {
-      // Fallback for in-app mobile browsers (e.g. Instagram WebView)
-      const textarea = document.createElement("textarea");
-      textarea.value = textToCopy;
-      textarea.setAttribute("readonly", "");
-      textarea.style.position = "fixed";
-      textarea.style.left = "-9999px";
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand("copy");
-        setCopied(true);
-      } finally {
-        document.body.removeChild(textarea);
-      }
+      // Clipboard blocked
     }
-
-    setTimeout(() => setCopied(false), 2000);
   };
 
   if (resource.type === "prompt") {
+    if (scripts.length === 0) {
+      return (
+        <div className="rounded-[24px] border border-[#94A3B8]/25 bg-[var(--card-dark)] p-6 sm:p-8">
+          <p className="text-sm text-[var(--muted-on-dark)]">Prompt content coming soon.</p>
+        </div>
+      );
+    }
+
     return (
-      <div className="rounded-[24px] border border-white/10 bg-[var(--card-dark)] p-6 sm:p-8 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <span className="text-xs font-semibold uppercase tracking-wider text-[var(--cyan)]">
-              AI Prompt
-            </span>
-            <h2 className="font-heading text-xl font-bold text-white mt-0.5">
-              Copy & Paste Prompt
-            </h2>
-          </div>
+      <div className="space-y-5">
+        {scripts.map((script, idx) => {
+          const isCopied = copiedIndex === idx;
+          return (
+            <div
+              key={`${script.title}-${idx}`}
+              className="rounded-[24px] border border-[#94A3B8]/25 bg-[var(--card-dark)] p-6 sm:p-8 space-y-4"
+            >
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[var(--cyan)]">
+                    {scripts.length > 1 ? `Script ${idx + 1} of ${scripts.length}` : "AI Prompt / Script"}
+                  </span>
+                  <h2 className="font-heading text-xl font-bold text-white mt-0.5">
+                    {script.title}
+                  </h2>
+                </div>
 
-          <button
-            type="button"
-            onClick={handleCopy}
-            className={`inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-colors ${
-              copied
-                ? "bg-emerald-600 text-white"
-                : "bg-[var(--indigo)] hover:bg-[var(--violet)] text-white"
-            }`}
-          >
-            {copied ? (
-              <>
-                <Check className="h-4 w-4" />
-                <span>Copied ✓</span>
-              </>
-            ) : (
-              <>
-                <Copy className="h-4 w-4" />
-                <span>Copy</span>
-              </>
-            )}
-          </button>
-        </div>
+                <button
+                  type="button"
+                  onClick={() => handleCopy(script.content, idx)}
+                  className={`inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-colors shrink-0 ${
+                    isCopied
+                      ? "bg-emerald-600 text-white"
+                      : "bg-[var(--indigo)] hover:bg-[var(--violet)] text-white"
+                  }`}
+                >
+                  {isCopied ? (
+                    <>
+                      <Check className="h-4 w-4" />
+                      <span>Copied ✓</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-4 w-4" />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </button>
+              </div>
 
-        <div className="rounded-2xl border border-white/10 bg-[var(--ink)] p-4 sm:p-5 overflow-x-auto">
-          <pre className="whitespace-pre-wrap break-words font-mono text-xs sm:text-sm text-[var(--muted-on-dark)] leading-relaxed select-all">
-            {resource.content || "Prompt content coming soon."}
-          </pre>
-        </div>
+              <div className="rounded-2xl border border-white/10 bg-[var(--ink)] p-4 sm:p-5 overflow-x-auto">
+                <pre className="whitespace-pre-wrap break-words font-mono text-xs sm:text-sm text-[var(--muted-on-dark)] leading-relaxed select-all">
+                  {script.content}
+                </pre>
+              </div>
+            </div>
+          );
+        })}
       </div>
     );
   }

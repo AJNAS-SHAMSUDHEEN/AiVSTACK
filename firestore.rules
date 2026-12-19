@@ -77,15 +77,55 @@ rules_version = '2';
 //   - tag: string (optional, 0-100 chars)
 //   - keyword: string (required, 1-60 chars)
 //   - steps: list (optional, <= 25 items)
+//   - guide: string (optional, 0-15000 chars)
+//   - scripts: list (optional, <= 25 items)
 //   - content: string (optional, 0-30000 chars)
 //   - fileUrl: string (optional, 0-2000 chars)
 //   - linkUrl: string (optional, 0-2000 chars)
 //   - note: string (optional, 0-2000 chars)
 //   - reelUrl: string (optional, 0-2000 chars)
 //   - coverImageUrl: string (optional, 0-2000 chars)
+//   - buttonLabel: string (optional, 0-80 chars)
+//   - openInNewTab: bool (optional)
+//   - pinned: bool (optional)
 //   - published: bool (required)
 //   - createdAt: string | timestamp (optional, 0-50 chars if string)
 //   - updatedAt: string | timestamp (optional, 0-50 chars if string)
+//
+// Collection: previewLeads
+// Document ID: unguessable ID (^[A-Za-z0-9_-]{16,64}$)
+// Fields:
+//   - name: string (required, 2-80 chars)
+//   - type: string (required, in ['Shop', 'Service', 'Restaurant/Cafe', 'Other'])
+//   - phone: string (required, 7-30 chars)
+//   - location: string (required, 2-80 chars)
+//   - services: list (required, 1-3 items)
+//   - tagline: string (optional, 0-120 chars)
+//   - logoUrl: string (optional, 0-140000 chars)
+//   - consent: bool (required, must be true on create; bool on update)
+//   - createdAt: string | timestamp (required, 0-50 chars if string)
+//   - expiresAt: string | timestamp (required, 0-50 chars if string)
+//   - status: string (required, must be 'new' on create; in ['new', 'contacted', 'closed'] on update)
+//
+// Collection: previewSites
+// Document ID: unguessable ID (^[A-Za-z0-9_-]{16,64}$)
+// Fields:
+//   - name: string (required, 2-80 chars)
+//   - type: string (required, in ['Shop', 'Service', 'Restaurant/Cafe', 'Other'])
+//   - phone: string (required, 7-30 chars)
+//   - location: string (required, 2-80 chars)
+//   - services: list (required, 1-3 items)
+//   - tagline: string (optional, 0-120 chars)
+//   - logoUrl: string (optional, 0-140000 chars)
+//   - createdAt: string | timestamp (required, 0-50 chars if string)
+//   - expiresAt: string | timestamp (required, 0-50 chars if string)
+//
+// Collection: previewRateLimits
+// Document ID: hashed IP or phone daily key (^(ip|ph)_[a-f0-9]{16,64}_[0-9]{4}-[0-9]{2}-[0-9]{2}$)
+// Fields:
+//   - day: string (required, YYYY-MM-DD regex ^[0-9]{4}-[0-9]{2}-[0-9]{2}$)
+//   - count: int (required, 1 on create; 1..3 on update)
+//   - updatedAt: string | timestamp (required, 0-50 chars if string)
 //
 // ===============================================================
 
@@ -289,8 +329,9 @@ service cloud.firestore {
         data.keys().hasAll(['title', 'slug', 'summary', 'type', 'keyword', 'published']) &&
         data.keys().hasOnly([
           'title', 'titleMl', 'slug', 'summary', 'summaryMl',
-          'type', 'tag', 'keyword', 'steps', 'content',
+          'type', 'tag', 'keyword', 'steps', 'guide', 'scripts', 'content',
           'fileUrl', 'linkUrl', 'note', 'reelUrl', 'coverImageUrl',
+          'buttonLabel', 'openInNewTab', 'pinned',
           'published', 'createdAt', 'updatedAt'
         ]) &&
         validStringLength('title', 1, 200) &&
@@ -304,14 +345,129 @@ service cloud.firestore {
         isValidOptionalString('tag', 0, 100) &&
         validStringLength('keyword', 1, 60) &&
         (!('steps' in data) || isValidList(data.steps, 25)) &&
+        isValidOptionalString('guide', 0, 15000) &&
+        (!('scripts' in data) || isValidList(data.scripts, 25)) &&
         isValidOptionalString('content', 0, 30000) &&
         isValidOptionalString('fileUrl', 0, 2000) &&
         isValidOptionalString('linkUrl', 0, 2000) &&
         isValidOptionalString('note', 0, 2000) &&
         isValidOptionalString('reelUrl', 0, 2000) &&
         isValidOptionalString('coverImageUrl', 0, 2000) &&
+        isValidOptionalString('buttonLabel', 0, 80) &&
+        (!('openInNewTab' in data) || data.openInNewTab is bool) &&
+        (!('pinned' in data) || data.pinned is bool) &&
         data.published is bool &&
         isValidTimestampOrString('createdAt') &&
+        isValidTimestampOrString('updatedAt')
+      );
+    }
+
+    // Preview lead creation validator (public submission)
+    function isValidPreviewLeadCreate(data) {
+      return (
+        data.keys().hasAll([
+          'name', 'type', 'phone', 'location', 'services',
+          'consent', 'createdAt', 'expiresAt', 'status'
+        ]) &&
+        data.keys().hasOnly([
+          'name', 'type', 'phone', 'location', 'services',
+          'tagline', 'logoUrl', 'consent', 'createdAt', 'expiresAt', 'status'
+        ]) &&
+        validStringLength('name', 2, 80) &&
+        data.type is string &&
+        data.type in ['Shop', 'Service', 'Restaurant/Cafe', 'Other'] &&
+        validStringLength('phone', 7, 30) &&
+        validStringLength('location', 2, 80) &&
+        data.services is list &&
+        data.services.size() >= 1 &&
+        data.services.size() <= 3 &&
+        isValidOptionalString('tagline', 0, 120) &&
+        isValidOptionalString('logoUrl', 0, 140000) &&
+        data.consent == true &&
+        data.status == 'new' &&
+        isValidTimestampOrString('createdAt') &&
+        isValidTimestampOrString('expiresAt')
+      );
+    }
+
+    // Preview lead update validator (admin status management)
+    function isValidPreviewLeadUpdate(data) {
+      return (
+        data.keys().hasAll([
+          'name', 'type', 'phone', 'location', 'services',
+          'consent', 'createdAt', 'expiresAt', 'status'
+        ]) &&
+        data.keys().hasOnly([
+          'name', 'type', 'phone', 'location', 'services',
+          'tagline', 'logoUrl', 'consent', 'createdAt', 'expiresAt', 'status'
+        ]) &&
+        validStringLength('name', 2, 80) &&
+        data.type is string &&
+        data.type in ['Shop', 'Service', 'Restaurant/Cafe', 'Other'] &&
+        validStringLength('phone', 7, 30) &&
+        validStringLength('location', 2, 80) &&
+        data.services is list &&
+        data.services.size() >= 1 &&
+        data.services.size() <= 3 &&
+        isValidOptionalString('tagline', 0, 120) &&
+        isValidOptionalString('logoUrl', 0, 140000) &&
+        data.consent is bool &&
+        data.status is string &&
+        data.status in ['new', 'contacted', 'closed'] &&
+        isValidTimestampOrString('createdAt') &&
+        isValidTimestampOrString('expiresAt')
+      );
+    }
+
+    // Preview site snapshot creation validator (public capability-gated display)
+    function isValidPreviewSiteCreate(data) {
+      return (
+        data.keys().hasAll([
+          'name', 'type', 'phone', 'location', 'services', 'createdAt', 'expiresAt'
+        ]) &&
+        data.keys().hasOnly([
+          'name', 'type', 'phone', 'location', 'services',
+          'tagline', 'logoUrl', 'createdAt', 'expiresAt'
+        ]) &&
+        validStringLength('name', 2, 80) &&
+        data.type is string &&
+        data.type in ['Shop', 'Service', 'Restaurant/Cafe', 'Other'] &&
+        validStringLength('phone', 7, 30) &&
+        validStringLength('location', 2, 80) &&
+        data.services is list &&
+        data.services.size() >= 1 &&
+        data.services.size() <= 3 &&
+        isValidOptionalString('tagline', 0, 120) &&
+        isValidOptionalString('logoUrl', 0, 140000) &&
+        isValidTimestampOrString('createdAt') &&
+        isValidTimestampOrString('expiresAt')
+      );
+    }
+
+    // Preview rate limit creation validator
+    function isValidRateLimitCreate(data) {
+      return (
+        data.keys().hasAll(['day', 'count', 'updatedAt']) &&
+        data.keys().hasOnly(['day', 'count', 'updatedAt']) &&
+        data.day is string &&
+        data.day.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') &&
+        data.count is int &&
+        data.count == 1 &&
+        isValidTimestampOrString('updatedAt')
+      );
+    }
+
+    // Preview rate limit update validator (3/day atomic counter progression)
+    function isValidRateLimitUpdate(data) {
+      return (
+        data.keys().hasAll(['day', 'count', 'updatedAt']) &&
+        data.keys().hasOnly(['day', 'count', 'updatedAt']) &&
+        data.day is string &&
+        data.day.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') &&
+        data.count is int &&
+        data.count >= 1 &&
+        data.count <= 3 &&
+        (data.day != resource.data.day ? data.count == 1 : data.count == resource.data.count + 1) &&
         isValidTimestampOrString('updatedAt')
       );
     }
@@ -362,7 +518,42 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
-    // 5. Default Deny all other collections
+    // 5. Preview Leads collection (private PII)
+    // - Public can create with an unguessable ID and strict validation
+    // - Only authenticated admins can read, update, or delete
+    match /previewLeads/{leadId} {
+      allow get, list: if isAdmin();
+      allow create: if leadId.matches('^[A-Za-z0-9_-]{16,64}$') &&
+                       isValidPreviewLeadCreate(request.resource.data);
+      allow update: if isAdmin() && isValidPreviewLeadUpdate(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // 6. Preview Sites collection (capability-gated public preview display)
+    // - Public can fetch a single document by unguessable ID; listing is admin-only
+    // - Public can create with an unguessable ID and strict validation
+    // - Authenticated admin can update or delete
+    match /previewSites/{siteId} {
+      allow get: if siteId.matches('^[A-Za-z0-9_-]{16,64}$');
+      allow list: if isAdmin();
+      allow create: if siteId.matches('^[A-Za-z0-9_-]{16,64}$') &&
+                       isValidPreviewSiteCreate(request.resource.data);
+      allow update, delete: if isAdmin();
+    }
+
+    // 7. Preview Rate Limits collection (3/day hashed IP & phone counters)
+    // - Public can get, create, and increment a single hashed daily limit document
+    // - Listing and deletion are admin-only
+    match /previewRateLimits/{limitId} {
+      allow get: if limitId.matches('^(ip|ph)_[a-f0-9]{16,64}_[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+      allow list, delete: if isAdmin();
+      allow create: if limitId.matches('^(ip|ph)_[a-f0-9]{16,64}_[0-9]{4}-[0-9]{2}-[0-9]{2}$') &&
+                       isValidRateLimitCreate(request.resource.data);
+      allow update: if limitId.matches('^(ip|ph)_[a-f0-9]{16,64}_[0-9]{4}-[0-9]{2}-[0-9]{2}$') &&
+                       isValidRateLimitUpdate(request.resource.data);
+    }
+
+    // 8. Default Deny all other collections
     match /{document=**} {
       allow read, write: if false;
     }
