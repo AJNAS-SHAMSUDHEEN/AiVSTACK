@@ -4,6 +4,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { CtaBanner } from "@/components/home/CtaBanner";
 import { INITIAL_PROJECTS, ProjectStatus } from "@/data/projects";
+import { getPublicWorks } from "@/lib/firebase/works";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -20,12 +21,15 @@ import {
   MessageCircle,
 } from "lucide-react";
 
+export const revalidate = 60;
+
 interface CaseStudyProps {
   params: Promise<{ slug: string }>;
 }
 
 export async function generateStaticParams() {
-  const slugs = INITIAL_PROJECTS.map((project) => ({
+  const works = await getPublicWorks();
+  const slugs = works.map((project) => ({
     slug: project.slug,
   }));
   slugs.push({ slug: "fundraising-website" });
@@ -34,10 +38,11 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: CaseStudyProps) {
   const { slug } = await params;
-  const project = INITIAL_PROJECTS.find(
+  const works = await getPublicWorks();
+  const project = works.find(
     (p) => p.slug === slug || (slug === "fundraising-website" && p.slug === "community-fund-portal")
   );
-  if (!project) return { title: "Project Not Found | AiVstack" };
+  if (!project) return { title: "Work Not Found | AiVstack" };
 
   return {
     title: `${project.title} | AiVstack`,
@@ -47,7 +52,8 @@ export async function generateMetadata({ params }: CaseStudyProps) {
 
 export default async function CaseStudyPage({ params }: CaseStudyProps) {
   const { slug } = await params;
-  const project = INITIAL_PROJECTS.find(
+  const works = await getPublicWorks();
+  const project = works.find(
     (p) => p.slug === slug || (slug === "fundraising-website" && p.slug === "community-fund-portal")
   );
 
@@ -55,8 +61,8 @@ export default async function CaseStudyPage({ params }: CaseStudyProps) {
     notFound();
   }
 
-  const currentIndex = INITIAL_PROJECTS.findIndex((p) => p.slug === project.slug);
-  const nextProject = INITIAL_PROJECTS[(currentIndex + 1) % INITIAL_PROJECTS.length];
+  const currentIndex = works.findIndex((p) => p.slug === project.slug);
+  const nextProject = works[(currentIndex + 1) % works.length];
 
   const getStatusBadge = (status: ProjectStatus) => {
     switch (status) {

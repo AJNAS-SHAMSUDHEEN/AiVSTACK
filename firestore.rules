@@ -64,6 +64,7 @@ rules_version = '2';
 //   - tagline: string (optional, 0-500 chars)
 //   - brandDescriptor: string (optional, 0-500 chars)
 //   - resourcesInitialized: bool (optional)
+//   - worksInitialized: bool (optional)
 //   - updatedAt: string | timestamp (optional)
 //
 // Collection: resources
@@ -308,7 +309,7 @@ service cloud.firestore {
         data.keys().hasOnly([
           'companyEmail', 'whatsappContact', 'phoneNumber', 'address',
           'githubUrl', 'linkedinUrl', 'twitterUrl', 'instagramUrl',
-          'tagline', 'brandDescriptor', 'resourcesInitialized', 'updatedAt'
+          'tagline', 'brandDescriptor', 'resourcesInitialized', 'worksInitialized', 'updatedAt'
         ]) &&
         isValidOptionalString('companyEmail', 0, 150) &&
         isValidOptionalString('whatsappContact', 0, 50) &&
@@ -321,6 +322,7 @@ service cloud.firestore {
         isValidOptionalString('tagline', 0, 500) &&
         isValidOptionalString('brandDescriptor', 0, 500) &&
         (!('resourcesInitialized' in data) || data.resourcesInitialized is bool) &&
+        (!('worksInitialized' in data) || data.worksInitialized is bool) &&
         isValidTimestampOrString('updatedAt')
       );
     }
