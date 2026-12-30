@@ -9,8 +9,13 @@ import { FaqSection } from "@/components/home/FaqSection";
 import { TechLogos } from "@/components/home/TechLogos";
 import { ContactSection } from "@/components/home/ContactSection";
 import { ConnectedNetworkBg } from "@/components/home/ConnectedNetworkBg";
+import { getPublicWorks } from "@/lib/firebase/works";
 
-export default function HomePage() {
+export const revalidate = 60;
+
+export default async function HomePage() {
+  const works = await getPublicWorks();
+
   return (
     <div className="flex min-h-screen flex-col relative bg-[var(--ink)] text-white">
       <ConnectedNetworkBg />
@@ -20,7 +25,7 @@ export default function HomePage() {
           <Hero />
           <ServicesSection />
           <WhyChooseUs />
-          <FeaturedProjects />
+          <FeaturedProjects works={works} />
           <ProcessSection />
           <FaqSection />
           <TechLogos />

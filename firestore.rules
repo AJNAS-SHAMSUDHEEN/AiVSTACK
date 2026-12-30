@@ -40,6 +40,7 @@ rules_version = '2';
 //   - features: list of strings (optional, <= 50 items)
 //   - technologyStack: list of strings (optional, <= 50 items)
 //   - thumbnailUrl: string (optional, 0-2000 chars)
+//   - liveUrl: string (optional, 0-2000 chars)
 //   - galleryImages: list of strings (optional, <= 50 items)
 //   - clientName: string (optional, 0-200 chars)
 //   - completionDate: string (optional, 0-100 chars)
@@ -273,7 +274,7 @@ service cloud.firestore {
         data.keys().hasOnly([
           'id', 'slug', 'title', 'category', 'projectStatus',
           'shortDescription', 'overview', 'problem', 'solution',
-          'features', 'technologyStack', 'thumbnailUrl', 'galleryImages',
+          'features', 'technologyStack', 'thumbnailUrl', 'liveUrl', 'galleryImages',
           'clientName', 'completionDate', 'isFeatured', 'qaMetrics',
           'deploymentDetails', 'createdAt', 'updatedAt'
         ]) &&
@@ -287,6 +288,7 @@ service cloud.firestore {
         isValidOptionalString('problem', 0, 10000) &&
         isValidOptionalString('solution', 0, 10000) &&
         isValidOptionalString('thumbnailUrl', 0, 2000) &&
+        isValidOptionalString('liveUrl', 0, 2000) &&
         isValidOptionalString('clientName', 0, 200) &&
         isValidOptionalString('completionDate', 0, 100) &&
         (!('isFeatured' in data) || data.isFeatured is bool) &&

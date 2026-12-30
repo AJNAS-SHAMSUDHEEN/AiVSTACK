@@ -119,7 +119,7 @@ export function Footer() {
                 </li>
                 <li>
                   <Link href="/portfolio" className="text-[var(--muted-on-dark)] hover:text-white transition-colors">
-                    Work & Case Studies
+                    Our Works
                   </Link>
                 </li>
                 <li>

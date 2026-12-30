@@ -33,9 +33,12 @@ export interface Project {
   technologyStack: string[];
   thumbnailUrl: string;
   galleryImages: string[];
+  liveUrl?: string;
   clientName?: string;
   completionDate?: string;
   isFeatured: boolean;
+  createdAt?: string;
+  updatedAt?: string;
   qaMetrics?: {
     testSuites: number;
     testsPassed: number;

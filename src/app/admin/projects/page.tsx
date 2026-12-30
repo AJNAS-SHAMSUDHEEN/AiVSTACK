@@ -1,20 +1,31 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Project, ProjectCategory, ProjectStatus } from "@/data/projects";
+import Link from "next/link";
+import { onAuthStateChanged } from "firebase/auth";
 import {
-  FolderGit2,
   Plus,
   Edit2,
-  CheckCircle2,
-  Clock,
-  Lightbulb,
-  Sparkles,
+  Trash2,
   Save,
   X,
   ExternalLink,
+  AlertCircle,
+  CheckCircle2,
+  Globe,
+  ChevronDown,
+  ChevronUp,
+  Star,
 } from "lucide-react";
-import Link from "next/link";
+import { auth } from "@/lib/firebase/config";
+import { INITIAL_PROJECTS, Project, ProjectCategory, ProjectStatus } from "@/data/projects";
+import {
+  deleteAdminWork,
+  getAllAdminWorks,
+  saveAdminWork,
+} from "@/lib/firebase/works";
+import { getSafeUrl, slugifyResourceTitle } from "@/lib/resources";
+import { WorkShowcaseCard } from "@/components/works/WorkShowcaseCard";
 
 const CATEGORIES: ProjectCategory[] = [
   "Web Development",
@@ -27,425 +38,583 @@ const CATEGORIES: ProjectCategory[] = [
 
 const STATUSES: ProjectStatus[] = ["Completed", "In Development", "Concept / Prototype"];
 
-export default function AdminProjectsPage() {
-  const [projects, setProjects] = useState<Project[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [editingProject, setEditingProject] = useState<Project | null>(null);
-  const [isNew, setIsNew] = useState(false);
-  const [saving, setSaving] = useState(false);
-  const [msg, setMsg] = useState("");
+function buildEmptyWork(): Project {
+  return {
+    id: "",
+    slug: "",
+    title: "",
+    category: "Web Development",
+    projectStatus: "Completed",
+    shortDescription: "",
+    overview: "",
+    problem: "",
+    solution: "",
+    features: [],
+    technologyStack: [],
+    thumbnailUrl: "",
+    galleryImages: [],
+    liveUrl: "",
+    clientName: "",
+    completionDate: new Date().getFullYear().toString(),
+    isFeatured: true,
+  };
+}
 
-  const fetchProjects = async () => {
+export default function AdminProjectsPage() {
+  const [remoteWorks, setRemoteWorks] = useState<Project[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [firebaseAuthed, setFirebaseAuthed] = useState(false);
+
+  // Editor state
+  const [editingWork, setEditingWork] = useState<Project | null>(null);
+  const [isNew, setIsNew] = useState(false);
+  const [slugTouched, setSlugTouched] = useState(false);
+  const [previousSlug, setPreviousSlug] = useState("");
+  const [showAdvanced, setShowAdvanced] = useState(false);
+
+  // Action states
+  const [saving, setSaving] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState<Project | null>(null);
+  const [deleting, setDeleting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
+  const [successMsg, setSuccessMsg] = useState("");
+
+  const revalidateWorks = async (slug?: string, prevSlug?: string) => {
     try {
-      const res = await fetch("/api/admin/projects");
-      const data = await res.json();
-      if (data.projects) setProjects(data.projects);
-    } catch (err) {
-      console.error(err);
+      await fetch("/api/resources/revalidate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ scope: "works", slug, previousSlug: prevSlug }),
+      });
+    } catch {
+      // ISR 60s handles fallback refresh
+    }
+  };
+
+  const loadWorks = async () => {
+    setLoading(true);
+    setErrorMsg("");
+    try {
+      const items = await getAllAdminWorks();
+      setRemoteWorks(items);
+    } catch (err: unknown) {
+      console.error("Failed to load works:", err);
+      setErrorMsg(
+        err instanceof Error
+          ? `Could not load works from Firestore: ${err.message}`
+          : "Could not load works from Firestore."
+      );
     } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
-    fetchProjects();
+    const unsub = onAuthStateChanged(auth, (user) => {
+      const hasUser = Boolean(user);
+      setFirebaseAuthed(hasUser);
+      if (hasUser) {
+        loadWorks();
+      } else {
+        setLoading(false);
+      }
+    });
+    return () => unsub();
   }, []);
 
-  const openNewProject = () => {
+  const openNewWork = () => {
     setIsNew(true);
-    setEditingProject({
-      id: "",
-      slug: "",
-      title: "",
-      category: "Web Development",
-      projectStatus: "Completed",
-      shortDescription: "",
-      overview: "",
-      problem: "",
-      solution: "",
-      features: ["Responsive UI architecture", "Custom backend API integration"],
-      technologyStack: ["Next.js", "TypeScript", "Tailwind CSS"],
-      thumbnailUrl: "/assets/images/og-image.png",
-      galleryImages: ["/assets/images/og-image.png"],
-      clientName: "",
-      completionDate: "2026",
-      isFeatured: false,
-    });
-    setMsg("");
+    setSlugTouched(false);
+    setPreviousSlug("");
+    setShowAdvanced(false);
+    setEditingWork(buildEmptyWork());
+    setErrorMsg("");
+    setSuccessMsg("");
+  };
+
+  const openEditWork = (work: Project, treatAsNew = false) => {
+    setIsNew(treatAsNew);
+    setSlugTouched(true);
+    setPreviousSlug(work.slug);
+    setShowAdvanced(false);
+    setEditingWork({ ...work, liveUrl: work.liveUrl || work.deploymentDetails?.productionUrl || "" });
+    setErrorMsg("");
+    setSuccessMsg("");
+  };
+
+  const handleTitleChange = (title: string) => {
+    if (!editingWork) return;
+    const nextSlug =
+      !slugTouched && isNew ? slugifyResourceTitle(title) : editingWork.slug;
+    setEditingWork({ ...editingWork, title, slug: nextSlug });
   };
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!editingProject) return;
-    setSaving(true);
-    setMsg("");
+    if (!editingWork) return;
 
+    setErrorMsg("");
+    setSuccessMsg("");
+
+    if (!editingWork.title.trim()) {
+      setErrorMsg("Work name is required.");
+      return;
+    }
+
+    const rawUrl = (editingWork.liveUrl || "").trim();
+    if (rawUrl && !getSafeUrl(rawUrl)) {
+      setErrorMsg("Website URL must start with http:// or https:// (e.g. https://example.com).");
+      return;
+    }
+
+    setSaving(true);
     try {
-      if (isNew) {
-        const res = await fetch("/api/admin/projects", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(editingProject),
-        });
-        const data = await res.json();
-        if (data.success && data.project) {
-          setProjects([data.project, ...projects]);
-          setEditingProject(null);
-          setMsg("Project created successfully!");
-        }
-      } else {
-        const res = await fetch("/api/admin/projects", {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ id: editingProject.id, updates: editingProject }),
-        });
-        const data = await res.json();
-        if (data.success && data.project) {
-          setProjects(projects.map((p) => (p.id === data.project.id ? data.project : p)));
-          setEditingProject(null);
-          setMsg("Project updated successfully!");
-        }
-      }
-    } catch (err) {
-      console.error(err);
-      setMsg("Failed to save project.");
+      const saved = await saveAdminWork(editingWork, isNew);
+      setRemoteWorks((prev) => {
+        const exists = prev.some((w) => w.id === saved.id);
+        return exists
+          ? prev.map((w) => (w.id === saved.id ? saved : w))
+          : [saved, ...prev];
+      });
+      await revalidateWorks(saved.slug, previousSlug);
+      setEditingWork(null);
+      setSuccessMsg(`Saved "${saved.title}" and updated Our Works showcase.`);
+    } catch (err: unknown) {
+      setErrorMsg(
+        err instanceof Error ? `Save failed: ${err.message}` : "Failed to save work."
+      );
     } finally {
       setSaving(false);
     }
   };
 
+  const handleDelete = async () => {
+    if (!confirmDelete) return;
+    setDeleting(true);
+    setErrorMsg("");
+    try {
+      await deleteAdminWork(confirmDelete.id);
+      setRemoteWorks((prev) => prev.filter((w) => w.id !== confirmDelete.id));
+      await revalidateWorks(confirmDelete.slug);
+      setSuccessMsg(`Deleted "${confirmDelete.title}".`);
+      setConfirmDelete(null);
+    } catch (err: unknown) {
+      setErrorMsg(err instanceof Error ? err.message : "Failed to delete work.");
+    } finally {
+      setDeleting(false);
+    }
+  };
+
+  const remoteSlugs = new Set(remoteWorks.map((w) => w.slug.toLowerCase()));
+  const builtInWorks = INITIAL_PROJECTS.filter(
+    (w) => !remoteSlugs.has(w.slug.toLowerCase())
+  );
+
   return (
     <div className="space-y-6">
+      {/* Header Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="font-heading text-2xl sm:text-3xl font-bold text-[var(--ink)]">
-            Projects & Portfolio Management
+            Our Works Manager
           </h1>
           <p className="text-sm text-[var(--slate)] mt-1">
-            Publish completed case studies, configure developmental statuses, and toggle featured work.
+            Enter a work name, live website URL, and optional short review to publish directly to
+            the auto-scrolling{" "}
+            <Link href="/#our-works" target="_blank" className="text-[var(--indigo)] font-semibold hover:underline">
+              Our Works
+            </Link>{" "}
+            showcase.
           </p>
         </div>
 
         <button
-          onClick={openNewProject}
-          className="inline-flex items-center gap-2 rounded-full bg-[var(--ink)] px-5 py-2.5 text-xs font-semibold text-white shadow-xs hover:bg-[var(--violet)]"
+          type="button"
+          onClick={openNewWork}
+          disabled={!firebaseAuthed}
+          className="inline-flex items-center gap-2 rounded-full bg-[var(--ink)] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[var(--violet)] transition-colors disabled:opacity-50"
         >
-          <Plus className="h-4 w-4 text-[var(--indigo)]" />
-          <span>New Project Case Study</span>
+          <Plus className="h-4 w-4 text-[var(--cyan)]" />
+          <span>Add New Work</span>
         </button>
       </div>
 
-      {msg && (
-        <div className="p-3.5 rounded-xl bg-emerald-50 text-emerald-800 text-xs font-semibold border border-emerald-200">
-          {msg}
+      {/* Firebase Auth Warning */}
+      {!loading && !firebaseAuthed && (
+        <div className="flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-xs sm:text-sm text-amber-900">
+          <AlertCircle className="h-5 w-5 text-amber-600 shrink-0 mt-0.5" />
+          <div>
+            <strong>Firebase sign-in required:</strong> Sign in with your Firebase email and
+            password at `/admin/login` to add or edit works in Firestore.
+          </div>
         </div>
       )}
 
-      {/* Editor Modal / Panel */}
-      {editingProject && (
+      {/* Alerts */}
+      {errorMsg && (
+        <div className="flex items-start gap-2.5 rounded-2xl border border-red-200 bg-red-50 p-4 text-xs sm:text-sm font-medium text-red-700">
+          <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
+          <span className="flex-1">{errorMsg}</span>
+        </div>
+      )}
+      {successMsg && (
+        <div className="flex items-start gap-2.5 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-xs sm:text-sm font-medium text-emerald-800">
+          <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5 text-emerald-600" />
+          <span className="flex-1">{successMsg}</span>
+        </div>
+      )}
+
+      {/* Quick Add / Edit Work Panel + Live Card Preview */}
+      {editingWork && (
         <div className="rounded-3xl border border-[var(--indigo)]/30 bg-white p-6 sm:p-8 shadow-xl">
           <div className="flex items-center justify-between pb-4 border-b border-gray-100 mb-6">
             <h2 className="font-heading text-xl font-bold text-[var(--ink)]">
-              {isNew ? "Create New Project" : `Edit Project: ${editingProject.title}`}
+              {isNew ? "Add New Work" : `Edit Work: ${editingWork.title}`}
             </h2>
             <button
-              onClick={() => setEditingProject(null)}
+              type="button"
+              onClick={() => setEditingWork(null)}
               className="p-1.5 rounded-lg text-gray-400 hover:text-gray-700"
+              aria-label="Close editor"
             >
               <X className="h-5 w-5" />
             </button>
           </div>
 
-          <form onSubmit={handleSave} className="space-y-6">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
+            <form onSubmit={handleSave} className="xl:col-span-7 space-y-5">
+              {/* Name */}
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[var(--ink)] mb-2">
-                  Project Title *
+                <label className="block text-xs font-bold uppercase tracking-wider text-[var(--ink)] mb-1.5">
+                  Work Name *
                 </label>
                 <input
                   type="text"
                   required
-                  value={editingProject.title}
+                  placeholder="e.g. Terrestrial Contracting"
+                  value={editingWork.title}
+                  onChange={(e) => handleTitleChange(e.target.value)}
+                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-[var(--cloud)] text-sm text-[var(--ink)] focus:border-[var(--indigo)] focus:outline-none"
+                />
+              </div>
+
+              {/* Website URL */}
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[var(--ink)] mb-1.5">
+                  Website URL (For Live Preview & Direct Visit)
+                </label>
+                <div className="relative">
+                  <Globe className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+                  <input
+                    type="url"
+                    placeholder="https://example.com"
+                    value={editingWork.liveUrl || ""}
+                    onChange={(e) => setEditingWork({ ...editingWork, liveUrl: e.target.value })}
+                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 bg-[var(--cloud)] font-mono text-xs sm:text-sm text-[var(--ink)] focus:border-[var(--indigo)] focus:outline-none"
+                  />
+                </div>
+                <p className="text-[11px] text-[var(--slate)] mt-1">
+                  Visitors will see a live preview on the card and go straight to this website when
+                  tapped.
+                </p>
+              </div>
+
+              {/* Optional Short Review */}
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[var(--ink)] mb-1.5">
+                  Short Review / Description (Optional)
+                </label>
+                <textarea
+                  rows={2}
+                  placeholder="Optional 1-2 line summary shown below the title..."
+                  value={editingWork.shortDescription}
                   onChange={(e) =>
-                    setEditingProject({
-                      ...editingProject,
-                      title: e.target.value,
-                      slug: isNew
-                        ? e.target.value.toLowerCase().replace(/[^a-z0-9]+/g, "-")
-                        : editingProject.slug,
-                    })
+                    setEditingWork({ ...editingWork, shortDescription: e.target.value })
                   }
                   className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-[var(--cloud)] text-sm text-[var(--ink)] focus:border-[var(--indigo)] focus:outline-none"
                 />
               </div>
 
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[var(--ink)] mb-2">
-                  URL Slug *
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={editingProject.slug}
-                  onChange={(e) => setEditingProject({ ...editingProject, slug: e.target.value })}
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-[var(--cloud)] text-sm text-[var(--ink)] focus:border-[var(--indigo)] focus:outline-none"
-                />
-              </div>
-            </div>
+              {/* Category + Featured */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[var(--ink)] mb-1.5">
+                    Category
+                  </label>
+                  <select
+                    value={editingWork.category}
+                    onChange={(e) =>
+                      setEditingWork({ ...editingWork, category: e.target.value })
+                    }
+                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-[var(--cloud)] text-sm text-[var(--ink)] focus:border-[var(--indigo)] focus:outline-none"
+                  >
+                    {CATEGORIES.map((c) => (
+                      <option key={c} value={c}>
+                        {c}
+                      </option>
+                    ))}
+                  </select>
+                </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[var(--ink)] mb-2">
-                  Category *
-                </label>
-                <select
-                  value={editingProject.category}
-                  onChange={(e) =>
-                    setEditingProject({
-                      ...editingProject,
-                      category: e.target.value as ProjectCategory,
-                    })
-                  }
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-[var(--cloud)] text-sm text-[var(--ink)] focus:border-[var(--indigo)] focus:outline-none"
-                >
-                  {CATEGORIES.map((c) => (
-                    <option key={c} value={c}>
-                      {c}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[var(--ink)] mb-2">
-                  Project Status *
-                </label>
-                <select
-                  value={editingProject.projectStatus}
-                  onChange={(e) =>
-                    setEditingProject({
-                      ...editingProject,
-                      projectStatus: e.target.value as ProjectStatus,
-                    })
-                  }
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-[var(--cloud)] text-sm text-[var(--ink)] focus:border-[var(--indigo)] focus:outline-none"
-                >
-                  {STATUSES.map((s) => (
-                    <option key={s} value={s}>
-                      {s}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[var(--ink)] mb-2">
-                  Featured on Homepage?
-                </label>
-                <div className="pt-2">
-                  <label className="inline-flex items-center gap-2 cursor-pointer text-sm font-semibold text-[var(--ink)]">
+                <div className="pt-4 sm:pt-6">
+                  <label className="inline-flex items-center gap-2.5 cursor-pointer text-sm font-semibold text-[var(--ink)]">
                     <input
                       type="checkbox"
-                      checked={editingProject.isFeatured}
+                      checked={editingWork.isFeatured}
                       onChange={(e) =>
-                        setEditingProject({ ...editingProject, isFeatured: e.target.checked })
+                        setEditingWork({ ...editingWork, isFeatured: e.target.checked })
                       }
-                      className="h-4 w-4 rounded text-[var(--indigo)] focus:ring-[var(--indigo)]"
+                      className="h-4 w-4 accent-[var(--indigo)]"
                     />
-                    <span>Show in Featured Work Section</span>
+                    <span>Show in &quot;Our Works&quot; Auto-Scroll</span>
                   </label>
                 </div>
               </div>
-            </div>
 
-            <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[var(--ink)] mb-2">
-                Short Description (Listing Card) *
-              </label>
-              <textarea
-                rows={2}
-                required
-                value={editingProject.shortDescription}
-                onChange={(e) =>
-                  setEditingProject({ ...editingProject, shortDescription: e.target.value })
-                }
-                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-[var(--cloud)] text-sm text-[var(--ink)] focus:border-[var(--indigo)] focus:outline-none"
-              />
-            </div>
+              {/* Optional Advanced Details Toggle */}
+              <div className="rounded-2xl border border-gray-200 bg-[var(--cloud)] p-4">
+                <button
+                  type="button"
+                  onClick={() => setShowAdvanced((v) => !v)}
+                  className="flex items-center justify-between w-full text-xs font-bold uppercase tracking-wider text-[var(--ink)]"
+                >
+                  <span>Optional Screenshot & Case Study Details</span>
+                  {showAdvanced ? (
+                    <ChevronUp className="h-4 w-4" />
+                  ) : (
+                    <ChevronDown className="h-4 w-4" />
+                  )}
+                </button>
 
-            <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[var(--ink)] mb-2">
-                Detailed Overview *
-              </label>
-              <textarea
-                rows={3}
-                required
-                value={editingProject.overview}
-                onChange={(e) =>
-                  setEditingProject({ ...editingProject, overview: e.target.value })
-                }
-                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-[var(--cloud)] text-sm text-[var(--ink)] focus:border-[var(--indigo)] focus:outline-none"
-              />
-            </div>
+                {showAdvanced && (
+                  <div className="mt-4 pt-4 border-t border-gray-200 space-y-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-xs font-bold uppercase tracking-wider text-[var(--ink)] mb-1.5">
+                          URL Slug
+                        </label>
+                        <input
+                          type="text"
+                          value={editingWork.slug}
+                          onChange={(e) => {
+                            setSlugTouched(true);
+                            setEditingWork({
+                              ...editingWork,
+                              slug: slugifyResourceTitle(e.target.value),
+                            });
+                          }}
+                          className="w-full px-3.5 py-2 rounded-xl border border-gray-200 bg-white font-mono text-xs text-[var(--ink)] focus:border-[var(--indigo)] focus:outline-none"
+                        />
+                      </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[var(--ink)] mb-2">
-                  Client Problem / Requirement
-                </label>
-                <textarea
-                  rows={2}
-                  value={editingProject.problem}
-                  onChange={(e) =>
-                    setEditingProject({ ...editingProject, problem: e.target.value })
-                  }
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-[var(--cloud)] text-sm text-[var(--ink)] focus:border-[var(--indigo)] focus:outline-none"
-                />
+                      <div>
+                        <label className="block text-xs font-bold uppercase tracking-wider text-[var(--ink)] mb-1.5">
+                          Status
+                        </label>
+                        <select
+                          value={editingWork.projectStatus}
+                          onChange={(e) =>
+                            setEditingWork({
+                              ...editingWork,
+                              projectStatus: e.target.value as ProjectStatus,
+                            })
+                          }
+                          className="w-full px-3.5 py-2 rounded-xl border border-gray-200 bg-white text-xs sm:text-sm text-[var(--ink)] focus:border-[var(--indigo)] focus:outline-none"
+                        >
+                          {STATUSES.map((s) => (
+                            <option key={s} value={s}>
+                              {s}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold uppercase tracking-wider text-[var(--ink)] mb-1.5">
+                        Fallback Thumbnail Image URL (Optional)
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="https://... or /portfolio/..."
+                        value={editingWork.thumbnailUrl}
+                        onChange={(e) =>
+                          setEditingWork({ ...editingWork, thumbnailUrl: e.target.value })
+                        }
+                        className="w-full px-3.5 py-2 rounded-xl border border-gray-200 bg-white font-mono text-xs text-[var(--ink)] focus:border-[var(--indigo)] focus:outline-none"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold uppercase tracking-wider text-[var(--ink)] mb-1.5">
+                        Technology Stack (Comma separated)
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="Next.js, TypeScript, Tailwind CSS"
+                        value={editingWork.technologyStack.join(", ")}
+                        onChange={(e) =>
+                          setEditingWork({
+                            ...editingWork,
+                            technologyStack: e.target.value
+                              .split(",")
+                              .map((s) => s.trim())
+                              .filter(Boolean),
+                          })
+                        }
+                        className="w-full px-3.5 py-2 rounded-xl border border-gray-200 bg-white text-xs sm:text-sm text-[var(--ink)] focus:border-[var(--indigo)] focus:outline-none"
+                      />
+                    </div>
+                  </div>
+                )}
               </div>
 
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[var(--ink)] mb-2">
-                  Engineered Solution
-                </label>
-                <textarea
-                  rows={2}
-                  value={editingProject.solution}
-                  onChange={(e) =>
-                    setEditingProject({ ...editingProject, solution: e.target.value })
-                  }
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-[var(--cloud)] text-sm text-[var(--ink)] focus:border-[var(--indigo)] focus:outline-none"
-                />
+              <div className="flex items-center justify-end gap-3 pt-2 border-t border-gray-100">
+                <button
+                  type="button"
+                  onClick={() => setEditingWork(null)}
+                  className="px-5 py-2.5 rounded-full border border-gray-200 text-xs font-semibold text-[var(--slate)] hover:bg-gray-50"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={saving}
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[var(--ink)] text-xs font-bold text-white hover:bg-[var(--violet)] disabled:opacity-50"
+                >
+                  <Save className="h-3.5 w-3.5 text-[var(--cyan)]" />
+                  <span>{saving ? "Saving..." : "Save Work"}</span>
+                </button>
+              </div>
+            </form>
+
+            {/* Live Card Preview */}
+            <div className="xl:col-span-5 space-y-3">
+              <div className="text-xs font-bold uppercase tracking-wider text-[var(--slate)]">
+                Live Showcase Card Preview
+              </div>
+              <div className="rounded-[28px] bg-[var(--ink)] p-4 border border-white/10">
+                <WorkShowcaseCard work={editingWork} previewOnly={true} />
               </div>
             </div>
+          </div>
+        </div>
+      )}
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[var(--ink)] mb-2">
-                  Technology Stack (Comma separated)
-                </label>
-                <input
-                  type="text"
-                  value={editingProject.technologyStack.join(", ")}
-                  onChange={(e) =>
-                    setEditingProject({
-                      ...editingProject,
-                      technologyStack: e.target.value
-                        .split(",")
-                        .map((s) => s.trim())
-                        .filter(Boolean),
-                    })
-                  }
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-[var(--cloud)] text-sm text-[var(--ink)] focus:border-[var(--indigo)] focus:outline-none"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[var(--ink)] mb-2">
-                  Client Name / Organization
-                </label>
-                <input
-                  type="text"
-                  value={editingProject.clientName || ""}
-                  onChange={(e) =>
-                    setEditingProject({ ...editingProject, clientName: e.target.value })
-                  }
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-[var(--cloud)] text-sm text-[var(--ink)] focus:border-[var(--indigo)] focus:outline-none"
-                />
-              </div>
-            </div>
-
-            <div className="flex items-center justify-end gap-3 pt-4 border-t border-gray-100">
+      {/* Delete Confirmation Modal */}
+      {confirmDelete && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+          <div className="w-full max-w-md rounded-3xl bg-white p-6 space-y-4 shadow-xl">
+            <h3 className="font-heading text-lg font-bold text-[var(--ink)]">
+              Delete Work Entry?
+            </h3>
+            <p className="text-sm text-[var(--slate)]">
+              Remove <strong className="text-[var(--ink)]">{confirmDelete.title}</strong> from
+              Firestore?
+            </p>
+            <div className="flex items-center justify-end gap-2.5 pt-2">
               <button
                 type="button"
-                onClick={() => setEditingProject(null)}
-                className="px-5 py-2.5 rounded-full border border-gray-200 text-xs font-semibold text-[var(--slate)] hover:bg-gray-50"
+                onClick={() => setConfirmDelete(null)}
+                className="px-4 py-2 rounded-full border border-gray-200 text-xs font-semibold text-[var(--slate)]"
               >
                 Cancel
               </button>
               <button
-                type="submit"
-                disabled={saving}
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[var(--ink)] text-xs font-bold text-white hover:bg-[var(--violet)] disabled:opacity-50"
+                type="button"
+                onClick={handleDelete}
+                disabled={deleting}
+                className="px-5 py-2 rounded-full bg-red-600 hover:bg-red-700 text-xs font-semibold text-white disabled:opacity-50"
               >
-                <Save className="h-3.5 w-3.5 text-[var(--indigo)]" />
-                <span>{saving ? "Saving..." : "Save Project"}</span>
+                {deleting ? "Deleting..." : "Confirm Delete"}
               </button>
             </div>
-          </form>
+          </div>
         </div>
       )}
 
-      {/* Projects Table */}
-      <div className="rounded-3xl border border-[var(--indigo)]/20 bg-white overflow-hidden shadow-xs">
+      {/* Works Table */}
+      <div className="rounded-3xl border border-gray-200 bg-white overflow-hidden">
+        <div className="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
+          <h2 className="font-heading text-sm font-bold uppercase tracking-wider text-[var(--ink)]">
+            Live Works in Firestore ({remoteWorks.length})
+          </h2>
+        </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs sm:text-sm">
-            <thead className="border-b border-gray-100 bg-[var(--cloud)] text-xs font-bold uppercase tracking-wider text-[var(--slate)]">
+            <thead className="border-b border-gray-200 bg-[var(--cloud)] text-xs font-bold uppercase tracking-wider text-[var(--slate)]">
               <tr>
-                <th className="py-3.5 px-4">Title</th>
-                <th className="py-3.5 px-4">Category</th>
-                <th className="py-3.5 px-4">Status</th>
-                <th className="py-3.5 px-4">Featured</th>
-                <th className="py-3.5 px-4 text-right">Actions</th>
+                <th className="py-3.5 px-5">Work Name</th>
+                <th className="py-3.5 px-4">Website URL</th>
+                <th className="py-3.5 px-4">Showcase</th>
+                <th className="py-3.5 px-5 text-right">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100">
               {loading ? (
                 <tr>
-                  <td colSpan={5} className="py-8 text-center text-[var(--slate)]">
-                    Loading portfolio entries...
+                  <td colSpan={4} className="py-8 text-center text-[var(--slate)]">
+                    Loading works from Firestore...
                   </td>
                 </tr>
-              ) : projects.length === 0 ? (
+              ) : remoteWorks.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="py-8 text-center text-[var(--slate)]">
-                    No portfolio entries created yet.
+                  <td colSpan={4} className="py-8 text-center text-[var(--slate)]">
+                    No custom works added to Firestore yet. Click &quot;Add New Work&quot; above
+                    to add a website with live preview.
                   </td>
                 </tr>
               ) : (
-                projects.map((project) => (
-                  <tr key={project.id} className="hover:bg-[var(--cloud)] transition-colors">
-                    <td className="py-3.5 px-4">
-                      <div className="font-semibold text-[var(--ink)]">{project.title}</div>
-                      <div className="text-[11px] text-[var(--slate)]">/portfolio/{project.slug}</div>
+                remoteWorks.map((work) => (
+                  <tr key={work.id} className="hover:bg-[var(--cloud)]/60">
+                    <td className="py-4 px-5">
+                      <div className="font-semibold text-[var(--ink)]">{work.title}</div>
+                      <div className="text-[11px] text-[var(--slate)]">{work.category}</div>
                     </td>
-                    <td className="py-3.5 px-4 text-[var(--ink)]">{project.category}</td>
-                    <td className="py-3.5 px-4">
-                      <span
-                        className={`inline-flex px-2 py-0.5 rounded-full text-[11px] font-semibold ${
-                          project.projectStatus === "Completed"
-                            ? "bg-emerald-100 text-emerald-800"
-                            : project.projectStatus === "In Development"
-                            ? "bg-blue-100 text-blue-800"
-                            : "bg-purple-100 text-purple-800"
-                        }`}
-                      >
-                        {project.projectStatus}
-                      </span>
-                    </td>
-                    <td className="py-3.5 px-4">
-                      {project.isFeatured ? (
-                        <span className="text-xs font-semibold text-[var(--indigo)]">★ Featured</span>
+                    <td className="py-4 px-4 font-mono text-xs text-[var(--indigo)]">
+                      {work.liveUrl ? (
+                        <a
+                          href={getSafeUrl(work.liveUrl)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 hover:underline break-all"
+                        >
+                          <span>{work.liveUrl}</span>
+                          <ExternalLink className="h-3 w-3 shrink-0" />
+                        </a>
                       ) : (
-                        <span className="text-xs text-gray-400">Standard</span>
+                        <span className="text-gray-400">Case study only</span>
                       )}
                     </td>
-                    <td className="py-3.5 px-4 text-right space-x-3">
-                      <Link
-                        href={`/portfolio/${project.slug}`}
-                        target="_blank"
-                        className="text-xs text-[var(--slate)] hover:underline"
-                      >
-                        View Live
-                      </Link>
-                      <button
-                        onClick={() => {
-                          setIsNew(false);
-                          setEditingProject(project);
-                        }}
-                        className="text-xs font-bold text-[var(--indigo)] hover:underline"
-                      >
-                        Edit
-                      </button>
+                    <td className="py-4 px-4">
+                      {work.isFeatured ? (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[var(--indigo)]/10 px-2.5 py-0.5 text-xs font-semibold text-[var(--indigo)]">
+                          <Star className="h-3 w-3" />
+                          <span>Featured</span>
+                        </span>
+                      ) : (
+                        <span className="text-xs text-gray-400">Portfolio only</span>
+                      )}
+                    </td>
+                    <td className="py-4 px-5 text-right">
+                      <div className="inline-flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => openEditWork(work, false)}
+                          className="p-2 rounded-lg text-[var(--slate)] hover:text-[var(--indigo)] hover:bg-[var(--cloud)]"
+                          title="Edit work"
+                        >
+                          <Edit2 className="h-4 w-4" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setConfirmDelete(work)}
+                          className="p-2 rounded-lg text-red-500 hover:text-red-700 hover:bg-red-50"
+                          title="Delete work"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))
@@ -454,6 +623,37 @@ export default function AdminProjectsPage() {
           </table>
         </div>
       </div>
+
+      {/* Built-in Showcase Works */}
+      {builtInWorks.length > 0 && (
+        <div className="rounded-3xl border border-gray-200 bg-white overflow-hidden">
+          <div className="px-5 py-4 border-b border-gray-100">
+            <h2 className="font-heading text-sm font-bold uppercase tracking-wider text-[var(--slate)]">
+              Built-in Showcase Works ({builtInWorks.length})
+            </h2>
+          </div>
+          <div className="divide-y divide-gray-100">
+            {builtInWorks.map((work) => (
+              <div
+                key={work.id}
+                className="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-[var(--cloud)]/40"
+              >
+                <div>
+                  <div className="text-sm font-semibold text-[var(--ink)]">{work.title}</div>
+                  <div className="text-xs text-[var(--slate)]">{work.category}</div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => openEditWork(work, true)}
+                  className="text-xs font-semibold text-[var(--indigo)] hover:underline w-fit"
+                >
+                  Add Live URL / Customize
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -19,13 +19,23 @@ export async function POST(req: NextRequest) {
     const slug = typeof body.slug === "string" ? body.slug.trim() : "";
     const previousSlug =
       typeof body.previousSlug === "string" ? body.previousSlug.trim() : "";
+    const scope = typeof body.scope === "string" ? body.scope.trim() : "resources";
 
     revalidatePath("/");
-    revalidatePath("/resources");
     revalidatePath("/sitemap.xml");
-    if (slug) revalidatePath(`/resources/${slug}`);
-    if (previousSlug && previousSlug !== slug) {
-      revalidatePath(`/resources/${previousSlug}`);
+
+    if (scope === "works") {
+      revalidatePath("/portfolio");
+      if (slug) revalidatePath(`/portfolio/${slug}`);
+      if (previousSlug && previousSlug !== slug) {
+        revalidatePath(`/portfolio/${previousSlug}`);
+      }
+    } else {
+      revalidatePath("/resources");
+      if (slug) revalidatePath(`/resources/${slug}`);
+      if (previousSlug && previousSlug !== slug) {
+        revalidatePath(`/resources/${previousSlug}`);
+      }
     }
 
     return NextResponse.json({ revalidated: true });
