@@ -1,27 +1,46 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { FloatingWhatsAppButton } from "@/components/layout/FloatingWhatsAppButton";
+import { SITE_URL, buildStudioJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://aivstack.com"),
-  title: "AiVstack | Software, Websites & Apps in Kerala",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "AiVstack | Software, Websites & Apps in Kerala",
+    template: "%s",
+  },
   description:
-    "AiVstack is a software studio in Kerala, India. Your idea, built into software — Custom Business Software, Website Design, Mobile App Development, AI Video Ads, and Wedding Invitation Websites.",
+    "AiVstack is a software and web development studio in Iritty, Kannur, Kerala. We build Custom Business Software, Website Design, Mobile Apps, AI Automations, and Wedding Invitation Websites.",
   keywords: [
     "AiVstack",
-    "Software studio Kerala",
-    "Custom Business Software",
-    "Website Design Kerala",
-    "Mobile App Development",
-    "AI Video Ads",
-    "Wedding Invitation Websites",
+    "Website developer Iritty",
+    "Software company Iritty",
+    "Web design Kannur",
+    "Software development Kerala",
+    "Custom Business Software Kerala",
+    "Mobile App Development Kerala",
+    "AI Automation Kerala",
+    "Wedding Invitation Websites Kerala",
   ],
   authors: [{ name: "AiVstack" }],
+  alternates: {
+    canonical: SITE_URL,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   openGraph: {
     title: "AiVstack | Software, Websites & Apps in Kerala",
     description:
-      "Your idea, built into software. Custom Business Software, Website Design, Mobile App Development, and AI Video Ads from Kerala, India.",
-    url: "https://aivstack.com",
+      "Your idea, built into reliable software. Website Design, Custom Business Software, Mobile Apps, and AI Automations from Iritty, Kannur, Kerala.",
+    url: SITE_URL,
     siteName: "AiVstack",
     images: [
       {
@@ -38,7 +57,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "AiVstack | Software, Websites & Apps in Kerala",
     description:
-      "Your idea, built into software. A software studio in Kerala, India building custom software, websites, mobile apps, and AI video ads.",
+      "Software & web development studio in Iritty, Kannur, Kerala building custom software, websites, mobile apps, and AI automations.",
     images: ["/assets/images/og-image.png"],
   },
   icons: {
@@ -60,6 +79,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const studioJsonLd = buildStudioJsonLd();
+
   return (
     <html lang="en" className="h-full antialiased">
       <head>
@@ -69,11 +90,15 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Noto+Sans+Malayalam:wght@400;600;700&family=Sora:wght@600;700&display=swap"
           rel="stylesheet"
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(studioJsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
       </head>
       <body className="min-h-full flex flex-col font-sans bg-[var(--cloud)] text-[var(--ink)] selection:bg-[var(--indigo)] selection:text-white">
-        <div className="flex min-h-full flex-col">
-          {children}
-        </div>
+        <div className="flex min-h-full flex-col">{children}</div>
         <FloatingWhatsAppButton />
       </body>
     </html>

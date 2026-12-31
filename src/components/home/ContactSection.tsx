@@ -149,7 +149,9 @@ export function ContactSection() {
                   <div className="text-xs text-[var(--slate)] font-semibold uppercase tracking-wider">
                     Studio
                   </div>
-                  <div className="text-sm font-semibold text-[var(--ink)]">Kerala, India</div>
+                  <div className="text-sm font-semibold text-[var(--ink)]">
+                    Iritty, Kannur, Kerala, India
+                  </div>
                 </div>
               </div>
             </div>

@@ -64,7 +64,7 @@ export default function ContactPage() {
           <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl space-y-5">
               <span className="inline-flex items-center rounded-full border border-[var(--indigo)]/20 bg-white px-4 py-1.5 text-xs font-semibold text-[var(--indigo)] shadow-xs">
-                Contact AiVstack • Kerala, India
+                Contact AiVstack • Iritty, Kannur, Kerala
               </span>
               <h1 className="font-heading text-3xl sm:text-5xl md:text-6xl font-bold text-[var(--ink)] tracking-tight leading-tight">
                 Let&apos;s talk about your{" "}
@@ -152,10 +152,10 @@ export default function ContactPage() {
                           Studio Location
                         </span>
                         <span className="text-base font-semibold text-[var(--ink)]">
-                          Kerala, India
+                          Iritty, Kannur, Kerala, India
                         </span>
                         <p className="text-xs text-[var(--slate)] mt-0.5">
-                          Working with businesses in Kerala and remotely worldwide.
+                          Serving businesses in Iritty, Kannur, across Kerala, and remotely worldwide.
                         </p>
                       </div>
                     </div>

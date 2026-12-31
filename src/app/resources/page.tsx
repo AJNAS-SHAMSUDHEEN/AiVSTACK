@@ -4,6 +4,7 @@ import { Footer } from "@/components/layout/Footer";
 import { CtaBanner } from "@/components/home/CtaBanner";
 import { ResourcesCatalog } from "@/components/resources/ResourcesCatalog";
 import { getPublishedResources } from "@/lib/firebase/resources";
+import { SITE_URL } from "@/lib/seo";
 
 export const revalidate = 60;
 
@@ -11,11 +12,14 @@ export const metadata: Metadata = {
   title: "Free Resources | AiVstack",
   description:
     "Free AI prompts, PDFs, templates, files, and useful links shared by AiVstack on Instagram Reels.",
+  alternates: {
+    canonical: `${SITE_URL}/resources`,
+  },
   openGraph: {
     title: "Free Resources | AiVstack",
     description:
       "Free AI prompts, PDFs, templates, files, and useful links shared by AiVstack on Instagram Reels.",
-    url: "https://aivstack.com/resources",
+    url: `${SITE_URL}/resources`,
     siteName: "AiVstack",
     images: [
       {

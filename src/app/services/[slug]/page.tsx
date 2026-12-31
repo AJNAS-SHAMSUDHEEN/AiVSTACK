@@ -4,6 +4,7 @@ import { Footer } from "@/components/layout/Footer";
 import { CtaBanner } from "@/components/home/CtaBanner";
 import { SERVICES } from "@/data/services";
 import { INITIAL_PROJECTS } from "@/data/projects";
+import { buildFaqJsonLd, buildPageMetadata, buildServiceJsonLd } from "@/lib/seo";
 import Link from "next/link";
 import {
   Globe,
@@ -47,10 +48,17 @@ export async function generateMetadata({ params }: ServiceDetailProps) {
   const service = SERVICES.find((s) => s.slug === slug);
   if (!service) return { title: "Service Not Found | AiVstack" };
 
-  return {
-    title: `${service.title} | AiVstack`,
+  return buildPageMetadata({
+    title: `${service.title} in Iritty, Kannur, Kerala | AiVstack`,
     description: service.shortDescription,
-  };
+    path: `/services/${service.slug}`,
+    keywords: [
+      `${service.title} Iritty`,
+      `${service.title} Kannur`,
+      `${service.title} Kerala`,
+      ...service.subServices.slice(0, 4),
+    ],
+  });
 }
 
 export default async function ServiceDetailPage({ params }: ServiceDetailProps) {
@@ -60,6 +68,11 @@ export default async function ServiceDetailPage({ params }: ServiceDetailProps) 
   if (!service) {
     notFound();
   }
+
+  const serviceJsonLd = buildServiceJsonLd(service);
+  const serviceFaqJsonLd = buildFaqJsonLd(
+    service.faqs.map((faq) => ({ q: faq.question, a: faq.answer }))
+  );
 
   const Icon = ICON_MAP[service.iconName] || Globe;
 
@@ -71,6 +84,20 @@ export default async function ServiceDetailPage({ params }: ServiceDetailProps) 
 
   return (
     <div className="flex min-h-screen flex-col bg-[var(--cloud)] text-[var(--ink)]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(serviceJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      {service.faqs.length > 0 && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(serviceFaqJsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
+      )}
       <Navbar />
 
       <main className="flex-1">

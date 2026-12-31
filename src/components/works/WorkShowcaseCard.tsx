@@ -22,9 +22,22 @@ export function WorkShowcaseCard({ work, previewOnly = false }: WorkShowcaseCard
 
   const frameRef = useRef<HTMLDivElement>(null);
   const [frameScale, setFrameScale] = useState(0.28);
+  const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    if (!safeLiveUrl || !frameRef.current) return;
+    const el = frameRef.current;
+    if (!safeLiveUrl || !el) return;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setIsVisible(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "240px" }
+    );
+    io.observe(el);
 
     const updateScale = () => {
       if (!frameRef.current) return;
@@ -35,9 +48,12 @@ export function WorkShowcaseCard({ work, previewOnly = false }: WorkShowcaseCard
     };
 
     updateScale();
-    const observer = new ResizeObserver(updateScale);
-    observer.observe(frameRef.current);
-    return () => observer.disconnect();
+    const ro = new ResizeObserver(updateScale);
+    ro.observe(el);
+    return () => {
+      io.disconnect();
+      ro.disconnect();
+    };
   }, [safeLiveUrl]);
 
   let hostname = "";
@@ -80,8 +96,8 @@ export function WorkShowcaseCard({ work, previewOnly = false }: WorkShowcaseCard
           </div>
         )}
 
-        {/* Scaled Live Desktop Website Preview when liveUrl is provided */}
-        {safeLiveUrl && (
+        {/* Scaled Live Desktop Website Preview only mounted near viewport for fast load */}
+        {safeLiveUrl && isVisible && (
           <iframe
             src={safeLiveUrl}
             title={`${work.title} live website preview`}

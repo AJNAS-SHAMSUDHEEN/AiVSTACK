@@ -11,6 +11,7 @@ import { ContactSection } from "@/components/home/ContactSection";
 import { ConnectedNetworkBg } from "@/components/home/ConnectedNetworkBg";
 import { getPublicWorks } from "@/lib/firebase/works";
 import { getPublicClientLogos } from "@/lib/firebase/clients";
+import { HOME_FAQS, buildFaqJsonLd } from "@/lib/seo";
 
 export const revalidate = 60;
 
@@ -22,6 +23,12 @@ export default async function HomePage() {
 
   return (
     <div className="flex min-h-screen flex-col relative bg-[var(--cloud)] text-[var(--ink)]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(buildFaqJsonLd(HOME_FAQS)).replace(/</g, "\\u003c"),
+        }}
+      />
       {/* Seamless soft brand-kit cyan top wash spanning Navbar + Hero */}
       <div
         aria-hidden="true"

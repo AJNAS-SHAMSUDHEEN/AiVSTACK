@@ -38,7 +38,7 @@ export function Footer() {
           <div className="mb-12 rounded-[22px] border border-white/10 bg-[var(--card-dark)] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-1.5 max-w-xl">
               <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--cyan)]">
-                AiVstack Studio • Kerala
+                AiVstack Studio • Iritty, Kannur, Kerala
               </span>
               <h3 className="font-heading text-xl sm:text-2xl font-bold text-white">
                 Have an idea for a website, software tool, or mobile app?
@@ -74,8 +74,8 @@ export function Footer() {
             <Logo variant="horizontal" size="md" lightMode={true} />
 
             <p className="text-sm text-[var(--muted-on-dark)] max-w-sm leading-relaxed">
-              Your idea, built into software. A software studio in Kerala, India building Custom
-              Business Software, Websites, Mobile Apps, and AI Video Ads.
+              Your idea, built into software. A software and web studio in Iritty, Kannur, Kerala
+              building Custom Business Software, Websites, Mobile Apps, and AI Video Ads.
             </p>
 
             <div className="pt-1">
@@ -218,7 +218,7 @@ export function Footer() {
                 </li>
                 <li className="flex items-start gap-2.5">
                   <MapPin className="h-4 w-4 text-[var(--cyan)] mt-0.5 shrink-0" />
-                  <span>Kerala, India</span>
+                  <span>Iritty, Kannur, Kerala, India</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <InstagramIcon className="text-[var(--cyan)] mt-0.5 shrink-0" />
@@ -241,7 +241,7 @@ export function Footer() {
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
             <span>© {new Date().getFullYear()} AiVstack. All rights reserved.</span>
             <span className="hidden sm:inline opacity-30">•</span>
-            <span>Kerala, India</span>
+            <span>Iritty, Kannur, Kerala, India</span>
           </div>
 
           <div className="flex items-center gap-3">

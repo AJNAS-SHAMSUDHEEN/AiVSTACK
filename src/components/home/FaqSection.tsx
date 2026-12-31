@@ -4,32 +4,11 @@ import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { MotionReveal } from "@/components/ui/MotionReveal";
+import { HOME_FAQS } from "@/lib/seo";
 
 export function FaqSection() {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
-
-  const FAQS = [
-    {
-      q: "What technologies does AiVstack use to build products?",
-      a: "We work with Next.js, React, and TypeScript for fast web platforms; Flutter and Dart for cross-platform Android and iOS apps; Python and FastAPI for backend APIs and automation; and PostgreSQL, Firestore, or SQLite depending on your product needs.",
-    },
-    {
-      q: "How does your Talk, Plan, Build, Launch process work?",
-      a: "We start by talking through your goals, agree on a clear plan and feature scope, build in regular testable milestones, and launch after thorough checks across mobile and desktop devices.",
-    },
-    {
-      q: "Can you build offline-first mobile apps?",
-      a: "Yes. For example, our Personal Money Manager app stores data locally on the device using SQLite so users can track transactions reliably even without an active internet connection.",
-    },
-    {
-      q: "Who owns the source code and design assets after launch?",
-      a: "You receive full ownership of the custom source code, databases, and design assets produced for your project.",
-    },
-    {
-      q: "Do you provide support after the website or app goes live?",
-      a: "Yes. We help with deployment, updates, bug fixes, and new feature additions after launch so your software keeps running smoothly.",
-    },
-  ];
+  const FAQS = HOME_FAQS;
 
   return (
     <section className="py-16 sm:py-24 bg-[var(--cloud)]/60 border-b border-[var(--ink)]/10">

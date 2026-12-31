@@ -17,6 +17,7 @@ import {
   getPublishedResources,
 } from "@/lib/firebase/resources";
 import { getResourceTypeLabel, getSafeUrl } from "@/lib/resources";
+import { SITE_URL } from "@/lib/seo";
 
 export const revalidate = 60;
 
@@ -46,10 +47,13 @@ export async function generateMetadata({
   return {
     title: `${resource.title} | Free Resources | AiVstack`,
     description: resource.summary,
+    alternates: {
+      canonical: `${SITE_URL}/resources/${resource.slug}`,
+    },
     openGraph: {
       title: `${resource.title} | AiVstack Free Resources`,
       description: resource.summary,
-      url: `https://aivstack.com/resources/${resource.slug}`,
+      url: `${SITE_URL}/resources/${resource.slug}`,
       siteName: "AiVstack",
       images: [
         {

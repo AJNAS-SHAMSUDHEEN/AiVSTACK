@@ -5,6 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import { CtaBanner } from "@/components/home/CtaBanner";
 import { ProjectStatus } from "@/data/projects";
 import { getPublicWorks } from "@/lib/firebase/works";
+import { buildPageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -44,10 +45,13 @@ export async function generateMetadata({ params }: CaseStudyProps) {
   );
   if (!project) return { title: "Work Not Found | AiVstack" };
 
-  return {
-    title: `${project.title} | AiVstack`,
-    description: project.shortDescription,
-  };
+  return buildPageMetadata({
+    title: `${project.title} | AiVstack Works`,
+    description:
+      project.shortDescription ||
+      `${project.title} engineered by AiVstack in Iritty, Kannur, Kerala.`,
+    path: `/portfolio/${project.slug}`,
+  });
 }
 
 export default async function CaseStudyPage({ params }: CaseStudyProps) {

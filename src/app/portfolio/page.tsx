@@ -3,14 +3,21 @@ import { Footer } from "@/components/layout/Footer";
 import { CtaBanner } from "@/components/home/CtaBanner";
 import { PortfolioGallery } from "@/components/portfolio/PortfolioGallery";
 import { getPublicWorks } from "@/lib/firebase/works";
+import { buildPageMetadata } from "@/lib/seo";
 
 export const revalidate = 60;
 
-export const metadata = {
-  title: "Our Works | AiVstack",
+export const metadata = buildPageMetadata({
+  title: "Our Works | Live Websites & Software — AiVstack",
   description:
-    "Explore websites, software systems, and mobile apps engineered by AiVstack in Kerala, India.",
-};
+    "Explore websites, custom business software, and mobile apps engineered by AiVstack in Iritty, Kannur, Kerala.",
+  path: "/portfolio",
+  keywords: [
+    "AiVstack portfolio",
+    "Websites built in Iritty Kannur",
+    "Software projects Kerala",
+  ],
+});
 
 export default async function PortfolioPage() {
   const works = await getPublicWorks();
