@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
 import { ArrowUpRight, Mail, Phone, MapPin, ArrowUp, MessageCircle } from "lucide-react";
+import { MotionReveal } from "@/components/ui/MotionReveal";
 
 function InstagramIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
@@ -30,8 +31,43 @@ export function Footer() {
   };
 
   return (
-    <footer className="w-full bg-[var(--ink)] text-white pt-14 sm:pt-18 pb-8 border-t border-white/10">
+    <footer className="w-full bg-[var(--ink)] text-white pt-14 sm:pt-16 pb-8 border-t border-white/10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Compact Quick-Action Band */}
+        <MotionReveal>
+          <div className="mb-12 rounded-[22px] border border-white/10 bg-[var(--card-dark)] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="space-y-1.5 max-w-xl">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--cyan)]">
+                AiVstack Studio • Kerala
+              </span>
+              <h3 className="font-heading text-xl sm:text-2xl font-bold text-white">
+                Have an idea for a website, software tool, or mobile app?
+              </h3>
+              <p className="text-xs sm:text-sm text-[var(--muted-on-dark)]">
+                Message us on WhatsApp or start a project brief — we reply directly.
+              </p>
+            </div>
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+              <a
+                href="https://wa.me/918921202909"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-[var(--ink)] hover:border-[var(--cyan)]/60 px-5 py-2.5 text-xs font-semibold text-white transition-colors"
+              >
+                <MessageCircle className="h-4 w-4 text-[var(--cyan)]" />
+                <span>Chat on WhatsApp</span>
+              </a>
+              <Link
+                href="/start-a-project"
+                className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[var(--indigo)] hover:bg-[var(--violet)] px-6 py-2.5 text-xs font-bold text-white transition-colors"
+              >
+                <span>Start a Project</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </div>
+        </MotionReveal>
+
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 pb-12 border-b border-white/10">
           {/* Brand Column */}
           <div className="lg:col-span-5 space-y-5">

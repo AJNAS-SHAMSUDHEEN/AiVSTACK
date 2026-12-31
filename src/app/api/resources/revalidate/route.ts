@@ -30,6 +30,8 @@ export async function POST(req: NextRequest) {
       if (previousSlug && previousSlug !== slug) {
         revalidatePath(`/portfolio/${previousSlug}`);
       }
+    } else if (scope === "clients") {
+      // Home already revalidated above
     } else {
       revalidatePath("/resources");
       if (slug) revalidatePath(`/resources/${slug}`);

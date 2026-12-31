@@ -574,7 +574,7 @@ export default function AdminProjectsPage() {
               <div className="text-xs font-bold uppercase tracking-wider text-[var(--slate)]">
                 Live Showcase Card Preview
               </div>
-              <div className="rounded-[28px] bg-[var(--ink)] p-4 border border-white/10">
+              <div className="rounded-[28px] bg-[var(--cloud)] p-4 border border-[var(--ink)]/10">
                 <WorkShowcaseCard work={editingWork} previewOnly={true} />
               </div>
             </div>

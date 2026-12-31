@@ -48,29 +48,29 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--ink)] text-white">
+    <div className="flex min-h-screen flex-col bg-[var(--cloud)] text-[var(--ink)]">
       <Navbar />
       <main className="flex-1">
         {/* Header */}
-        <section className="relative overflow-hidden bg-[var(--ink)] text-white pt-14 pb-16 md:pt-20 md:pb-24 border-b border-white/10">
+        <section className="relative overflow-hidden bg-[var(--cloud)] text-[var(--ink)] pt-14 pb-16 md:pt-20 md:pb-24 border-b border-[var(--ink)]/10">
           <div
-            className="pointer-events-none absolute -top-28 -left-28 h-72 w-72 rounded-full bg-[var(--indigo)]/30 blur-3xl"
+            className="pointer-events-none absolute -top-28 -left-28 h-72 w-72 rounded-full bg-[var(--indigo)]/10 blur-3xl"
             aria-hidden="true"
           />
           <div
-            className="pointer-events-none absolute -bottom-28 -right-28 h-72 w-72 rounded-full bg-[var(--violet)]/25 blur-3xl"
+            className="pointer-events-none absolute -bottom-28 -right-28 h-72 w-72 rounded-full bg-[var(--violet)]/12 blur-3xl"
             aria-hidden="true"
           />
           <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl space-y-5">
-              <span className="inline-flex items-center rounded-full border border-white/15 bg-[var(--card-dark)] px-4 py-1.5 text-xs font-semibold text-[var(--cyan)]">
+              <span className="inline-flex items-center rounded-full border border-[var(--indigo)]/20 bg-white px-4 py-1.5 text-xs font-semibold text-[var(--indigo)] shadow-xs">
                 Contact AiVstack • Kerala, India
               </span>
-              <h1 className="font-heading text-3xl sm:text-5xl md:text-6xl font-bold text-white tracking-tight leading-tight">
+              <h1 className="font-heading text-3xl sm:text-5xl md:text-6xl font-bold text-[var(--ink)] tracking-tight leading-tight">
                 Let&apos;s talk about your{" "}
-                <span className="text-[var(--cyan)]">idea.</span>
+                <span className="text-[var(--indigo)]">idea.</span>
               </h1>
-              <p className="text-base sm:text-lg text-[var(--muted-on-dark)] leading-relaxed">
+              <p className="text-base sm:text-lg text-[var(--slate)] leading-relaxed">
                 Have a project in mind or questions about our work? Message us on WhatsApp, send an
                 email, or use the contact form below.
               </p>
@@ -79,9 +79,9 @@ export default function ContactPage() {
                   href="https://wa.me/918921202909"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--indigo)] hover:bg-[var(--violet)] px-7 py-3.5 text-sm font-semibold text-white transition-colors"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--indigo)] hover:bg-[var(--violet)] px-7 py-3.5 text-sm font-semibold text-white transition-colors shadow-sm"
                 >
-                  <MessageCircle className="h-4 w-4 text-[var(--cyan)]" />
+                  <MessageCircle className="h-4 w-4" />
                   <span>Chat on WhatsApp</span>
                 </a>
               </div>
@@ -90,71 +90,71 @@ export default function ContactPage() {
         </section>
 
         {/* Content Section */}
-        <section className="py-16 sm:py-20 bg-[var(--surface-alt)]">
+        <section className="py-16 sm:py-20 bg-white">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
               {/* Left Column: Direct channels */}
               <div className="lg:col-span-5 space-y-6">
-                <div className="rounded-[24px] border border-white/10 bg-[var(--card-dark)] p-7 sm:p-9">
-                  <h2 className="font-heading text-2xl font-bold text-white mb-6">
+                <div className="rounded-[24px] border border-[var(--ink)]/10 bg-[var(--cloud)] p-7 sm:p-9">
+                  <h2 className="font-heading text-2xl font-bold text-[var(--ink)] mb-6">
                     Direct Channels
                   </h2>
 
                   <div className="space-y-6">
                     <div className="flex items-start gap-4">
-                      <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--ink)] border border-white/10 text-[var(--cyan)] shrink-0 mt-0.5">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white border border-[var(--ink)]/10 text-[var(--indigo)] shrink-0 mt-0.5">
                         <Mail className="h-5 w-5" />
                       </div>
                       <div>
-                        <span className="block text-xs font-semibold uppercase tracking-wider text-[var(--muted-on-dark)]">
+                        <span className="block text-xs font-semibold uppercase tracking-wider text-[var(--slate)]">
                           Email
                         </span>
                         <a
                           href="mailto:aivstack@gmail.com"
-                          className="text-base font-semibold text-white hover:text-[var(--cyan)] transition-colors break-all"
+                          className="text-base font-semibold text-[var(--ink)] hover:text-[var(--indigo)] transition-colors break-all"
                         >
                           aivstack@gmail.com
                         </a>
-                        <p className="text-xs text-[var(--muted-on-dark)] mt-0.5">
+                        <p className="text-xs text-[var(--slate)] mt-0.5">
                           We usually respond within one business day.
                         </p>
                       </div>
                     </div>
 
                     <div className="flex items-start gap-4">
-                      <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--ink)] border border-white/10 text-[var(--cyan)] shrink-0 mt-0.5">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white border border-[var(--ink)]/10 text-[var(--indigo)] shrink-0 mt-0.5">
                         <Phone className="h-5 w-5" />
                       </div>
                       <div>
-                        <span className="block text-xs font-semibold uppercase tracking-wider text-[var(--muted-on-dark)]">
+                        <span className="block text-xs font-semibold uppercase tracking-wider text-[var(--slate)]">
                           WhatsApp & Phone
                         </span>
                         <a
                           href="https://wa.me/918921202909"
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-base font-semibold text-white hover:text-[var(--cyan)] transition-colors"
+                          className="text-base font-semibold text-[var(--ink)] hover:text-[var(--indigo)] transition-colors"
                         >
                           +91 8921202909
                         </a>
-                        <p className="text-xs text-[var(--muted-on-dark)] mt-0.5">
+                        <p className="text-xs text-[var(--slate)] mt-0.5">
                           Fastest way to start a conversation.
                         </p>
                       </div>
                     </div>
 
                     <div className="flex items-start gap-4">
-                      <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--ink)] border border-white/10 text-[var(--cyan)] shrink-0 mt-0.5">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white border border-[var(--ink)]/10 text-[var(--indigo)] shrink-0 mt-0.5">
                         <MapPin className="h-5 w-5" />
                       </div>
                       <div>
-                        <span className="block text-xs font-semibold uppercase tracking-wider text-[var(--muted-on-dark)]">
+                        <span className="block text-xs font-semibold uppercase tracking-wider text-[var(--slate)]">
                           Studio Location
                         </span>
-                        <span className="text-base font-semibold text-white">
+                        <span className="text-base font-semibold text-[var(--ink)]">
                           Kerala, India
                         </span>
-                        <p className="text-xs text-[var(--muted-on-dark)] mt-0.5">
+                        <p className="text-xs text-[var(--slate)] mt-0.5">
                           Working with businesses in Kerala and remotely worldwide.
                         </p>
                       </div>
@@ -163,11 +163,11 @@ export default function ContactPage() {
                 </div>
 
                 {/* Structured brief reminder card */}
-                <div className="rounded-[24px] border border-white/10 bg-[var(--ink)] p-7 sm:p-8 text-white">
-                  <h3 className="font-heading text-xl font-bold text-white mb-2">
+                <div className="rounded-[24px] border border-[var(--ink)]/10 bg-[var(--cloud)] p-7 sm:p-8 text-[var(--ink)]">
+                  <h3 className="font-heading text-xl font-bold text-[var(--ink)] mb-2">
                     Want to send a full project brief?
                   </h3>
-                  <p className="text-sm text-[var(--muted-on-dark)] mb-6 leading-relaxed">
+                  <p className="text-sm text-[var(--slate)] mb-6 leading-relaxed">
                     Use our guided project form to share your target features, timeline, and budget
                     range.
                   </p>
@@ -183,18 +183,18 @@ export default function ContactPage() {
 
               {/* Right Column: Contact form */}
               <div className="lg:col-span-7">
-                <div className="rounded-[24px] border border-white/10 bg-[var(--card-dark)] p-7 sm:p-10">
+                <div className="rounded-[24px] border border-[var(--ink)]/10 bg-[var(--cloud)] p-7 sm:p-10">
                   {submitted ? (
                     <div className="py-10 text-center">
-                      <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[var(--indigo)] text-[var(--cyan)] mb-5">
+                      <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[var(--indigo)] text-white mb-5">
                         <CheckCircle2 className="h-8 w-8" />
                       </div>
-                      <h3 className="font-heading text-2xl font-bold text-white">
+                      <h3 className="font-heading text-2xl font-bold text-[var(--ink)]">
                         Message Received
                       </h3>
-                      <p className="mt-3 text-sm text-[var(--muted-on-dark)] max-w-md mx-auto leading-relaxed">
+                      <p className="mt-3 text-sm text-[var(--slate)] max-w-md mx-auto leading-relaxed">
                         Thank you for reaching out to AiVstack. We have received your message and
-                        will reply to <span className="font-semibold text-[var(--cyan)]">{formData.email}</span> shortly.
+                        will reply to <span className="font-semibold text-[var(--indigo)]">{formData.email}</span> shortly.
                       </p>
                       <button
                         type="button"
@@ -218,20 +218,20 @@ export default function ContactPage() {
                     </div>
                   ) : (
                     <form onSubmit={handleSubmit} className="space-y-5">
-                      <h2 className="font-heading text-2xl font-bold text-white">
+                      <h2 className="font-heading text-2xl font-bold text-[var(--ink)]">
                         Send Us a Message
                       </h2>
 
                       {error && (
-                        <div className="p-3.5 rounded-xl bg-red-950/60 text-red-200 text-xs font-medium border border-red-400/30">
+                        <div className="p-3.5 rounded-xl bg-red-50 text-red-700 text-xs font-medium border border-red-200">
                           {error}
                         </div>
                       )}
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                         <div>
-                          <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--muted-on-dark)] mb-2">
-                            Full Name <span className="text-[var(--cyan)]">*</span>
+                          <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--slate)] mb-2">
+                            Full Name <span className="text-[var(--indigo)]">*</span>
                           </label>
                           <input
                             type="text"
@@ -239,13 +239,13 @@ export default function ContactPage() {
                             placeholder="Your full name"
                             value={formData.fullName}
                             onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                            className="w-full px-4 py-3 rounded-xl border border-white/15 bg-[var(--ink)] text-sm text-white placeholder:text-[var(--muted-on-dark)]/50 focus:border-[var(--cyan)] focus:outline-none"
+                            className="w-full px-4 py-3 rounded-xl border border-[var(--ink)]/15 bg-white text-sm text-[var(--ink)] placeholder:text-[var(--slate)]/60 focus:border-[var(--indigo)] focus:outline-none"
                           />
                         </div>
 
                         <div>
-                          <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--muted-on-dark)] mb-2">
-                            Email Address <span className="text-[var(--cyan)]">*</span>
+                          <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--slate)] mb-2">
+                            Email Address <span className="text-[var(--indigo)]">*</span>
                           </label>
                           <input
                             type="email"
@@ -253,14 +253,14 @@ export default function ContactPage() {
                             placeholder="you@example.com"
                             value={formData.email}
                             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                            className="w-full px-4 py-3 rounded-xl border border-white/15 bg-[var(--ink)] text-sm text-white placeholder:text-[var(--muted-on-dark)]/50 focus:border-[var(--cyan)] focus:outline-none"
+                            className="w-full px-4 py-3 rounded-xl border border-[var(--ink)]/15 bg-white text-sm text-[var(--ink)] placeholder:text-[var(--slate)]/60 focus:border-[var(--indigo)] focus:outline-none"
                           />
                         </div>
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                         <div>
-                          <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--muted-on-dark)] mb-2">
+                          <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--slate)] mb-2">
                             Company / Organization (Optional)
                           </label>
                           <input
@@ -268,13 +268,13 @@ export default function ContactPage() {
                             placeholder="Your company name"
                             value={formData.company}
                             onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                            className="w-full px-4 py-3 rounded-xl border border-white/15 bg-[var(--ink)] text-sm text-white placeholder:text-[var(--muted-on-dark)]/50 focus:border-[var(--cyan)] focus:outline-none"
+                            className="w-full px-4 py-3 rounded-xl border border-[var(--ink)]/15 bg-white text-sm text-[var(--ink)] placeholder:text-[var(--slate)]/60 focus:border-[var(--indigo)] focus:outline-none"
                           />
                         </div>
 
                         <div>
-                          <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--muted-on-dark)] mb-2">
-                            Location / Country <span className="text-[var(--cyan)]">*</span>
+                          <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--slate)] mb-2">
+                            Location / Country <span className="text-[var(--indigo)]">*</span>
                           </label>
                           <input
                             type="text"
@@ -282,14 +282,14 @@ export default function ContactPage() {
                             placeholder="e.g. Kerala, India"
                             value={formData.country}
                             onChange={(e) => setFormData({ ...formData, country: e.target.value })}
-                            className="w-full px-4 py-3 rounded-xl border border-white/15 bg-[var(--ink)] text-sm text-white placeholder:text-[var(--muted-on-dark)]/50 focus:border-[var(--cyan)] focus:outline-none"
+                            className="w-full px-4 py-3 rounded-xl border border-[var(--ink)]/15 bg-white text-sm text-[var(--ink)] placeholder:text-[var(--slate)]/60 focus:border-[var(--indigo)] focus:outline-none"
                           />
                         </div>
                       </div>
 
                       <div>
-                        <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--muted-on-dark)] mb-2">
-                          Your Message / Inquiry <span className="text-[var(--cyan)]">*</span>
+                        <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--slate)] mb-2">
+                          Your Message / Inquiry <span className="text-[var(--indigo)]">*</span>
                         </label>
                         <textarea
                           rows={4}
@@ -297,7 +297,7 @@ export default function ContactPage() {
                           placeholder="Tell us about what you want to build or discuss..."
                           value={formData.description}
                           onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                          className="w-full px-4 py-3 rounded-xl border border-white/15 bg-[var(--ink)] text-sm text-white placeholder:text-[var(--muted-on-dark)]/50 focus:border-[var(--cyan)] focus:outline-none"
+                          className="w-full px-4 py-3 rounded-xl border border-[var(--ink)]/15 bg-white text-sm text-[var(--ink)] placeholder:text-[var(--slate)]/60 focus:border-[var(--indigo)] focus:outline-none"
                         />
                       </div>
 

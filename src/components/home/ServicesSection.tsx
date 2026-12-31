@@ -2,115 +2,94 @@
 
 import Link from "next/link";
 import {
-  Code2,
   Globe,
   Smartphone,
+  Bot,
+  Palette,
   Video,
+  Megaphone,
   ArrowRight,
-  ArrowUpRight,
 } from "lucide-react";
+import { SERVICES } from "@/data/services";
 import { MotionReveal } from "@/components/ui/MotionReveal";
 
+const ICON_MAP: Record<string, React.ElementType> = {
+  Globe,
+  Smartphone,
+  Bot,
+  Palette,
+  Video,
+  Megaphone,
+};
+
 export function ServicesSection() {
-  const PILLARS = [
-    {
-      slug: "software-app-development",
-      title: "Custom Business Software",
-      description:
-        "Tailored internal tools, billing dashboards, ERP modules, and admin portals built around how your team actually works.",
-      icon: Code2,
-    },
-    {
-      slug: "web-development",
-      title: "Website Design",
-      description:
-        "Fast, mobile-first business websites, landing pages, and web platforms designed for clarity, search visibility, and real enquiries.",
-      icon: Globe,
-    },
-    {
-      slug: "software-app-development",
-      title: "Mobile App Development",
-      description:
-        "Cross-platform Android and iOS apps built with Flutter and clean local-first storage for smooth day-to-day performance.",
-      icon: Smartphone,
-    },
-    {
-      slug: "video-creative-production",
-      title: "AI Video Ads",
-      description:
-        "Short-form promotional videos, product reels, and AI-assisted ad creatives tailored for social media campaigns.",
-      icon: Video,
-    },
-  ];
-
   return (
-    <section className="py-16 sm:py-24 bg-[var(--surface-alt)]/80 border-b border-white/10">
+    <section className="py-16 sm:py-24 bg-[var(--cloud)]/60 border-b border-[var(--ink)]/10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Column: Narrative Introduction */}
-          <div className="lg:col-span-5 space-y-5">
-            <MotionReveal>
-              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--cyan)]">
-                Services
-              </span>
+        {/* Centered Header */}
+        <MotionReveal>
+          <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-14 space-y-3">
+            <div className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--indigo)]">
+              <span className="h-px w-6 bg-[var(--indigo)]/50" />
+              <span>What We Do</span>
+              <span className="h-px w-6 bg-[var(--indigo)]/50" />
+            </div>
 
-              <h2 className="mt-2 font-heading text-3xl sm:text-4xl font-bold text-white tracking-tight leading-tight">
-                Practical software and digital products for growing teams
-              </h2>
+            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-[var(--ink)] tracking-tight">
+              Software & Digital Services
+            </h2>
 
-              <p className="mt-4 text-sm sm:text-base text-[var(--muted-on-dark)] leading-relaxed">
-                At AiVstack, we build software without unnecessary complexity. Every website, app,
-                and internal system is tailored to solve a clear business need and run reliably on
-                phones and desktops alike.
-              </p>
+            <p className="text-sm sm:text-base text-[var(--slate)] leading-relaxed">
+              Practical websites, custom software, mobile apps, and AI automations built around
+              your business workflow.
+            </p>
+          </div>
+        </MotionReveal>
 
-              <div className="pt-5">
+        {/* Clean 3x2 Services Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          {SERVICES.map((service, idx) => {
+            const Icon = ICON_MAP[service.iconName] || Globe;
+            return (
+              <MotionReveal key={service.id} delay={idx * 0.05}>
                 <Link
-                  href="/services"
-                  className="inline-flex items-center gap-2 rounded-full bg-[var(--indigo)] hover:bg-[var(--violet)] px-6 py-3 text-xs sm:text-sm font-semibold text-white transition-colors"
+                  href={`/services/${service.slug}`}
+                  className="group h-full rounded-[22px] border border-[var(--ink)]/10 bg-white p-6 sm:p-7 hover:border-[var(--indigo)]/45 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between shadow-[0_8px_24px_rgba(11,16,32,0.04)] hover:shadow-[0_14px_34px_rgba(67,56,202,0.09)]"
                 >
-                  <span>Explore All Services</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </div>
-            </MotionReveal>
-          </div>
-
-          {/* Right Column: 2x2 Clean Services Grid */}
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
-            {PILLARS.map((service, idx) => {
-              const Icon = service.icon;
-              return (
-                <MotionReveal key={service.title} delay={idx * 0.06}>
-                  <div className="group rounded-[24px] border border-white/10 bg-[var(--card-dark)] p-6 sm:p-7 hover:border-[var(--cyan)]/40 transition-colors duration-200 h-full flex flex-col justify-between">
-                    <div>
-                      <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--indigo)]/25 text-[var(--cyan)] border border-white/10">
-                        <Icon className="h-5 w-5" />
-                      </div>
-
-                      <h3 className="font-heading text-lg font-bold text-white mb-2 group-hover:text-[var(--cyan)] transition-colors">
-                        {service.title}
-                      </h3>
-
-                      <p className="text-sm text-[var(--muted-on-dark)] leading-relaxed">
-                        {service.description}
-                      </p>
+                  <div>
+                    <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--indigo)]/10 text-[var(--indigo)] border border-[var(--indigo)]/15">
+                      <Icon className="h-5 w-5" />
                     </div>
 
-                    <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
-                      <Link
-                        href={`/services/${service.slug}`}
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--cyan)] hover:underline"
-                      >
-                        <span>Learn More</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" />
-                      </Link>
-                    </div>
+                    <h3 className="font-heading text-lg sm:text-xl font-bold text-[var(--ink)] mb-2 group-hover:text-[var(--indigo)] transition-colors">
+                      {service.title}
+                    </h3>
+
+                    <p className="text-sm text-[var(--slate)] leading-relaxed line-clamp-3">
+                      {service.shortDescription}
+                    </p>
                   </div>
-                </MotionReveal>
-              );
-            })}
-          </div>
+
+                  <div className="mt-6 pt-4 border-t border-[var(--ink)]/8 flex items-center justify-between">
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[var(--ink)] group-hover:text-[var(--indigo)] transition-colors">
+                      <span>Explore {service.title}</span>
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                    </span>
+                  </div>
+                </Link>
+              </MotionReveal>
+            );
+          })}
+        </div>
+
+        <div className="mt-10 text-center">
+          <Link
+            href="/services"
+            className="inline-flex items-center gap-2 rounded-full border border-[var(--ink)]/15 bg-white hover:border-[var(--indigo)]/50 px-6 py-3 text-xs sm:text-sm font-semibold text-[var(--ink)] transition-colors shadow-xs"
+          >
+            <span>Explore All Services</span>
+            <ArrowRight className="h-4 w-4 text-[var(--indigo)]" />
+          </Link>
         </div>
       </div>
     </section>

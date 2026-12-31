@@ -7,7 +7,8 @@
   --violet-light: #818CF8;
   --cyan: #22D3EE;     /* highlights, on dark only */
   --slate: #556077;    /* body text on light */
-  --cloud: #F5F7FB;    /* light background */
+  --cloud: #F8FAFC;    /* clean off-white site background */
+  --hero-cyan: #ECFEFF; /* soft brand-kit cyan tint for home hero */
   --muted-on-dark: #C7CEE0;
   --card-dark: #161D33;
   --surface-alt: #0F162A;
@@ -31,12 +32,12 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--ink);
+  background-color: var(--cloud);
 }
 
 body {
-  background-color: var(--ink);
-  color: #FFFFFF;
+  background-color: var(--cloud);
+  color: var(--ink);
   font-family: var(--font-body);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -62,11 +63,27 @@ h6 {
   }
 }
 
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 .animate-marquee-left {
   display: flex;
   width: max-content;
   will-change: transform;
-  animation: marquee-left 36s linear infinite;
+  animation: marquee-left 34s linear infinite;
+}
+
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-right 34s linear infinite;
 }
 
 .animate-marquee-left:hover {

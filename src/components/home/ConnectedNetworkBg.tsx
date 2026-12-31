@@ -11,7 +11,7 @@ interface NetworkNode {
   color: string;
 }
 
-const NODE_COLORS = ["#22D3EE", "#6366F1", "#818CF8"];
+const NODE_COLORS = ["#0891B2", "#4338CA", "#6366F1"];
 
 export function ConnectedNetworkBg() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -29,7 +29,14 @@ export function ConnectedNetworkBg() {
     let nodes: NetworkNode[] = [];
     let lastTime = performance.now();
 
-    const pointer = { x: -9999, y: -9999, active: false };
+    const pointer = {
+      targetX: -9999,
+      targetY: -9999,
+      x: -9999,
+      y: -9999,
+      active: false,
+      strength: 0,
+    };
 
     const initNodes = () => {
       width = window.innerWidth;
@@ -41,16 +48,17 @@ export function ConnectedNetworkBg() {
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      // Keep node count lean on mobile for smooth 60fps scrolling
-      const count = width < 640 ? 28 : width < 1024 ? 44 : 62;
+      const count = width < 640 ? 18 : width < 1024 ? 28 : 38;
       const nextNodes: NetworkNode[] = [];
       for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 0.08 + Math.random() * 0.11;
         nextNodes.push({
           x: Math.random() * width,
           y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 0.45,
-          vy: (Math.random() - 0.5) * 0.45,
-          radius: 1.5 + Math.random() * 1.6,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          radius: 1.4 + Math.random() * 1.1,
           color: NODE_COLORS[i % NODE_COLORS.length],
         });
       }
@@ -63,22 +71,23 @@ export function ConnectedNetworkBg() {
       initNodes();
     };
 
-    const handleMouseMove = (e: MouseEvent) => {
-      pointer.x = e.clientX;
-      pointer.y = e.clientY;
+    const handlePointerMove = (e: PointerEvent) => {
+      pointer.targetX = e.clientX;
+      pointer.targetY = e.clientY;
+      if (!pointer.active) {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+      }
       pointer.active = true;
     };
 
-    const handleMouseLeave = () => {
+    const handlePointerLeave = () => {
       pointer.active = false;
     };
 
     window.addEventListener("resize", handleResize);
-    window.addEventListener("mousemove", handleMouseMove, { passive: true });
-    document.addEventListener("mouseleave", handleMouseLeave);
-
-    const maxDist = width < 640 ? 115 : 145;
-    const pointerDist = 165;
+    window.addEventListener("pointermove", handlePointerMove, { passive: true });
+    document.addEventListener("mouseleave", handlePointerLeave);
 
     const render = (now: number) => {
       animationId = requestAnimationFrame(render);
@@ -87,23 +96,38 @@ export function ConnectedNetworkBg() {
       const dt = Math.min(2.0, Math.max(0.4, (now - lastTime) / 16.667));
       lastTime = now;
 
+      const targetStrength = pointer.active && !prefersReducedMotion ? 1 : 0;
+      pointer.strength += (targetStrength - pointer.strength) * 0.05;
+
+      if (pointer.active) {
+        pointer.x += (pointer.targetX - pointer.x) * 0.08;
+        pointer.y += (pointer.targetY - pointer.y) * 0.08;
+      }
+
       ctx.clearRect(0, 0, width, height);
 
-      // Update positions
+      const maxDist = width < 640 ? 125 : 155;
+      const pointerRadius = 150;
+
+      // Very slow, calm ambient drift so text stays the primary focus
       for (let i = 0; i < nodes.length; i++) {
         const n = nodes[i];
         if (!prefersReducedMotion) {
           n.x += n.vx * dt;
           n.y += n.vy * dt;
 
-          if (n.x < 0 || n.x > width) n.vx *= -1;
-          if (n.y < 0 || n.y > height) n.vy *= -1;
-          n.x = Math.max(0, Math.min(width, n.x));
-          n.y = Math.max(0, Math.min(height, n.y));
+          if (n.x < 0 || n.x > width) {
+            n.vx *= -1;
+            n.x = Math.max(0, Math.min(width, n.x));
+          }
+          if (n.y < 0 || n.y > height) {
+            n.vy *= -1;
+            n.y = Math.max(0, Math.min(height, n.y));
+          }
         }
       }
 
-      // Draw connecting lines between nearby nodes
+      // Draw subtle interconnected lines between drifting dots
       ctx.lineWidth = 1;
       for (let i = 0; i < nodes.length; i++) {
         const a = nodes[i];
@@ -114,8 +138,8 @@ export function ConnectedNetworkBg() {
           const dist = Math.hypot(dx, dy);
 
           if (dist < maxDist) {
-            const alpha = (1 - dist / maxDist) * 0.24;
-            ctx.strokeStyle = `rgba(99, 102, 241, ${alpha.toFixed(3)})`;
+            const alpha = (1 - dist / maxDist) * 0.21;
+            ctx.strokeStyle = `rgba(67, 56, 202, ${alpha.toFixed(3)})`;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
@@ -123,14 +147,14 @@ export function ConnectedNetworkBg() {
           }
         }
 
-        // Subtle cyan lines connecting nearby nodes to the mouse pointer
-        if (pointer.active && !prefersReducedMotion) {
+        // Gentle, damped cursor connection lines without rapid snapping
+        if (pointer.strength > 0.02) {
           const pdx = a.x - pointer.x;
           const pdy = a.y - pointer.y;
           const pDist = Math.hypot(pdx, pdy);
-          if (pDist < pointerDist) {
-            const pAlpha = (1 - pDist / pointerDist) * 0.32;
-            ctx.strokeStyle = `rgba(34, 211, 238, ${pAlpha.toFixed(3)})`;
+          if (pDist < pointerRadius) {
+            const pAlpha = (1 - pDist / pointerRadius) * 0.28 * pointer.strength;
+            ctx.strokeStyle = `rgba(99, 102, 241, ${pAlpha.toFixed(3)})`;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(pointer.x, pointer.y);
@@ -139,10 +163,19 @@ export function ConnectedNetworkBg() {
         }
       }
 
-      // Draw nodes
+      // Draw sparse dots with clear yet unobtrusive visibility
       for (let i = 0; i < nodes.length; i++) {
         const n = nodes[i];
-        ctx.globalAlpha = 0.55;
+        let dotAlpha = 0.45;
+
+        if (pointer.strength > 0.02) {
+          const pDist = Math.hypot(n.x - pointer.x, n.y - pointer.y);
+          if (pDist < pointerRadius) {
+            dotAlpha += (1 - pDist / pointerRadius) * 0.25 * pointer.strength;
+          }
+        }
+
+        ctx.globalAlpha = dotAlpha;
         ctx.fillStyle = n.color;
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
@@ -156,8 +189,8 @@ export function ConnectedNetworkBg() {
     return () => {
       cancelAnimationFrame(animationId);
       window.removeEventListener("resize", handleResize);
-      window.removeEventListener("mousemove", handleMouseMove);
-      document.removeEventListener("mouseleave", handleMouseLeave);
+      window.removeEventListener("pointermove", handlePointerMove);
+      document.removeEventListener("mouseleave", handlePointerLeave);
     };
   }, []);
 

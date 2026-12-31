@@ -4,6 +4,7 @@ import { useState, useMemo } from "react";
 import { Search, X } from "lucide-react";
 import { ResourceItem, ResourceType } from "@/lib/resources";
 import { ResourceCard } from "./ResourceCard";
+import { MotionReveal } from "@/components/ui/MotionReveal";
 
 const TYPE_FILTERS: { id: "all" | ResourceType; label: string }[] = [
   { id: "all", label: "All" },
@@ -37,23 +38,23 @@ export function ResourcesCatalog({ initialResources }: { initialResources: Resou
   return (
     <div className="space-y-8">
       {/* Search Box + Type Filter Chips */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-white/10">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[var(--ink)]/10">
         <div className="relative flex-1 max-w-md">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--muted-on-dark)]" />
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--slate)]" />
           <input
             type="search"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by title or Instagram keyword (e.g. TOUR)..."
             aria-label="Search free resources"
-            className="w-full rounded-full border border-[#94A3B8]/25 bg-[#1C2541] pl-11 pr-10 py-3 text-sm text-white placeholder:text-[var(--muted-on-dark)]/65 focus:border-[var(--cyan)] focus:outline-none"
+            className="w-full rounded-full border border-[var(--ink)]/15 bg-[var(--cloud)] pl-11 pr-10 py-3 text-sm text-[var(--ink)] placeholder:text-[var(--slate)]/65 focus:border-[var(--indigo)] focus:outline-none"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery("")}
               aria-label="Clear search"
-              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[var(--muted-on-dark)] hover:text-white"
+              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[var(--slate)] hover:text-[var(--ink)]"
             >
               <X className="h-4 w-4" />
             </button>
@@ -77,14 +78,14 @@ export function ResourcesCatalog({ initialResources }: { initialResources: Resou
                 onClick={() => setSelectedType(filter.id)}
                 className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs sm:text-sm font-semibold transition-colors ${
                   active
-                    ? "bg-[var(--indigo)] text-white border border-white/15"
-                    : "bg-[#1C2541] border border-[#94A3B8]/25 text-[var(--muted-on-dark)] hover:text-white hover:border-[var(--cyan)]/50"
+                    ? "bg-[var(--indigo)] text-white border border-[var(--indigo)]"
+                    : "bg-[var(--cloud)] border border-[var(--ink)]/12 text-[var(--slate)] hover:text-[var(--ink)] hover:border-[var(--indigo)]/40"
                 }`}
               >
                 <span>{filter.label}</span>
                 <span
                   className={`text-[10px] font-mono px-1.5 py-0.5 rounded-full ${
-                    active ? "bg-white/20 text-white" : "bg-[var(--ink)] text-[var(--muted-on-dark)]"
+                    active ? "bg-white/20 text-white" : "bg-white text-[var(--slate)]"
                   }`}
                 >
                   {count}
@@ -97,11 +98,11 @@ export function ResourcesCatalog({ initialResources }: { initialResources: Resou
 
       {/* Responsive Grid (1 col phone, 2 tablet, 3 desktop) */}
       {filtered.length === 0 ? (
-        <div className="rounded-[24px] border border-[#94A3B8]/25 bg-[#1C2541] p-10 text-center space-y-3">
-          <p className="font-heading text-lg font-bold text-white">
+        <div className="rounded-[24px] border border-[var(--ink)]/10 bg-[var(--cloud)] p-10 text-center space-y-3">
+          <p className="font-heading text-lg font-bold text-[var(--ink)]">
             No matching resources found
           </p>
-          <p className="text-sm text-[var(--muted-on-dark)]">
+          <p className="text-sm text-[var(--slate)]">
             Try clearing your search or choosing another filter above.
           </p>
           {(searchQuery || selectedType !== "all") && (
@@ -119,8 +120,10 @@ export function ResourcesCatalog({ initialResources }: { initialResources: Resou
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filtered.map((item) => (
-            <ResourceCard key={item.id || item.slug} resource={item} />
+          {filtered.map((item, idx) => (
+            <MotionReveal key={item.id || item.slug} delay={Math.min(idx * 0.05, 0.25)}>
+              <ResourceCard resource={item} />
+            </MotionReveal>
           ))}
         </div>
       )}

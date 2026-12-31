@@ -16,30 +16,30 @@ export default async function PortfolioPage() {
   const works = await getPublicWorks();
 
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--ink)] text-white">
+    <div className="flex min-h-screen flex-col bg-[var(--cloud)] text-[var(--ink)]">
       <Navbar />
 
       <main className="flex-1">
         {/* Header */}
-        <section className="relative bg-[var(--ink)] text-white pt-14 pb-16 md:pt-20 md:pb-24 overflow-hidden border-b border-white/10">
+        <section className="relative bg-[var(--cloud)] text-[var(--ink)] pt-14 pb-16 md:pt-20 md:pb-24 overflow-hidden border-b border-[var(--ink)]/10">
           <div
-            className="pointer-events-none absolute -top-28 -left-28 h-72 w-72 rounded-full bg-[var(--indigo)]/30 blur-3xl"
+            className="pointer-events-none absolute -top-28 -left-28 h-72 w-72 rounded-full bg-[var(--indigo)]/10 blur-3xl"
             aria-hidden="true"
           />
           <div
-            className="pointer-events-none absolute -bottom-28 -right-28 h-72 w-72 rounded-full bg-[var(--violet)]/25 blur-3xl"
+            className="pointer-events-none absolute -bottom-28 -right-28 h-72 w-72 rounded-full bg-[var(--violet)]/12 blur-3xl"
             aria-hidden="true"
           />
           <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl space-y-5">
-              <span className="inline-flex items-center rounded-full border border-white/15 bg-[var(--card-dark)] px-4 py-1.5 text-xs font-semibold text-[var(--cyan)]">
+              <span className="inline-flex items-center rounded-full border border-[var(--indigo)]/20 bg-white px-4 py-1.5 text-xs font-semibold text-[var(--indigo)] shadow-xs">
                 Our Works & Live Builds
               </span>
-              <h1 className="font-heading text-3xl sm:text-5xl md:text-6xl font-bold text-white tracking-tight leading-tight">
+              <h1 className="font-heading text-3xl sm:text-5xl md:text-6xl font-bold text-[var(--ink)] tracking-tight leading-tight">
                 Your idea, built into{" "}
-                <span className="text-[var(--cyan)]">real products.</span>
+                <span className="text-[var(--indigo)]">real products.</span>
               </h1>
-              <p className="text-base sm:text-lg text-[var(--muted-on-dark)] leading-relaxed">
+              <p className="text-base sm:text-lg text-[var(--slate)] leading-relaxed">
                 Explore websites, software platforms, and mobile applications designed and engineered
                 by AiVstack. Tap any live build to visit directly.
               </p>
@@ -48,7 +48,7 @@ export default async function PortfolioPage() {
         </section>
 
         {/* Gallery */}
-        <section className="py-16 sm:py-20 bg-[var(--surface-alt)]">
+        <section className="py-16 sm:py-20 bg-white">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <PortfolioGallery initialProjects={works} />
           </div>

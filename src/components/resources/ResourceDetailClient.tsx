@@ -48,8 +48,8 @@ export function ResourceDetailClient({ resource }: { resource: ResourceItem }) {
   if (resource.type === "prompt") {
     if (scripts.length === 0) {
       return (
-        <div className="rounded-[24px] border border-[#94A3B8]/25 bg-[var(--card-dark)] p-6 sm:p-8">
-          <p className="text-sm text-[var(--muted-on-dark)]">Prompt content coming soon.</p>
+        <div className="rounded-[24px] border border-[var(--ink)]/10 bg-white p-6 sm:p-8 shadow-xs">
+          <p className="text-sm text-[var(--slate)]">Prompt content coming soon.</p>
         </div>
       );
     }
@@ -61,14 +61,14 @@ export function ResourceDetailClient({ resource }: { resource: ResourceItem }) {
           return (
             <div
               key={`${script.title}-${idx}`}
-              className="rounded-[24px] border border-[#94A3B8]/25 bg-[var(--card-dark)] p-6 sm:p-8 space-y-4"
+              className="rounded-[24px] border border-[var(--ink)]/10 bg-white p-6 sm:p-8 space-y-4 shadow-xs"
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[var(--cyan)]">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[var(--indigo)]">
                     {scripts.length > 1 ? `Script ${idx + 1} of ${scripts.length}` : "AI Prompt / Script"}
                   </span>
-                  <h2 className="font-heading text-xl font-bold text-white mt-0.5">
+                  <h2 className="font-heading text-xl font-bold text-[var(--ink)] mt-0.5">
                     {script.title}
                   </h2>
                 </div>
@@ -96,8 +96,8 @@ export function ResourceDetailClient({ resource }: { resource: ResourceItem }) {
                 </button>
               </div>
 
-              <div className="rounded-2xl border border-white/10 bg-[var(--ink)] p-4 sm:p-5 overflow-x-auto">
-                <pre className="whitespace-pre-wrap break-words font-mono text-xs sm:text-sm text-[var(--muted-on-dark)] leading-relaxed select-all">
+              <div className="rounded-2xl border border-[var(--ink)]/10 bg-[var(--cloud)] p-4 sm:p-5 overflow-x-auto">
+                <pre className="whitespace-pre-wrap break-words font-mono text-xs sm:text-sm text-[var(--ink)] leading-relaxed select-all">
                   {script.content}
                 </pre>
               </div>
@@ -110,12 +110,12 @@ export function ResourceDetailClient({ resource }: { resource: ResourceItem }) {
 
   if (resource.type === "pdf") {
     return (
-      <div className="rounded-[24px] border border-white/10 bg-[var(--card-dark)] p-6 sm:p-8 space-y-5">
+      <div className="rounded-[24px] border border-[var(--ink)]/10 bg-white p-6 sm:p-8 space-y-5 shadow-xs">
         <div>
-          <span className="text-xs font-semibold uppercase tracking-wider text-[var(--cyan)]">
+          <span className="text-xs font-semibold uppercase tracking-wider text-[var(--indigo)]">
             PDF Resource
           </span>
-          <h2 className="font-heading text-xl font-bold text-white mt-1">
+          <h2 className="font-heading text-xl font-bold text-[var(--ink)] mt-1">
             View or Download PDF
           </h2>
         </div>
@@ -136,14 +136,14 @@ export function ResourceDetailClient({ resource }: { resource: ResourceItem }) {
               href={safeFileUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-[var(--ink)] hover:border-[var(--cyan)]/60 px-7 py-3.5 text-sm font-semibold text-white transition-colors"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-[var(--ink)]/15 bg-[var(--cloud)] hover:border-[var(--indigo)]/50 px-7 py-3.5 text-sm font-semibold text-[var(--ink)] transition-colors"
             >
-              <Eye className="h-4 w-4 text-[var(--cyan)]" />
+              <Eye className="h-4 w-4 text-[var(--indigo)]" />
               <span>View</span>
             </a>
           </div>
         ) : (
-          <p className="text-sm text-[var(--muted-on-dark)]">
+          <p className="text-sm text-[var(--slate)]">
             PDF link is not available yet.
           </p>
         )}
@@ -153,12 +153,12 @@ export function ResourceDetailClient({ resource }: { resource: ResourceItem }) {
 
   if (resource.type === "file") {
     return (
-      <div className="rounded-[24px] border border-white/10 bg-[var(--card-dark)] p-6 sm:p-8 space-y-5">
+      <div className="rounded-[24px] border border-[var(--ink)]/10 bg-white p-6 sm:p-8 space-y-5 shadow-xs">
         <div>
-          <span className="text-xs font-semibold uppercase tracking-wider text-[var(--cyan)]">
+          <span className="text-xs font-semibold uppercase tracking-wider text-[var(--indigo)]">
             Downloadable File
           </span>
-          <h2 className="font-heading text-xl font-bold text-white mt-1">
+          <h2 className="font-heading text-xl font-bold text-[var(--ink)] mt-1">
             Get Your File
           </h2>
         </div>
@@ -175,7 +175,7 @@ export function ResourceDetailClient({ resource }: { resource: ResourceItem }) {
             <span>Download</span>
           </a>
         ) : (
-          <p className="text-sm text-[var(--muted-on-dark)]">
+          <p className="text-sm text-[var(--slate)]">
             Download link is not available yet.
           </p>
         )}
@@ -184,12 +184,12 @@ export function ResourceDetailClient({ resource }: { resource: ResourceItem }) {
   }
 
   return (
-    <div className="rounded-[24px] border border-white/10 bg-[var(--card-dark)] p-6 sm:p-8 space-y-5">
+    <div className="rounded-[24px] border border-[var(--ink)]/10 bg-white p-6 sm:p-8 space-y-5 shadow-xs">
       <div>
-        <span className="text-xs font-semibold uppercase tracking-wider text-[var(--cyan)]">
+        <span className="text-xs font-semibold uppercase tracking-wider text-[var(--indigo)]">
           External Resource
         </span>
-        <h2 className="font-heading text-xl font-bold text-white mt-1">
+        <h2 className="font-heading text-xl font-bold text-[var(--ink)] mt-1">
           Open Resource Link
         </h2>
       </div>
@@ -205,7 +205,7 @@ export function ResourceDetailClient({ resource }: { resource: ResourceItem }) {
           <ExternalLink className="h-4 w-4" />
         </a>
       ) : (
-        <p className="text-sm text-[var(--muted-on-dark)]">
+        <p className="text-sm text-[var(--slate)]">
           Link is not available yet.
         </p>
       )}

@@ -989,7 +989,7 @@ export default function AdminResourcesPage() {
               <div className="text-xs font-bold uppercase tracking-wider text-[var(--slate)]">
                 Live Card Preview
               </div>
-              <div className="rounded-[28px] bg-[var(--ink)] p-4 border border-white/10">
+              <div className="rounded-[28px] bg-[var(--cloud)] p-4 border border-[var(--ink)]/10">
                 <ResourceCard resource={draft} previewOnly={true} />
               </div>
             </div>

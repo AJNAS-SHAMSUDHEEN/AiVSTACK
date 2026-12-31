@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Mail, Phone, MapPin, MessageCircle, CheckCircle2, ArrowRight, AlertCircle } from "lucide-react";
+import { MotionReveal } from "@/components/ui/MotionReveal";
 
 export function ContactSection() {
   const [formData, setFormData] = useState({
@@ -54,27 +55,40 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-16 sm:py-24 bg-[var(--surface-alt)]/80 border-b border-white/10">
+    <section id="contact" className="py-16 sm:py-24 bg-white/75 backdrop-blur-[2px] border-b border-[var(--ink)]/10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <MotionReveal>
+          <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
+            <div className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--indigo)]">
+              <span className="h-px w-6 bg-[var(--indigo)]/50" />
+              <span>Start With Your Idea</span>
+              <span className="h-px w-6 bg-[var(--indigo)]/50" />
+            </div>
+            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-[var(--ink)] tracking-tight leading-tight">
+              Tell us what you want to build
+            </h2>
+            <p className="text-sm sm:text-base text-[var(--slate)] leading-relaxed">
+              Reach out by email, WhatsApp, or send a quick project brief below.
+            </p>
+          </div>
+        </MotionReveal>
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-          {/* Left Column: Dark Ink Brand Contact Block */}
-          <div className="lg:col-span-5 rounded-[24px] bg-[var(--card-dark)] border border-white/10 p-7 sm:p-10 text-white flex flex-col justify-between relative overflow-hidden">
-            <div
-              className="pointer-events-none absolute -top-20 -right-20 h-60 w-60 rounded-full bg-[var(--indigo)]/30 blur-3xl"
-              aria-hidden="true"
-            />
+          {/* Left Column: Direct Contact Block */}
+          <MotionReveal delay={0.05} className="lg:col-span-5 flex">
+          <div className="w-full rounded-[24px] bg-[var(--cloud)] border border-[var(--ink)]/10 p-7 sm:p-10 text-[var(--ink)] flex flex-col justify-between relative overflow-hidden">
             <div className="relative z-10 space-y-5">
-              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--cyan)]">
-                Contact Us
+              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--indigo)]">
+                Direct Contact
               </span>
 
-              <h2 className="font-heading text-3xl sm:text-4xl font-bold text-white tracking-tight leading-tight">
-                Tell us what you want to build
-              </h2>
+              <h3 className="font-heading text-2xl sm:text-3xl font-bold text-[var(--ink)] tracking-tight leading-tight">
+                Talk directly with the engineering team
+              </h3>
 
-              <p className="text-sm sm:text-base text-[var(--muted-on-dark)] leading-relaxed">
-                Reach out by email, WhatsApp, or the short form here. We will reply clearly with
-                next steps.
+              <p className="text-sm text-[var(--slate)] leading-relaxed">
+                No middlemen or automated sales scripts. Message us directly on WhatsApp or email
+                and we will reply with clear next steps.
               </p>
 
               <div className="pt-2">
@@ -82,26 +96,26 @@ export function ContactSection() {
                   href="https://wa.me/918921202909"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--indigo)] hover:bg-[var(--violet)] px-6 py-3 text-sm font-semibold text-white transition-colors"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--indigo)] hover:bg-[var(--violet)] text-white px-6 py-3 text-sm font-bold transition-colors"
                 >
-                  <MessageCircle className="h-4 w-4 text-[var(--cyan)]" />
+                  <MessageCircle className="h-4 w-4" />
                   <span>Chat on WhatsApp</span>
                 </a>
               </div>
             </div>
 
-            <div className="relative z-10 grid grid-cols-1 gap-5 pt-8 mt-8 border-t border-white/10">
+            <div className="relative z-10 grid grid-cols-1 gap-5 pt-8 mt-8 border-t border-[var(--ink)]/10">
               <div className="flex items-start gap-3.5">
-                <div className="h-10 w-10 shrink-0 rounded-xl bg-[var(--ink)] border border-white/10 flex items-center justify-center text-[var(--cyan)]">
+                <div className="h-10 w-10 shrink-0 rounded-xl bg-white border border-[var(--ink)]/10 flex items-center justify-center text-[var(--indigo)]">
                   <Mail className="h-4 w-4" />
                 </div>
                 <div>
-                  <div className="text-xs text-[var(--muted-on-dark)] font-semibold uppercase tracking-wider">
+                  <div className="text-xs text-[var(--slate)] font-semibold uppercase tracking-wider">
                     Email
                   </div>
                   <a
                     href="mailto:aivstack@gmail.com"
-                    className="text-sm font-semibold text-white hover:text-[var(--cyan)] transition-colors"
+                    className="text-sm font-semibold text-[var(--ink)] hover:text-[var(--indigo)] transition-colors"
                   >
                     aivstack@gmail.com
                   </a>
@@ -109,18 +123,18 @@ export function ContactSection() {
               </div>
 
               <div className="flex items-start gap-3.5">
-                <div className="h-10 w-10 shrink-0 rounded-xl bg-[var(--ink)] border border-white/10 flex items-center justify-center text-[var(--cyan)]">
+                <div className="h-10 w-10 shrink-0 rounded-xl bg-white border border-[var(--ink)]/10 flex items-center justify-center text-[var(--indigo)]">
                   <Phone className="h-4 w-4" />
                 </div>
                 <div>
-                  <div className="text-xs text-[var(--muted-on-dark)] font-semibold uppercase tracking-wider">
+                  <div className="text-xs text-[var(--slate)] font-semibold uppercase tracking-wider">
                     Phone / WhatsApp
                   </div>
                   <a
                     href="https://wa.me/918921202909"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sm font-semibold text-white hover:text-[var(--cyan)] transition-colors"
+                    className="text-sm font-semibold text-[var(--ink)] hover:text-[var(--indigo)] transition-colors"
                   >
                     +91 8921202909
                   </a>
@@ -128,45 +142,47 @@ export function ContactSection() {
               </div>
 
               <div className="flex items-start gap-3.5">
-                <div className="h-10 w-10 shrink-0 rounded-xl bg-[var(--ink)] border border-white/10 flex items-center justify-center text-[var(--cyan)]">
+                <div className="h-10 w-10 shrink-0 rounded-xl bg-white border border-[var(--ink)]/10 flex items-center justify-center text-[var(--indigo)]">
                   <MapPin className="h-4 w-4" />
                 </div>
                 <div>
-                  <div className="text-xs text-[var(--muted-on-dark)] font-semibold uppercase tracking-wider">
+                  <div className="text-xs text-[var(--slate)] font-semibold uppercase tracking-wider">
                     Studio
                   </div>
-                  <div className="text-sm font-semibold text-white">Kerala, India</div>
+                  <div className="text-sm font-semibold text-[var(--ink)]">Kerala, India</div>
                 </div>
               </div>
             </div>
           </div>
+          </MotionReveal>
 
-          {/* Right Column: Dark Form Card */}
-          <div className="lg:col-span-7 rounded-[24px] border border-white/10 bg-[var(--card-dark)] p-6 sm:p-10 flex flex-col justify-between">
+          {/* Right Column: Light Form Card */}
+          <MotionReveal delay={0.12} className="lg:col-span-7 flex">
+          <div className="w-full rounded-[24px] border border-[var(--ink)]/10 bg-[var(--cloud)] p-6 sm:p-10 flex flex-col justify-between">
             <div>
-              <h3 className="font-heading text-2xl sm:text-3xl font-bold text-white tracking-tight mb-2">
+              <h3 className="font-heading text-2xl sm:text-3xl font-bold text-[var(--ink)] tracking-tight mb-2">
                 Send a project message
               </h3>
-              <p className="text-sm text-[var(--muted-on-dark)] mb-6 leading-relaxed">
+              <p className="text-sm text-[var(--slate)] mb-6 leading-relaxed">
                 Share a brief note about your software, website, mobile app, or video ad idea.
               </p>
 
               {error && (
-                <div className="mb-5 flex items-center gap-2 rounded-2xl border border-red-400/30 bg-red-950/60 px-4 py-3 text-xs font-semibold text-red-200">
+                <div className="mb-5 flex items-center gap-2 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-semibold text-red-700">
                   <AlertCircle className="h-4 w-4 shrink-0" />
                   <span>{error}</span>
                 </div>
               )}
 
               {submitted ? (
-                <div className="p-8 rounded-[20px] bg-[var(--ink)] border border-white/10 text-center space-y-3">
-                  <div className="h-12 w-12 rounded-full bg-[var(--indigo)] text-[var(--cyan)] flex items-center justify-center mx-auto">
+                <div className="p-8 rounded-[20px] bg-white border border-[var(--ink)]/10 text-center space-y-3">
+                  <div className="h-12 w-12 rounded-full bg-[var(--indigo)] text-white flex items-center justify-center mx-auto">
                     <CheckCircle2 className="h-6 w-6" />
                   </div>
-                  <h4 className="font-heading font-bold text-lg text-white">
+                  <h4 className="font-heading font-bold text-lg text-[var(--ink)]">
                     Message sent
                   </h4>
-                  <p className="text-sm text-[var(--muted-on-dark)]">
+                  <p className="text-sm text-[var(--slate)]">
                     Thank you for writing to AiVstack. We have received your message and will reply
                     soon.
                   </p>
@@ -183,7 +199,7 @@ export function ContactSection() {
                   <div>
                     <label
                       htmlFor="home-contact-name"
-                      className="block text-xs font-semibold uppercase tracking-wider text-[var(--muted-on-dark)] mb-1.5"
+                      className="block text-xs font-semibold uppercase tracking-wider text-[var(--slate)] mb-1.5"
                     >
                       Your Name *
                     </label>
@@ -194,7 +210,7 @@ export function ContactSection() {
                       placeholder="Your full name"
                       value={formData.fullName}
                       onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                      className="w-full rounded-xl border border-white/15 bg-[var(--ink)] px-4 py-3 text-sm text-white placeholder:text-[var(--muted-on-dark)]/50 focus:border-[var(--cyan)] focus:outline-none"
+                      className="w-full rounded-xl border border-[var(--ink)]/15 bg-white px-4 py-3 text-sm text-[var(--ink)] placeholder:text-[var(--slate)]/60 focus:border-[var(--indigo)] focus:outline-none"
                     />
                   </div>
 
@@ -202,7 +218,7 @@ export function ContactSection() {
                     <div>
                       <label
                         htmlFor="home-contact-email"
-                        className="block text-xs font-semibold uppercase tracking-wider text-[var(--muted-on-dark)] mb-1.5"
+                        className="block text-xs font-semibold uppercase tracking-wider text-[var(--slate)] mb-1.5"
                       >
                         Email *
                       </label>
@@ -213,13 +229,13 @@ export function ContactSection() {
                         placeholder="you@example.com"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full rounded-xl border border-white/15 bg-[var(--ink)] px-4 py-3 text-sm text-white placeholder:text-[var(--muted-on-dark)]/50 focus:border-[var(--cyan)] focus:outline-none"
+                        className="w-full rounded-xl border border-[var(--ink)]/15 bg-white px-4 py-3 text-sm text-[var(--ink)] placeholder:text-[var(--slate)]/60 focus:border-[var(--indigo)] focus:outline-none"
                       />
                     </div>
                     <div>
                       <label
                         htmlFor="home-contact-phone"
-                        className="block text-xs font-semibold uppercase tracking-wider text-[var(--muted-on-dark)] mb-1.5"
+                        className="block text-xs font-semibold uppercase tracking-wider text-[var(--slate)] mb-1.5"
                       >
                         Phone / WhatsApp
                       </label>
@@ -229,7 +245,7 @@ export function ContactSection() {
                         placeholder="+91 ..."
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        className="w-full rounded-xl border border-white/15 bg-[var(--ink)] px-4 py-3 text-sm text-white placeholder:text-[var(--muted-on-dark)]/50 focus:border-[var(--cyan)] focus:outline-none"
+                        className="w-full rounded-xl border border-[var(--ink)]/15 bg-white px-4 py-3 text-sm text-[var(--ink)] placeholder:text-[var(--slate)]/60 focus:border-[var(--indigo)] focus:outline-none"
                       />
                     </div>
                   </div>
@@ -237,7 +253,7 @@ export function ContactSection() {
                   <div>
                     <label
                       htmlFor="home-contact-service"
-                      className="block text-xs font-semibold uppercase tracking-wider text-[var(--muted-on-dark)] mb-1.5"
+                      className="block text-xs font-semibold uppercase tracking-wider text-[var(--slate)] mb-1.5"
                     >
                       What are you looking for?
                     </label>
@@ -245,7 +261,7 @@ export function ContactSection() {
                       id="home-contact-service"
                       value={formData.serviceId}
                       onChange={(e) => setFormData({ ...formData, serviceId: e.target.value })}
-                      className="w-full rounded-xl border border-white/15 bg-[var(--ink)] px-4 py-3 text-sm text-white focus:border-[var(--cyan)] focus:outline-none"
+                      className="w-full rounded-xl border border-[var(--ink)]/15 bg-white px-4 py-3 text-sm text-[var(--ink)] focus:border-[var(--indigo)] focus:outline-none"
                     >
                       <option value="software-app-development">Custom Business Software / Mobile App</option>
                       <option value="web-development">Website Design / Wedding Invitation Website</option>
@@ -258,7 +274,7 @@ export function ContactSection() {
                   <div>
                     <label
                       htmlFor="home-contact-message"
-                      className="block text-xs font-semibold uppercase tracking-wider text-[var(--muted-on-dark)] mb-1.5"
+                      className="block text-xs font-semibold uppercase tracking-wider text-[var(--slate)] mb-1.5"
                     >
                       Project Details *
                     </label>
@@ -269,7 +285,7 @@ export function ContactSection() {
                       placeholder="Tell us a little about your idea..."
                       value={formData.description}
                       onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                      className="w-full rounded-xl border border-white/15 bg-[var(--ink)] px-4 py-3 text-sm text-white placeholder:text-[var(--muted-on-dark)]/50 focus:border-[var(--cyan)] focus:outline-none resize-none"
+                      className="w-full rounded-xl border border-[var(--ink)]/15 bg-white px-4 py-3 text-sm text-[var(--ink)] placeholder:text-[var(--slate)]/60 focus:border-[var(--indigo)] focus:outline-none resize-none"
                     />
                   </div>
 
@@ -285,6 +301,7 @@ export function ContactSection() {
               )}
             </div>
           </div>
+          </MotionReveal>
         </div>
       </div>
     </section>

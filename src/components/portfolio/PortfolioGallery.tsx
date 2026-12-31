@@ -4,6 +4,7 @@ import { useState } from "react";
 import { INITIAL_PROJECTS, Project, ProjectStatus } from "@/data/projects";
 import { WorkShowcaseCard } from "@/components/works/WorkShowcaseCard";
 import { Filter } from "lucide-react";
+import { MotionReveal } from "@/components/ui/MotionReveal";
 
 export function PortfolioGallery({
   initialProjects = INITIAL_PROJECTS,
@@ -25,7 +26,7 @@ export function PortfolioGallery({
   return (
     <div>
       {/* Category Pills & Status Filter */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-8 border-b border-white/10 mb-10">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-8 border-b border-[var(--ink)]/10 mb-10">
         <div className="flex flex-wrap items-center gap-2">
           {categories.map((cat) => {
             const count =
@@ -41,7 +42,7 @@ export function PortfolioGallery({
                 className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors flex items-center gap-1.5 ${
                   selectedCategory === cat
                     ? "bg-[var(--indigo)] text-white"
-                    : "bg-[var(--card-dark)] border border-white/10 text-[var(--muted-on-dark)] hover:border-[var(--cyan)]/40 hover:text-white"
+                    : "bg-[var(--cloud)] border border-[var(--ink)]/10 text-[var(--slate)] hover:border-[var(--indigo)]/40 hover:text-[var(--ink)]"
                 }`}
               >
                 <span>{cat}</span>
@@ -49,7 +50,7 @@ export function PortfolioGallery({
                   className={`text-[10px] font-mono px-1.5 py-0.5 rounded-full ${
                     selectedCategory === cat
                       ? "bg-white/20 text-white"
-                      : "bg-[var(--ink)] text-[var(--muted-on-dark)]"
+                      : "bg-white text-[var(--slate)]"
                   }`}
                 >
                   {count}
@@ -59,14 +60,14 @@ export function PortfolioGallery({
           })}
         </div>
 
-        <div className="flex items-center gap-2 text-xs font-semibold text-[var(--muted-on-dark)] shrink-0">
+        <div className="flex items-center gap-2 text-xs font-semibold text-[var(--slate)] shrink-0">
           <Filter className="h-3.5 w-3.5" />
           <span>Status:</span>
           <select
             aria-label="Filter projects by status"
             value={selectedStatus}
             onChange={(e) => setSelectedStatus(e.target.value)}
-            className="rounded-full border border-white/15 bg-[var(--card-dark)] px-3.5 py-1.5 text-xs font-semibold text-white focus:border-[var(--cyan)] focus:outline-none"
+            className="rounded-full border border-[var(--ink)]/15 bg-[var(--cloud)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink)] focus:border-[var(--indigo)] focus:outline-none"
           >
             <option value="All">All Statuses</option>
             <option value="Completed">Completed</option>
@@ -77,8 +78,10 @@ export function PortfolioGallery({
 
       {/* Grid of Works */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-        {filtered.map((project) => (
-          <WorkShowcaseCard key={project.id || project.slug} work={project} />
+        {filtered.map((project, idx) => (
+          <MotionReveal key={project.id || project.slug} delay={Math.min(idx * 0.05, 0.25)}>
+            <WorkShowcaseCard work={project} />
+          </MotionReveal>
         ))}
       </div>
     </div>

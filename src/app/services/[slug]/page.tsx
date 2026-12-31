@@ -70,16 +70,16 @@ export default async function ServiceDetailPage({ params }: ServiceDetailProps) 
   ).slice(0, 3);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--ink)] text-white">
+    <div className="flex min-h-screen flex-col bg-[var(--cloud)] text-[var(--ink)]">
       <Navbar />
 
       <main className="flex-1">
         {/* Navigation Breadcrumb */}
-        <div className="border-b border-white/10 bg-[var(--surface-alt)] py-4">
+        <div className="border-b border-[var(--ink)]/10 bg-white py-4">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Link
               href="/services"
-              className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--muted-on-dark)] hover:text-[var(--cyan)] transition-colors"
+              className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--slate)] hover:text-[var(--indigo)] transition-colors"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>Back to all services</span>
@@ -88,32 +88,32 @@ export default async function ServiceDetailPage({ params }: ServiceDetailProps) 
         </div>
 
         {/* Service Header */}
-        <section className="py-12 sm:py-16 md:py-20 bg-[var(--ink)] border-b border-white/10">
+        <section className="py-12 sm:py-16 md:py-20 bg-[var(--cloud)] border-b border-[var(--ink)]/10">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
               <div className="lg:col-span-8 space-y-6">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--card-dark)] border border-white/10 text-[var(--cyan)] text-xs font-semibold">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[var(--indigo)]/20 text-[var(--indigo)] text-xs font-semibold shadow-xs">
                   <Icon className="h-3.5 w-3.5" />
                   <span>{service.tagline}</span>
                 </div>
 
-                <h1 className="font-heading text-3xl sm:text-5xl font-bold text-white tracking-tight leading-tight">
+                <h1 className="font-heading text-3xl sm:text-5xl font-bold text-[var(--ink)] tracking-tight leading-tight">
                   {service.title}
                 </h1>
 
-                <p className="text-base sm:text-lg text-[var(--muted-on-dark)] leading-relaxed max-w-2xl">
+                <p className="text-base sm:text-lg text-[var(--slate)] leading-relaxed max-w-2xl">
                   {service.fullDescription}
                 </p>
 
-                <div className="pt-6 border-t border-white/10 space-y-4">
-                  <h2 className="font-heading text-xs font-bold uppercase tracking-wider text-[var(--cyan)]">
+                <div className="pt-6 border-t border-[var(--ink)]/10 space-y-4">
+                  <h2 className="font-heading text-xs font-bold uppercase tracking-wider text-[var(--indigo)]">
                     What You Receive
                   </h2>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     {service.deliverables.map((item, idx) => (
                       <div key={idx} className="flex items-start gap-3">
-                        <CheckCircle2 className="h-5 w-5 text-[var(--cyan)] shrink-0 mt-0.5" />
-                        <span className="text-sm font-medium text-white">{item}</span>
+                        <CheckCircle2 className="h-5 w-5 text-[var(--indigo)] shrink-0 mt-0.5" />
+                        <span className="text-sm font-medium text-[var(--ink)]">{item}</span>
                       </div>
                     ))}
                   </div>
@@ -121,49 +121,49 @@ export default async function ServiceDetailPage({ params }: ServiceDetailProps) 
               </div>
 
               {/* Sticky Summary Card */}
-              <div className="lg:col-span-4 lg:sticky lg:top-24 rounded-[24px] border border-white/10 bg-[var(--card-dark)] p-6 sm:p-8 space-y-6">
+              <div className="lg:col-span-4 lg:sticky lg:top-24 rounded-[24px] border border-[var(--ink)]/10 bg-white p-6 sm:p-8 space-y-6 shadow-sm">
                 <div>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[var(--cyan)]">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[var(--indigo)]">
                     Engagement Summary
                   </span>
-                  <div className="font-heading text-xl font-bold text-white mt-1">
+                  <div className="font-heading text-xl font-bold text-[var(--ink)] mt-1">
                     {service.title}
                   </div>
                 </div>
 
-                <div className="space-y-3 pt-4 border-t border-white/10 text-xs font-medium text-[var(--muted-on-dark)]">
+                <div className="space-y-3 pt-4 border-t border-[var(--ink)]/10 text-xs font-medium text-[var(--slate)]">
                   <div className="flex items-center justify-between">
                     <span className="flex items-center gap-1.5">
-                      <Clock className="h-4 w-4 text-[var(--cyan)]" />
+                      <Clock className="h-4 w-4 text-[var(--indigo)]" />
                       <span>Timeline:</span>
                     </span>
-                    <span className="font-semibold text-white">2 – 6 Weeks</span>
+                    <span className="font-semibold text-[var(--ink)]">2 – 6 Weeks</span>
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="flex items-center gap-1.5">
-                      <ShieldCheck className="h-4 w-4 text-[var(--cyan)]" />
+                      <ShieldCheck className="h-4 w-4 text-[var(--indigo)]" />
                       <span>Ownership:</span>
                     </span>
-                    <span className="font-semibold text-white">100% Client Owned</span>
+                    <span className="font-semibold text-[var(--ink)]">100% Client Owned</span>
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="flex items-center gap-1.5">
-                      <Terminal className="h-4 w-4 text-[var(--cyan)]" />
+                      <Terminal className="h-4 w-4 text-[var(--indigo)]" />
                       <span>Support:</span>
                     </span>
-                    <span className="font-semibold text-white">Mobile + Desktop QA</span>
+                    <span className="font-semibold text-[var(--ink)]">Mobile + Desktop QA</span>
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-white/10">
-                  <div className="text-xs font-semibold uppercase tracking-wider text-[var(--muted-on-dark)] mb-2.5">
+                <div className="pt-4 border-t border-[var(--ink)]/10">
+                  <div className="text-xs font-semibold uppercase tracking-wider text-[var(--slate)] mb-2.5">
                     Technologies
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {service.capabilities.map((t) => (
                       <span
                         key={t}
-                        className="px-2.5 py-1 rounded-full bg-[var(--ink)] border border-white/10 text-white text-xs font-semibold"
+                        className="px-2.5 py-1 rounded-full bg-[var(--cloud)] border border-[var(--ink)]/10 text-[var(--ink)] text-xs font-semibold"
                       >
                         {t}
                       </span>
@@ -183,9 +183,9 @@ export default async function ServiceDetailPage({ params }: ServiceDetailProps) 
                     href="https://wa.me/918921202909"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-[var(--ink)] hover:border-[var(--cyan)]/60 py-3 text-xs font-semibold text-white transition-colors"
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-full border border-[var(--ink)]/15 bg-[var(--cloud)] hover:border-[var(--indigo)]/50 py-3 text-xs font-semibold text-[var(--ink)] transition-colors"
                   >
-                    <MessageCircle className="h-4 w-4 text-[var(--cyan)]" />
+                    <MessageCircle className="h-4 w-4 text-[var(--indigo)]" />
                     <span>Chat on WhatsApp</span>
                   </a>
                 </div>
@@ -196,22 +196,22 @@ export default async function ServiceDetailPage({ params }: ServiceDetailProps) 
 
         {/* Related Portfolio */}
         {relatedProjects.length > 0 && (
-          <section className="py-16 sm:py-20 bg-[var(--surface-alt)] border-b border-white/10">
+          <section className="py-16 sm:py-20 bg-white border-b border-[var(--ink)]/10">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
               <div className="flex items-center justify-between mb-8">
                 <div>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[var(--cyan)]">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[var(--indigo)]">
                     Related Work
                   </span>
-                  <h2 className="font-heading text-2xl sm:text-3xl font-bold text-white mt-1">
-                    Projects built with this stack
+                  <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[var(--ink)] mt-1">
+                    Works built with this stack
                   </h2>
                 </div>
                 <Link
                   href="/portfolio"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--cyan)] hover:underline"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--indigo)] hover:underline"
                 >
-                  <span>All Work</span>
+                  <span>All Works</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
@@ -221,22 +221,22 @@ export default async function ServiceDetailPage({ params }: ServiceDetailProps) 
                   <Link
                     key={p.slug}
                     href={`/portfolio/${p.slug}`}
-                    className="group rounded-[20px] bg-[var(--card-dark)] border border-white/10 p-6 flex flex-col justify-between hover:border-[var(--cyan)]/40 transition-colors"
+                    className="group rounded-[20px] bg-[var(--cloud)] border border-[var(--ink)]/10 p-6 flex flex-col justify-between hover:border-[var(--indigo)]/40 transition-colors"
                   >
                     <div>
-                      <div className="flex items-center justify-between text-xs text-[var(--muted-on-dark)] mb-2">
+                      <div className="flex items-center justify-between text-xs text-[var(--slate)] mb-2">
                         <span>{p.category}</span>
                         <span>{p.completionDate || "2026"}</span>
                       </div>
-                      <h3 className="font-heading text-lg font-bold text-white group-hover:text-[var(--cyan)] transition-colors">
+                      <h3 className="font-heading text-lg font-bold text-[var(--ink)] group-hover:text-[var(--indigo)] transition-colors">
                         {p.title}
                       </h3>
-                      <p className="text-xs text-[var(--muted-on-dark)] mt-2 line-clamp-2">
+                      <p className="text-xs text-[var(--slate)] mt-2 line-clamp-2">
                         {p.shortDescription}
                       </p>
                     </div>
 
-                    <div className="pt-4 mt-4 border-t border-white/10 flex items-center justify-between text-xs font-semibold text-[var(--cyan)]">
+                    <div className="pt-4 mt-4 border-t border-[var(--ink)]/10 flex items-center justify-between text-xs font-semibold text-[var(--indigo)]">
                       <span>Read Case Study</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </div>

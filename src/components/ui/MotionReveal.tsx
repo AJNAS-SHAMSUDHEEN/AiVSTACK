@@ -17,10 +17,10 @@ export function MotionReveal({
   direction = "up",
 }: MotionRevealProps) {
   const directions = {
-    up: { y: 18, x: 0 },
-    down: { y: -18, x: 0 },
-    left: { x: 18, y: 0 },
-    right: { x: -18, y: 0 },
+    up: { y: 26, x: 0 },
+    down: { y: -24, x: 0 },
+    left: { x: 24, y: 0 },
+    right: { x: -24, y: 0 },
     none: { x: 0, y: 0 },
   };
 
@@ -28,13 +28,13 @@ export function MotionReveal({
 
   return (
     <motion.div
-      initial={{ opacity: 0, ...initialOffset }}
-      whileInView={{ opacity: 1, x: 0, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
+      initial={{ opacity: 0, scale: 0.985, ...initialOffset }}
+      whileInView={{ opacity: 1, scale: 1, x: 0, y: 0 }}
+      viewport={{ once: true, amount: 0.08 }}
       transition={{
-        duration: 0.45,
-        delay: Math.min(delay, 0.25),
-        ease: [0.22, 1, 0.36, 1],
+        duration: 0.65,
+        delay: Math.min(delay, 0.35),
+        ease: [0.16, 1, 0.3, 1],
       }}
       className={className}
     >
@@ -46,7 +46,7 @@ export function MotionReveal({
 export function MotionStaggerContainer({
   children,
   className = "",
-  staggerSpeed = 0.08,
+  staggerSpeed = 0.07,
 }: {
   children: ReactNode;
   className?: string;
@@ -56,7 +56,7 @@ export function MotionStaggerContainer({
     <motion.div
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.12 }}
+      viewport={{ once: true, amount: 0.08 }}
       variants={{
         hidden: {},
         visible: {
@@ -82,13 +82,14 @@ export function MotionStaggerItem({
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y: 16 },
+        hidden: { opacity: 0, y: 24, scale: 0.985 },
         visible: {
           opacity: 1,
           y: 0,
+          scale: 1,
           transition: {
-            duration: 0.45,
-            ease: [0.22, 1, 0.36, 1],
+            duration: 0.6,
+            ease: [0.16, 1, 0.3, 1],
           },
         },
       }}

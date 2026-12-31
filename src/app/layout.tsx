@@ -70,7 +70,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-full flex flex-col font-sans bg-[var(--ink)] text-white selection:bg-[var(--indigo)] selection:text-white">
+      <body className="min-h-full flex flex-col font-sans bg-[var(--cloud)] text-[var(--ink)] selection:bg-[var(--indigo)] selection:text-white">
         <div className="flex min-h-full flex-col">
           {children}
         </div>
