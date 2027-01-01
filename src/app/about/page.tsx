@@ -6,14 +6,15 @@ import { MotionReveal } from "@/components/ui/MotionReveal";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "About Us | AiVstack — Software Studio in Iritty, Kannur, Kerala",
+  title: "About Us | AiVstack — Software Company in Kannur & Kerala",
   description:
-    "Learn about AiVstack, a software and website studio in Iritty, Kannur, Kerala building Custom Business Software, Website Design, Mobile App Development, AI Video Ads, and Wedding Invitation Websites.",
+    "Learn about AiVstack, a software, website, and mobile app development studio in Iritty, Kannur — serving growing businesses across Kannur, Kozhikode, Kochi, and all of Kerala.",
   path: "/about",
   keywords: [
     "About AiVstack",
-    "Software studio Iritty Kannur",
-    "Web developer Kerala",
+    "Software company Kannur",
+    "Software company Kerala",
+    "Web developer Iritty",
   ],
 });
 

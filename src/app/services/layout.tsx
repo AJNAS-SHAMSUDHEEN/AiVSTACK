@@ -1,14 +1,16 @@
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "Services | Website Design, Software & Mobile Apps — AiVstack",
+  title: "Services | Software, Websites & Apps in Kannur & Kerala — AiVstack",
   description:
-    "Explore Website Design, Custom Business Software, Mobile App Development, AI Automations, and Branding services built in Iritty, Kannur, Kerala.",
+    "Website Design, Custom Business Software, Android & Flutter Mobile Apps, AI Automations, Branding, and Video Production by AiVstack across Kannur, Iritty, and all of Kerala.",
   path: "/services",
   keywords: [
+    "Software company Kannur",
+    "Website Design Kerala",
     "Website Design Iritty",
-    "Custom Business Software Kannur",
-    "Mobile App Development Kerala",
+    "Custom Business Software Kerala",
+    "Mobile App Development Kannur",
     "AI Automation Kerala",
   ],
 });

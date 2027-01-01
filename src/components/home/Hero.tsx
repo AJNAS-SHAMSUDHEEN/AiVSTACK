@@ -9,7 +9,7 @@ const TOP_HIGHLIGHTS = [
   "Custom Websites & Business Software",
   "Android, iOS & AI Automations",
 ];
-const BOTTOM_HIGHLIGHT = "Based in Iritty, Kannur, Kerala • Direct Engineering Team";
+const BOTTOM_HIGHLIGHT = "Based in Iritty, Kannur • Serving All of Kerala";
 
 const HERO_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 

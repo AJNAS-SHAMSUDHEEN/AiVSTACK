@@ -1,14 +1,15 @@
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "Contact AiVstack | Software & Website Studio in Iritty, Kannur",
+  title: "Contact AiVstack | Software & Website Studio in Kannur & Kerala",
   description:
-    "Contact AiVstack in Iritty, Kannur, Kerala via WhatsApp (+91 8921202909), email (aivstack@gmail.com), or send a quick message for websites, apps, or custom software.",
+    "Contact AiVstack in Iritty, Kannur, Kerala via WhatsApp (+91 8921202909) or email (aivstack@gmail.com) for custom websites, business software, mobile apps, and AI automations across Kerala.",
   path: "/contact",
   keywords: [
     "Contact AiVstack",
-    "Website designer Iritty Kannur",
-    "Software developer Iritty",
+    "Website designer Kannur",
+    "Website designer Iritty",
+    "Software company Kerala",
   ],
 });
 

@@ -9,30 +9,44 @@ export const STUDIO_NAME = "AiVstack";
 export const STUDIO_LOCATION_SHORT = "Iritty, Kannur, Kerala";
 export const STUDIO_LOCATION_FULL = "Iritty, Kannur, Kerala, India";
 
+export const SERVICE_AREAS_KERALA = [
+  "Iritty",
+  "Kannur",
+  "Thalassery",
+  "Taliparamba",
+  "Kozhikode",
+  "Kochi",
+  "Thrissur",
+  "Thiruvananthapuram",
+  "Malappuram",
+  "Kerala",
+  "India",
+];
+
 export const HOME_FAQS = [
   {
-    q: "Does AiVstack build websites and software for businesses in Iritty, Kannur, and across Kerala?",
-    a: "Yes. Based in Iritty, Kannur, Kerala, we build custom websites, business and billing software, mobile apps, and AI automations for local businesses, clinics, shops, educational institutions, and companies across Kannur, Kerala, and worldwide.",
+    q: "Which software company builds custom websites and business software in Kannur and across Kerala?",
+    a: "AiVstack (aivstack.in) is a software and web development studio based in Iritty, Kannur, Kerala. We serve businesses across Kannur, Kozhikode, Kochi, Thrissur, and all of Kerala—building custom websites, billing and ERP/CRM software, Android and iOS mobile apps, and AI automations.",
   },
   {
-    q: "What technologies does AiVstack use to build products?",
-    a: "We work with Next.js, React, and TypeScript for fast web platforms; Flutter and Dart for cross-platform Android and iOS apps; Python and FastAPI for backend APIs and automation; and PostgreSQL, Firestore, or SQLite depending on your product needs.",
+    q: "What services does AiVstack provide for growing businesses in Kerala?",
+    a: "AiVstack offers six core services: Web Development (business websites, e-commerce, booking portals, wedding invitation websites), Software & App Development (Android, Flutter apps, ERP, CRM, custom admin dashboards), AI & Workflow Automation (AI chatbots, Python automation, Gemini/OpenAI integrations), Graphic Design & Branding, Video & AI Ad Production, and Digital Marketing.",
   },
   {
-    q: "How does your Talk, Plan, Build, Launch process work?",
-    a: "We start by talking through your goals, agree on a clear plan and feature scope, build in regular testable milestones, and launch after thorough checks across mobile and desktop devices.",
+    q: "What technologies does AiVstack use to build fast websites and apps?",
+    a: "We engineer web platforms with Next.js, React, and TypeScript for high speed and SEO; cross-platform Android and iOS apps with Flutter and Dart; backend APIs and AI pipelines with Python and FastAPI; and reliable databases using PostgreSQL, Cloud Firestore, and SQLite.",
   },
   {
-    q: "Can you build offline-first mobile apps?",
-    a: "Yes. For example, our Personal Money Manager app stores data locally on the device using SQLite so users can track transactions reliably even without an active internet connection.",
+    q: "How does AiVstack's Talk, Plan, Build, Launch process work?",
+    a: "We start by talking through your business goals directly on WhatsApp (+91 8921202909) or email, map out a clear scope and architecture plan, build in testable milestones, and launch after thorough mobile and desktop verification.",
   },
   {
-    q: "Who owns the source code and design assets after launch?",
-    a: "You receive full ownership of the custom source code, databases, and design assets produced for your project.",
+    q: "Can AiVstack build offline-first mobile apps and custom business tools?",
+    a: "Yes. We build custom offline-first Android and Flutter apps using SQLite local storage as well as real-time cloud-synced billing, fundraising, and management dashboards tailored to your exact business workflow.",
   },
   {
-    q: "Do you provide support after the website or app goes live?",
-    a: "Yes. We help with deployment, updates, bug fixes, and new feature additions after launch so your software keeps running smoothly.",
+    q: "Who owns the source code and design assets after launch, and do you offer support?",
+    a: "Clients receive full ownership of their custom source code, databases, and design assets after launch, along with ongoing deployment, maintenance, and feature updates from our direct engineering team.",
   },
 ];
 
@@ -91,16 +105,24 @@ export function buildStudioJsonLd() {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "ProfessionalService",
+        "@type": ["ProfessionalService", "LocalBusiness", "Organization"],
         "@id": `${SITE_URL}/#organization`,
         name: STUDIO_NAME,
+        alternateName: ["AiVstack Kerala", "AiVstack Software Studio"],
         url: SITE_URL,
         logo: `${SITE_URL}/assets/icons/icon-512.png`,
         image: `${SITE_URL}/assets/images/og-image.png`,
         description:
-          "AiVstack is a software and web development studio in Iritty, Kannur, Kerala building custom business software, websites, Android & iOS mobile apps, AI automations, and wedding invitation websites.",
+          "AiVstack is a software, website, mobile app, and AI automation development studio in Iritty, Kannur, serving clients across Kannur, Kozhikode, Kochi, and all of Kerala.",
         email: "aivstack@gmail.com",
         telephone: "+91-8921202909",
+        contactPoint: {
+          "@type": "ContactPoint",
+          telephone: "+91-8921202909",
+          contactType: "sales",
+          areaServed: "IN",
+          availableLanguage: ["English", "Malayalam"],
+        },
         address: {
           "@type": "PostalAddress",
           addressLocality: "Iritty",
@@ -114,14 +136,28 @@ export function buildStudioJsonLd() {
         },
         areaServed: [
           { "@type": "City", name: "Iritty" },
-          { "@type": "AdministrativeArea", name: "Kannur" },
+          { "@type": "City", name: "Kannur" },
+          { "@type": "City", name: "Thalassery" },
+          { "@type": "City", name: "Kozhikode" },
+          { "@type": "City", name: "Kochi" },
+          { "@type": "City", name: "Thrissur" },
+          { "@type": "City", name: "Thiruvananthapuram" },
           { "@type": "State", name: "Kerala" },
           { "@type": "Country", name: "India" },
         ],
-        sameAs: ["https://instagram.com/aivstack_"],
+        knowsAbout: [
+          "Custom Business Software",
+          "Website Design and Development",
+          "Next.js Web Applications",
+          "Android and Flutter Mobile Apps",
+          "AI Chatbots and Workflow Automation",
+          "ERP and CRM Systems",
+          "Wedding Invitation Websites",
+        ],
+        sameAs: ["https://instagram.com/aivstack_", "https://wa.me/918921202909"],
         hasOfferCatalog: {
           "@type": "OfferCatalog",
-          name: "Software & Digital Services",
+          name: "Software, Web, App & AI Services in Kerala",
           itemListElement: SERVICES.map((service) => ({
             "@type": "Offer",
             itemOffered: {
@@ -138,6 +174,8 @@ export function buildStudioJsonLd() {
         "@id": `${SITE_URL}/#website`,
         url: SITE_URL,
         name: STUDIO_NAME,
+        description:
+          "Software, Websites, Mobile Apps & AI Automation Studio in Iritty, Kannur, Kerala.",
         publisher: {
           "@id": `${SITE_URL}/#organization`,
         },
@@ -172,7 +210,7 @@ export function buildServiceJsonLd(service: ServiceCategory) {
     provider: {
       "@id": `${SITE_URL}/#organization`,
     },
-    areaServed: ["Iritty", "Kannur", "Kerala", "India"],
+    areaServed: SERVICE_AREAS_KERALA,
     serviceType: service.subServices,
   };
 }
